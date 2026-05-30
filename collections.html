@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collections — VELOUR</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@200;300;400;500&family=Syncopate:wght@400;700&display=swap" rel="stylesheet" />
+  <style type="text/tailwindcss">
+    @theme {
+      --color-ink:      #0d0b09;
+      --color-ink-2:    #1c1814;
+      --color-ink-3:    #2e2820;
+      --color-cream:    #f8f4ee;
+      --color-cream-2:  #ede7dc;
+      --color-cream-3:  #e0d6c8;
+      --color-tawny:    #b8714a;
+      --color-tawny-2:  #cc8a65;
+      --color-dust:     #8a8078;
+      --color-dust-2:   #b0a898;
+      --font-serif:  'Cormorant Garamond', Georgia, serif;
+      --font-sans:   'DM Sans', sans-serif;
+      --font-mono:   'Syncopate', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; }
+    body { font-family: var(--font-sans); background: var(--color-cream); color: var(--color-ink); }
+    .f-serif { font-family: var(--font-serif); }
+    .f-sans  { font-family: var(--font-sans); }
+    .f-mono  { font-family: var(--font-mono); }
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--color-ink); }
+    ::-webkit-scrollbar-thumb { background: var(--color-tawny); }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.72s cubic-bezier(.16,1,.3,1), transform 0.72s cubic-bezier(.16,1,.3,1); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+    .nav-item { position: relative; }
+    .nav-item::after { content: ''; position: absolute; left: 50%; right: 50%; bottom: -3px; height: 1px; background: var(--color-tawny); transition: left .22s, right .22s; }
+    .nav-item:hover::after { left: 0; right: 0; }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(44px) skewY(1.5deg); } to { opacity: 1; transform: translateY(0) skewY(0deg); } }
+    .ch-1 { animation: fadeSlideUp .9s cubic-bezier(.16,1,.3,1) .15s both; }
+    .ch-2 { animation: fadeSlideUp .9s cubic-bezier(.16,1,.3,1) .3s both; }
+    .ch-3 { animation: fadeSlideUp .9s cubic-bezier(.16,1,.3,1) .45s both; }
+    .ch-4 { animation: fadeSlideUp .9s cubic-bezier(.16,1,.3,1) .6s both; }
+    .grain { position: absolute; inset: 0; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E"); opacity: .045; z-index: 2; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .ticker-track { animation: ticker 38s linear infinite; }
+    .pcard-img { transition: transform .72s cubic-bezier(.16,1,.3,1); }
+    .pcard:hover .pcard-img { transform: scale(1.06); }
+    .pcard-action { transform: translateY(10px); opacity: 0; transition: transform .28s ease, opacity .28s ease; }
+    .pcard:hover .pcard-action { transform: translateY(0); opacity: 1; }
+    .pcard-overlay { opacity: 0; transition: opacity .28s; background: linear-gradient(to top, rgba(13,11,9,.55) 0%, transparent 55%); }
+    .pcard:hover .pcard-overlay { opacity: 1; }
+    @keyframes heartPop { 0%{transform:scale(1)} 40%{transform:scale(1.55)} 70%{transform:scale(.85)} 100%{transform:scale(1)} }
+    .wish-btn svg { transition: fill .2s ease, stroke .2s ease; }
+    .wish-btn.wished { color: #b8714a !important; }
+    .wish-btn.wished svg { fill: #b8714a; stroke: #b8714a; animation: heartPop .4s cubic-bezier(.16,1,.3,1) both; }
+    .wish-btn:not(.wished):hover svg { fill: rgba(184,113,74,.22); }
+    #cart-drawer { transform: translateX(100%); transition: transform .42s cubic-bezier(.4,0,.2,1); }
+    #cart-drawer.open { transform: translateX(0); }
+    #cart-overlay { opacity: 0; pointer-events: none; transition: opacity .3s; }
+    #cart-overlay.open { opacity: 1; pointer-events: all; }
+    #mob-nav { position: fixed; top: 0; left: 0; height: 100%; width: min(290px, 82vw); background: var(--color-cream); z-index: 46; display: flex; flex-direction: column; box-shadow: 4px 0 32px rgba(0,0,0,.18); transform: translateX(-100%); transition: transform .4s cubic-bezier(.4,0,.2,1); overflow-y: auto; }
+    #mob-nav.open { transform: translateX(0); }
+    #mob-overlay { opacity: 0; pointer-events: none; transition: opacity .28s; }
+    #mob-overlay.open { opacity: 1; pointer-events: all; }
+    #search-bar { max-height: 0; overflow: hidden; transition: max-height .32s ease; }
+    #search-bar.open { max-height: 70px; }
+    #scroll-top { opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .28s, transform .28s; }
+    #scroll-top.show { opacity: 1; pointer-events: all; transform: translateY(0); }
+    #wish-toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(12px); background: var(--color-ink); color: var(--color-cream); font-family: var(--font-mono); font-size: .54rem; letter-spacing: .18em; text-transform: uppercase; padding: 12px 24px; z-index: 999; opacity: 0; pointer-events: none; transition: opacity .22s, transform .22s; white-space: nowrap; }
+    #wish-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .filter-section { border-bottom: 1px solid rgba(13,11,9,.07); }
+    .filter-check { accent-color: var(--color-tawny); width: 13px; height: 13px; }
+    .filter-toggle { cursor: pointer; }
+    .filter-body { overflow: hidden; transition: max-height .3s ease; }
+    .filter-body.closed { max-height: 0; }
+    .filter-body.open { max-height: 500px; }
+    .chevron { transition: transform .25s ease; }
+    .chevron.open { transform: rotate(180deg); }
+    #sort-dropdown { display: none; }
+    #sort-dropdown.open { display: block; }
+    .active-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--color-ink); color: var(--color-cream); font-family: var(--font-mono); font-size: .48rem; letter-spacing: .14em; text-transform: uppercase; padding: 5px 10px; }
+    .view-btn { color: rgba(13,11,9,.3); transition: color .2s; }
+    .view-btn.active { color: var(--color-tawny); }
+    #products-grid.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    #products-grid.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+    #products-grid.list   { display: flex; flex-direction: column; gap: 1.5px; }
+    @media (max-width: 1200px) { #products-grid.grid-4 { grid-template-columns: repeat(3,1fr); } }
+    @media (max-width: 900px)  { #products-grid.grid-3, #products-grid.grid-4 { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 540px)  { #products-grid.grid-3, #products-grid.grid-4 { grid-template-columns: repeat(2,1fr); gap:.75rem; } }
+    .pcard.list-view { display: flex; flex-direction: row; align-items: center; gap: 0; background: var(--color-cream); }
+    .pcard.list-view .pcard-thumb { width: 130px; height: 160px; flex-shrink: 0; overflow: hidden; position: relative; }
+    .pcard.list-view .pcard-body  { flex: 1; padding: 1.25rem 1.75rem; border-bottom: 1px solid rgba(13,11,9,.06); min-width: 0; }
+    .pcard.list-view .pcard-img   { width: 100%; height: 100%; transition: transform .65s cubic-bezier(.16,1,.3,1); }
+    .pcard.list-view:hover .pcard-img { transform: scale(1.07); }
+    .pcard.list-view .pcard-action { display: none; }
+    .img-slot { background: repeating-linear-gradient(-45deg, rgba(0,0,0,.04) 0px, rgba(0,0,0,.04) 1px, transparent 1px, transparent 8px); border: 1px dashed rgba(0,0,0,.12); position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .img-slot img:not([src]), .img-slot img[src=""] { display: none; }
+    .img-slot-label { display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: .5; pointer-events: none; text-align: center; position: relative; z-index: 1; }
+    .img-slot.has-img .img-slot-label { display: none; }
+    #no-results { display: none; }
+    #no-results.show { display: flex; }
+    @keyframes pulse-dot { 0%,100%{opacity:.4;transform:scale(1)} 50%{opacity:1;transform:scale(1.5)} }
+    .pulse-dot { animation: pulse-dot 2.4s ease-in-out infinite; }
+    .cart-item + .cart-item { border-top: 1px solid rgba(0,0,0,.06); }
+    .badge { font-family: var(--font-mono); font-size: .5rem; letter-spacing: .14em; text-transform: uppercase; }
+    input[type=range] { -webkit-appearance: none; appearance: none; height: 2px; background: rgba(13,11,9,.12); outline: none; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; background: var(--color-tawny); border-radius: 50%; cursor: pointer; }
+    #qv-modal { opacity: 0; pointer-events: none; transition: opacity .3s; }
+    #qv-modal.open { opacity: 1; pointer-events: all; }
+    #qv-panel { transform: translateY(40px); transition: transform .4s cubic-bezier(.16,1,.3,1); }
+    #qv-modal.open #qv-panel { transform: translateY(0); }
+    .colour-swatch { cursor: pointer; transition: all .18s; }
+    .colour-swatch.selected { outline: 2px solid #b8714a; outline-offset: 2px; }
+    .pcard.load-hidden { display: none !important; }
+    @keyframes cardIn { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
+    .pcard.card-entering { animation: cardIn .45s cubic-bezier(.16,1,.3,1) both; }
+    @media (max-width: 380px) { .topbar-phone { display: none; } }
+    #main-nav { height: 60px; }
+    @media (min-width: 1024px) { #main-nav { height: 68px; } }
+    #nav-logo { position: absolute; left: 50%; transform: translateX(-50%); }
+    @media (min-width: 1024px) { #nav-logo { position: static; transform: none; } }
+    .mob-nav-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid rgba(13,11,9,.06); flex-shrink: 0; }
+    .mob-nav-body { flex: 1; padding: 8px 0; overflow-y: auto; }
+    .mob-nav-footer { padding: 20px 24px; border-top: 1px solid rgba(13,11,9,.06); flex-shrink: 0; }
+    .mob-link { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; font-family: var(--font-sans); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(13,11,9,.5); transition: color .2s, background .2s; border-bottom: 1px solid rgba(13,11,9,.05); }
+    .mob-link:hover, .mob-link:active { color: var(--color-tawny); background: rgba(184,113,74,.04); }
+    .mob-link-arrow { opacity: .2; font-size: 14px; transition: opacity .2s, transform .2s; }
+    .mob-link:hover .mob-link-arrow { opacity: .7; transform: translateX(3px); }
+    .size-opt { border: 1px solid rgba(13,11,9,.15); font-family: var(--font-mono); font-size: .52rem; padding: 6px 0; cursor: pointer; transition: all .18s; }
+    .size-opt:hover { border-color: var(--color-tawny); color: var(--color-tawny); }
+    .size-opt.selected { background: var(--color-ink); color: var(--color-cream); border-color: var(--color-ink); }
+    .size-opt.oos { opacity: .3; cursor: not-allowed; text-decoration: line-through; }
+    .cf-swatch { cursor: pointer; transition: all .18s; border: 2px solid transparent; }
+    .cf-swatch:hover { outline: 2px solid var(--color-tawny); outline-offset: 2px; }
+    .cf-swatch.selected { outline: 2px solid var(--color-tawny); outline-offset: 2px; }
+  </style>
+</head>
+<body class="bg-cream text-ink overflow-x-hidden">
+
+<div id="wish-toast">♥ Added to Wishlist</div>
+
+<!-- CART DRAWER -->
+<div id="cart-overlay" class="fixed inset-0 bg-ink/50 backdrop-blur-sm z-50"></div>
+<div id="cart-drawer" class="fixed top-0 right-0 h-full w-[min(440px,95vw)] bg-cream z-[60] flex flex-col shadow-2xl">
+  <div class="flex items-center justify-between px-7 py-6 border-b border-ink/8">
+    <div>
+      <p class="f-mono text-[.58rem] tracking-[.22em] uppercase text-tawny mb-1">Your Selection</p>
+      <h2 class="f-serif text-2xl font-semibold text-ink">Shopping Bag <span id="cart-count-drawer" class="text-tawny text-xl">(0)</span></h2>
+    </div>
+    <button id="close-cart" class="w-9 h-9 flex items-center justify-center text-dust hover:text-tawny transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div id="cart-items" class="flex-1 overflow-y-auto px-7 py-4"></div>
+  <div id="cart-empty" class="flex-1 flex flex-col items-center justify-center text-center px-7 py-12">
+    <div class="w-16 h-16 border border-ink/10 flex items-center justify-center text-dust mb-5">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    </div>
+    <p class="f-serif italic text-xl text-ink/40 mb-2">Your bag is empty</p>
+    <p class="f-sans text-sm text-dust font-light">Discover pieces made to be worn.</p>
+  </div>
+  <div id="cart-footer" class="hidden border-t border-ink/8 px-7 py-6 space-y-4">
+    <div class="flex items-center justify-between">
+      <span class="f-sans text-[.78rem] tracking-wide text-dust uppercase font-medium">Subtotal</span>
+      <span id="cart-subtotal" class="f-serif text-2xl font-semibold">₦0</span>
+    </div>
+    <p class="f-sans text-[.72rem] text-dust font-light">Shipping &amp; taxes calculated at checkout.</p>
+    <button class="w-full bg-ink text-cream f-mono text-[.6rem] tracking-[.2em] uppercase py-4 hover:bg-tawny transition-colors duration-300">Proceed to Checkout</button>
+    <button id="clear-cart" class="w-full border border-ink/12 text-dust f-mono text-[.58rem] tracking-[.18em] uppercase py-3 hover:border-tawny hover:text-tawny transition-colors">Clear Bag</button>
+  </div>
+</div>
+
+<!-- QUICK VIEW MODAL -->
+<div id="qv-modal" class="fixed inset-0 z-[70] flex items-end md:items-center justify-center p-0 md:p-6 bg-ink/60 backdrop-blur-sm">
+  <div id="qv-panel" class="bg-cream w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-2xl">
+    <div class="flex items-center justify-between px-8 py-5 border-b border-ink/8">
+      <p class="f-mono text-[.56rem] tracking-[.24em] uppercase text-tawny">Quick View</p>
+      <button id="close-qv" class="text-dust hover:text-tawny transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2">
+      <div id="qv-img" class="img-slot min-h-[340px]" style="background:linear-gradient(145deg,#e8d5c4,#c9a88a);">
+        <div class="img-slot-label"><svg class="w-6 h-6 text-ink/30" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
+      </div>
+      <div class="px-8 py-8 flex flex-col gap-5">
+        <div>
+          <p id="qv-label" class="f-mono text-[.5rem] tracking-[.2em] uppercase text-tawny mb-2">Category</p>
+          <h3 id="qv-name" class="f-serif font-semibold text-ink text-2xl leading-tight mb-3">Product Name</h3>
+          <p id="qv-price" class="f-serif font-semibold text-[1.4rem]">₦0</p>
+        </div>
+        <p id="qv-desc" class="f-sans text-[.84rem] text-dust leading-[1.9] font-light"></p>
+        <div id="qv-colour-section">
+          <p class="f-mono text-[.52rem] tracking-[.18em] uppercase text-ink/40 mb-2">Colour: <span id="qv-selected-colour" class="text-tawny"></span></p>
+          <div id="qv-colours" class="flex flex-wrap gap-2 mb-1"></div>
+        </div>
+        <div>
+          <p class="f-mono text-[.52rem] tracking-[.18em] uppercase text-ink/40 mb-3">Size: <span id="qv-selected-size" class="text-tawny"></span></p>
+          <div class="grid grid-cols-5 gap-1.5" id="qv-sizes"></div>
+          <p id="qv-size-err" class="f-mono text-[.46rem] tracking-[.1em] uppercase text-red-500 mt-2 hidden">Please select a size</p>
+        </div>
+        <button id="qv-add" class="w-full bg-ink text-cream f-mono text-[.6rem] tracking-[.2em] uppercase py-4 hover:bg-tawny transition-colors duration-300 mt-2">Add to Bag</button>
+        <div class="flex items-center gap-3 pt-2 border-t border-ink/6">
+          <svg class="w-4 h-4 text-tawny" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="f-sans text-[.75rem] text-dust font-light">Sustainably made · Free returns within 30 days</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOPBAR -->
+<div class="bg-ink text-cream/40 f-mono text-[.55rem] tracking-[.24em] uppercase px-4 md:px-12 py-2.5 flex items-center justify-between relative">
+  <span class="topbar-phone">+234 8100 333 113</span>
+  <div class="hidden md:block absolute left-1/2 -translate-x-1/2 bg-tawny text-cream text-[.54rem] tracking-[.12em] px-8 py-1 uppercase">Free Returns · SS 2026 Collection Now Live</div>
+  <div class="md:hidden flex-1 text-center text-[.5rem] tracking-[.1em] text-tawny">Free Returns · SS 2026</div>
+  <div class="flex items-center gap-3 shrink-0">
+    <a href="#" class="hover:text-tawny-2 transition-colors">EN</a>
+    <span class="opacity-20">|</span>
+    <a href="#" class="hover:text-tawny-2 transition-colors">₦</a>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="main-nav" class="sticky top-0 z-40 bg-cream/96 backdrop-blur-md border-b border-ink/6 flex items-center justify-between px-4 md:px-8 lg:px-12 relative">
+  <div class="flex items-center w-[80px] lg:w-auto">
+    <button id="ham-btn" class="lg:hidden flex flex-col gap-[5px] p-2 -ml-2 group" aria-label="Open menu" aria-expanded="false">
+      <span class="w-5 h-px bg-ink group-hover:bg-tawny transition-colors duration-200"></span>
+      <span class="w-3.5 h-px bg-ink group-hover:w-5 group-hover:bg-tawny transition-all duration-200"></span>
+      <span class="w-5 h-px bg-ink group-hover:bg-tawny transition-colors duration-200"></span>
+    </button>
+    <ul class="hidden lg:flex items-center list-none gap-0 ml-4">
+      <li><a href="index.html"       class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase text-ink/55 hover:text-ink px-4 py-2 block transition-colors">Home</a></li>
+      <li><a href="collections.html" class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase text-ink/55 hover:text-ink px-4 py-2 block transition-colors">Collections</a></li>
+      <li><a href="lookbook.html"    class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase text-ink/55 hover:text-ink px-4 py-2 block transition-colors">Lookbook</a></li>
+      <li><a href="journal.html"     class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase text-ink/55 hover:text-ink px-4 py-2 block transition-colors">Journal</a></li>
+      <li><a href="contact.html"     class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase text-ink/55 hover:text-ink px-4 py-2 block transition-colors">Contact</a></li>
+    </ul>
+  </div>
+  <a href="index.html" id="nav-logo" class="f-mono font-bold text-[1.25rem] md:text-[1.4rem] lg:text-[1.5rem] tracking-[.28em] text-ink select-none whitespace-nowrap">VELOUR</a>
+  <div class="flex items-center gap-0 w-[80px] lg:w-auto justify-end">
+    <button id="search-btn" class="w-10 h-10 flex items-center justify-center text-ink/50 hover:text-tawny transition-colors" aria-label="Search">
+      <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    </button>
+    <button class="hidden sm:flex w-10 h-10 items-center justify-center text-ink/50 hover:text-tawny transition-colors" aria-label="Wishlist">
+      <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </button>
+    <button id="cart-btn" class="relative w-10 h-10 flex items-center justify-center text-ink/50 hover:text-tawny transition-colors" aria-label="Shopping bag">
+      <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span id="cart-badge" class="absolute top-1.5 right-1.5 w-3.5 h-3.5 bg-tawny text-cream text-[.48rem] font-bold rounded-full flex items-center justify-center hidden">0</span>
+    </button>
+    <a href="collections.html" class="hidden lg:block ml-2 bg-ink text-cream f-mono text-[.6rem] tracking-[.18em] uppercase px-6 py-2.5 hover:bg-tawny transition-colors duration-300 whitespace-nowrap">Shop</a>
+  </div>
+</nav>
+
+<!-- Search bar -->
+<div id="search-bar" class="bg-cream-2 border-b border-ink/8 px-4 md:px-12 overflow-hidden">
+  <div class="py-3.5">
+    <input id="search-input" type="text" placeholder="Search pieces, styles, accessories…" class="w-full bg-transparent border-b border-ink/18 pb-2 f-serif italic text-[1.1rem] text-ink outline-none placeholder:text-dust focus:border-tawny transition-colors" />
+  </div>
+</div>
+
+<!-- MOBILE NAV DRAWER -->
+<div id="mob-overlay" class="fixed inset-0 bg-ink/55 backdrop-blur-sm z-[45]"></div>
+<div id="mob-nav" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mob-nav-header">
+    <span class="f-mono font-bold text-[1.2rem] tracking-[.26em] text-ink">VELOUR</span>
+    <button id="close-mob" class="w-9 h-9 flex items-center justify-center text-dust hover:text-tawny transition-colors -mr-2" aria-label="Close menu">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <nav class="mob-nav-body">
+    <a href="index.html"       class="mob-link">Home <span class="mob-link-arrow">→</span></a>
+    <a href="collections.html" class="mob-link">Collections <span class="mob-link-arrow">→</span></a>
+    <a href="lookbook.html"    class="mob-link">Lookbook <span class="mob-link-arrow">→</span></a>
+    <a href="journal.html"     class="mob-link">Journal <span class="mob-link-arrow">→</span></a>
+    <a href="contact.html"     class="mob-link">Contact <span class="mob-link-arrow">→</span></a>
+    <div class="px-6 pt-6 pb-2">
+      <p class="f-mono text-[.5rem] tracking-[.2em] uppercase text-dust/60 mb-4">Account</p>
+      <div class="flex items-center gap-4">
+        <button class="flex items-center gap-2 f-sans text-[.78rem] text-ink/55 hover:text-tawny transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          Wishlist
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="mob-nav-footer">
+    <a href="collections.html" class="block text-center bg-ink text-cream f-mono text-[.62rem] tracking-[.2em] uppercase py-4 hover:bg-tawny transition-colors">Shop Now</a>
+    <div class="flex justify-center gap-5 mt-4">
+      <a href="#" class="f-mono text-[.5rem] tracking-[.1em] uppercase text-dust/50 hover:text-tawny transition-colors">EN</a>
+      <span class="text-dust/20 text-xs">|</span>
+      <a href="#" class="f-mono text-[.5rem] tracking-[.1em] uppercase text-dust/50 hover:text-tawny transition-colors">NGN ₦</a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="relative overflow-hidden" style="min-height:72vh;background:linear-gradient(148deg,#100b07 0%,#1e1109 42%,#130c0a 100%);">
+  <div class="grain"></div>
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 65% 60% at 70% 25%,rgba(184,113,74,.15) 0%,transparent 60%),radial-gradient(ellipse 40% 40% at 10% 80%,rgba(184,113,74,.06) 0%,transparent 55%);"></div>
+  <div class="absolute pointer-events-none" style="width:1px;height:180%;top:-40%;left:62%;transform:rotate(-12deg);background:linear-gradient(to bottom,transparent,rgba(184,113,74,.18),transparent);"></div>
+  <div class="absolute right-[-4vw] bottom-0 leading-none f-serif font-bold text-cream/[.025] select-none pointer-events-none" style="font-size:60vw;line-height:1;">V</div>
+  <div class="absolute right-0 top-0 h-full w-[46%] hidden lg:grid" style="grid-template-rows:1fr 1fr;gap:3px;">
+    <div class="img-slot overflow-hidden" style="background:linear-gradient(145deg,#2a1a10,#3a2218);">
+      <img src="./images/img_19.jpg" alt="SS26 campaign" class="w-full h-full object-cover opacity-80" />
+      <div class="absolute inset-0" style="background:linear-gradient(to right,#100b07 0%,transparent 28%);"></div>
+    </div>
+    <div class="img-slot overflow-hidden" style="background:linear-gradient(145deg,#1a1520,#281e28);">
+      <img src="./images/img_20.jpg" alt="SS26 campaign" class="w-full h-full object-cover opacity-70" />
+      <div class="absolute inset-0" style="background:linear-gradient(to right,#100b07 0%,transparent 28%);"></div>
+    </div>
+  </div>
+  <div class="relative z-10 max-w-7xl mx-auto px-8 md:px-14 flex flex-col justify-center" style="min-height:72vh;padding-top:5rem;padding-bottom:5rem;">
+    <p class="ch-1 f-mono text-[.5rem] tracking-[.3em] uppercase text-cream/25 flex items-center gap-2 mb-8">
+      <a href="index.html" class="hover:text-tawny transition-colors">Home</a>
+      <span class="opacity-30">—</span>
+      <span class="text-tawny">Collections</span>
+    </p>
+    <div class="max-w-[560px]">
+      <p class="ch-2 f-mono text-[.54rem] tracking-[.4em] uppercase text-tawny flex items-center gap-3 mb-6">
+        <span class="w-10 h-px bg-tawny inline-block"></span>Spring · Summer 2026
+      </p>
+      <h1 class="ch-3 f-serif font-semibold text-cream leading-[.88] mb-7" style="font-size:clamp(3.6rem,9vw,7.5rem);">
+        The<br/><em class="italic font-light text-tawny-2">Full</em><br/>Edit.
+      </h1>
+      <p class="ch-4 f-sans text-cream/40 font-light leading-[2] text-[.9rem] max-w-[400px]">
+        50 curated pieces across streetwear, urban fits, and accessories. Arranged for the woman who moves through the world with purpose.
+      </p>
+    </div>
+    <div class="ch-4 flex flex-wrap gap-10 mt-12">
+      <div><div class="f-serif font-bold text-tawny text-[2rem] leading-none" id="hero-total">50</div><div class="f-mono text-[.48rem] tracking-[.18em] uppercase text-cream/22 mt-1">Pieces</div></div>
+      <div><div class="f-serif font-bold text-tawny text-[2rem] leading-none">4</div><div class="f-mono text-[.48rem] tracking-[.18em] uppercase text-cream/22 mt-1">Categories</div></div>
+      <div><div class="f-serif font-bold text-tawny text-[2rem] leading-none">SS26</div><div class="f-mono text-[.48rem] tracking-[.18em] uppercase text-cream/22 mt-1">Season</div></div>
+    </div>
+  </div>
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10">
+    <div class="pulse-dot w-1 h-1 rounded-full bg-tawny"></div>
+    <span class="f-mono text-[.46rem] tracking-[.3em] uppercase text-cream/18">Scroll</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="bg-ink/95 py-3 overflow-hidden">
+  <div class="flex w-max ticker-track">
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>New Season Arrivals</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>50 Pieces · 4 Categories</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Free Returns · 30 Days</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Couture Craftsmanship</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Ethically Made</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Express Worldwide</span>
+  </div>
+</div>
+
+<!-- CATEGORY QUICK-NAV -->
+<section class="py-10 px-6 md:px-12 bg-cream border-b border-ink/6">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <button onclick="applyCategory('all')" data-catbtn="all" class="cat-strip-btn group relative overflow-hidden border border-tawny bg-tawny text-cream flex items-center justify-between px-6 py-4 transition-all">
+        <div><p class="f-mono text-[.48rem] tracking-[.2em] uppercase text-cream/60 mb-0.5">Browse</p><p class="f-serif font-semibold text-[1.1rem]">All Pieces</p></div>
+        <span class="f-serif text-[2rem] font-bold text-cream/20 leading-none cat-count" data-count-for="all">0</span>
+      </button>
+      <button onclick="applyCategory('street')" data-catbtn="street" class="cat-strip-btn group relative overflow-hidden border border-ink/10 bg-cream-2 flex items-center justify-between px-6 py-4 hover:border-tawny hover:bg-tawny hover:text-cream transition-all">
+        <div><p class="f-mono text-[.48rem] tracking-[.2em] uppercase text-tawny mb-0.5 group-hover:text-cream/70 transition-colors">Category</p><p class="f-serif font-semibold text-[1.1rem]">Streetwear</p></div>
+        <span class="f-serif text-[2rem] font-bold text-ink/10 leading-none group-hover:text-cream/20 transition-colors cat-count" data-count-for="street">0</span>
+      </button>
+      <button onclick="applyCategory('urban')" data-catbtn="urban" class="cat-strip-btn group relative overflow-hidden border border-ink/10 bg-cream-2 flex items-center justify-between px-6 py-4 hover:border-tawny hover:bg-tawny hover:text-cream transition-all">
+        <div><p class="f-mono text-[.48rem] tracking-[.2em] uppercase text-tawny mb-0.5 group-hover:text-cream/70 transition-colors">Category</p><p class="f-serif font-semibold text-[1.1rem]">Urban Fits</p></div>
+        <span class="f-serif text-[2rem] font-bold text-ink/10 leading-none group-hover:text-cream/20 transition-colors cat-count" data-count-for="urban">0</span>
+      </button>
+      <button onclick="applyCategory('access')" data-catbtn="access" class="cat-strip-btn group relative overflow-hidden border border-ink/10 bg-cream-2 flex items-center justify-between px-6 py-4 hover:border-tawny hover:bg-tawny hover:text-cream transition-all">
+        <div><p class="f-mono text-[.48rem] tracking-[.2em] uppercase text-tawny mb-0.5 group-hover:text-cream/70 transition-colors">Category</p><p class="f-serif font-semibold text-[1.1rem]">Accessories</p></div>
+        <span class="f-serif text-[2rem] font-bold text-ink/10 leading-none group-hover:text-cream/20 transition-colors cat-count" data-count-for="access">0</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- EDITORIAL BANNER -->
+<section class="relative overflow-hidden reveal" style="background:linear-gradient(135deg,#0d0b09 0%,#1c1208 100%);min-height:260px;">
+  <div class="grain"></div>
+  <div class="absolute inset-0" style="background:radial-gradient(ellipse 50% 70% at 80% 50%,rgba(184,113,74,.12) 0%,transparent 60%);"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-8 md:px-14 py-14 flex flex-col md:flex-row items-center justify-between gap-8">
+    <div class="flex items-center gap-8">
+      <div class="hidden md:block w-px h-20 bg-tawny/30"></div>
+      <div>
+        <p class="f-mono text-[.52rem] tracking-[.38em] uppercase text-tawny mb-3">Limited Edition Drop</p>
+        <h2 class="f-serif font-semibold text-cream leading-[.95]" style="font-size:clamp(2rem,5vw,3.8rem);">The <em class="italic font-light text-tawny-2">Atelier</em> Series</h2>
+        <p class="f-sans text-cream/35 font-light text-[.85rem] mt-3 max-w-sm leading-[1.9]">12 one-of-a-kind archive pieces. Hand-finished. Never to be repeated.</p>
+      </div>
+    </div>
+    <div class="flex flex-col items-start md:items-end gap-4 shrink-0">
+      <div class="flex items-center gap-3">
+        <span class="pulse-dot w-1.5 h-1.5 rounded-full bg-tawny"></span>
+        <span class="f-mono text-[.5rem] tracking-[.2em] uppercase text-cream/30">Available Now</span>
+      </div>
+      <a href="#shop" class="bg-tawny text-cream f-mono text-[.6rem] tracking-[.22em] uppercase px-10 py-3.5 hover:bg-tawny-2 transition-colors hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(184,113,74,.35)] inline-block">Shop Atelier</a>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN SHOP -->
+<section id="shop" class="py-14 px-6 md:px-12">
+  <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-10">
+    <aside class="w-full lg:w-[230px] xl:w-[250px] shrink-0">
+      <button id="filter-toggle-mob" class="lg:hidden w-full flex items-center justify-between px-5 py-3.5 border border-ink/12 bg-cream-2 mb-5 f-mono text-[.56rem] tracking-[.18em] uppercase text-ink hover:border-tawny transition-colors">
+        Filters &amp; Sort
+        <svg class="w-4 h-4 text-tawny" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 6h18M7 12h10M11 18h2"/></svg>
+      </button>
+      <div id="sidebar" class="hidden lg:block space-y-0">
+        <div id="active-filters" class="mb-5 hidden">
+          <p class="f-mono text-[.5rem] tracking-[.2em] uppercase text-dust mb-3">Active Filters</p>
+          <div id="active-tags" class="flex flex-wrap gap-2"></div>
+          <button onclick="clearAllFilters()" class="mt-3 f-mono text-[.48rem] tracking-[.14em] uppercase text-tawny hover:text-ink transition-colors border-b border-current pb-0.5">Clear All</button>
+        </div>
+        <div class="filter-section py-5">
+          <button class="filter-toggle w-full flex items-center justify-between" onclick="toggleSection(this)">
+            <span class="f-mono text-[.54rem] tracking-[.2em] uppercase text-ink">Category</span>
+            <svg class="chevron open w-3.5 h-3.5 text-dust" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+          </button>
+          <div class="filter-body open mt-4 space-y-3">
+            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" class="filter-check" value="street" onchange="updateFilters()" /><span class="f-sans text-[.8rem] text-ink/55 group-hover:text-ink transition-colors">Streetwear</span><span class="ml-auto f-mono text-[.48rem] text-dust/50 sidebar-count" data-sc="street">0</span></label>
+            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" class="filter-check" value="urban" onchange="updateFilters()" /><span class="f-sans text-[.8rem] text-ink/55 group-hover:text-ink transition-colors">Urban Fits</span><span class="ml-auto f-mono text-[.48rem] text-dust/50 sidebar-count" data-sc="urban">0</span></label>
+            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" class="filter-check" value="new" onchange="updateFilters()" /><span class="f-sans text-[.8rem] text-ink/55 group-hover:text-ink transition-colors">New Season</span><span class="ml-auto f-mono text-[.48rem] text-dust/50 sidebar-count" data-sc="new">0</span></label>
+            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" class="filter-check" value="access" onchange="updateFilters()" /><span class="f-sans text-[.8rem] text-ink/55 group-hover:text-ink transition-colors">Accessories</span><span class="ml-auto f-mono text-[.48rem] text-dust/50 sidebar-count" data-sc="access">0</span></label>
+          </div>
+        </div>
+        <div class="filter-section py-5">
+          <button class="filter-toggle w-full flex items-center justify-between" onclick="toggleSection(this)">
+            <span class="f-mono text-[.54rem] tracking-[.2em] uppercase text-ink">Price Range</span>
+            <svg class="chevron open w-3.5 h-3.5 text-dust" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+          </button>
+          <div class="filter-body open mt-4">
+            <div class="flex justify-between mb-3">
+              <span class="f-mono text-[.5rem] tracking-[.08em] text-dust">₦10k</span>
+              <span class="f-mono text-[.5rem] tracking-[.08em] text-tawny font-medium" id="price-label">Up to ₦500k</span>
+            </div>
+            <input type="range" min="10000" max="500000" step="5000" value="500000" id="price-range" class="w-full" oninput="updatePriceLabel(this.value)" />
+          </div>
+        </div>
+        <div class="filter-section py-5">
+          <button class="filter-toggle w-full flex items-center justify-between" onclick="toggleSection(this)">
+            <span class="f-mono text-[.54rem] tracking-[.2em] uppercase text-ink">Size</span>
+            <svg class="chevron open w-3.5 h-3.5 text-dust" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+          </button>
+          <div class="filter-body open mt-4">
+            <div class="grid grid-cols-4 gap-1.5" id="size-filter-grid">
+              <button onclick="toggleSizeFilter(this)" data-sz="XS" class="size-filter-btn border border-ink/12 py-2 f-mono text-[.52rem] hover:border-tawny hover:text-tawny transition-colors">XS</button>
+              <button onclick="toggleSizeFilter(this)" data-sz="S" class="size-filter-btn border border-ink/12 py-2 f-mono text-[.52rem] hover:border-tawny hover:text-tawny transition-colors">S</button>
+              <button onclick="toggleSizeFilter(this)" data-sz="M" class="size-filter-btn border border-ink/12 py-2 f-mono text-[.52rem] hover:border-tawny hover:text-tawny transition-colors">M</button>
+              <button onclick="toggleSizeFilter(this)" data-sz="L" class="size-filter-btn border border-ink/12 py-2 f-mono text-[.52rem] hover:border-tawny hover:text-tawny transition-colors">L</button>
+              <button onclick="toggleSizeFilter(this)" data-sz="XL" class="size-filter-btn border border-ink/12 py-2 f-mono text-[.52rem] hover:border-tawny hover:text-tawny transition-colors">XL</button>
+              <button onclick="toggleSizeFilter(this)" data-sz="XXL" class="size-filter-btn border border-ink/12 py-2 f-mono text-[.52rem] hover:border-tawny hover:text-tawny transition-colors">XXL</button>
+              <button onclick="toggleSizeFilter(this)" data-sz="OS" class="size-filter-btn border border-ink/12 py-2 f-mono text-[.52rem] hover:border-tawny hover:text-tawny transition-colors">OS</button>
+            </div>
+          </div>
+        </div>
+        <div class="filter-section py-5">
+          <button class="filter-toggle w-full flex items-center justify-between" onclick="toggleSection(this)">
+            <span class="f-mono text-[.54rem] tracking-[.2em] uppercase text-ink">Colour</span>
+            <svg class="chevron open w-3.5 h-3.5 text-dust" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+          </button>
+          <div class="filter-body open mt-4">
+            <div class="flex flex-wrap gap-2">
+              <button title="Ink Black" data-colour="black" onclick="toggleColour(this)" class="cf-swatch w-7 h-7 rounded-full" style="background:#0d0b09;border:1px solid rgba(0,0,0,.2);"></button>
+              <button title="Cream" data-colour="cream" onclick="toggleColour(this)" class="cf-swatch w-7 h-7 rounded-full" style="background:#f8f4ee;border:1px solid rgba(0,0,0,.15);"></button>
+              <button title="Tawny" data-colour="tawny" onclick="toggleColour(this)" class="cf-swatch w-7 h-7 rounded-full" style="background:#b8714a;"></button>
+              <button title="Forest" data-colour="forest" onclick="toggleColour(this)" class="cf-swatch w-7 h-7 rounded-full" style="background:#2a4a2a;"></button>
+              <button title="Plum" data-colour="plum" onclick="toggleColour(this)" class="cf-swatch w-7 h-7 rounded-full" style="background:#4a2a4a;"></button>
+              <button title="Dusty Pink" data-colour="pink" onclick="toggleColour(this)" class="cf-swatch w-7 h-7 rounded-full" style="background:#d4a8a8;border:1px solid rgba(0,0,0,.1);"></button>
+              <button title="Sage" data-colour="sage" onclick="toggleColour(this)" class="cf-swatch w-7 h-7 rounded-full" style="background:#8faa8f;"></button>
+              <button title="Camel" data-colour="camel" onclick="toggleColour(this)" class="cf-swatch w-7 h-7 rounded-full" style="background:#c2924a;"></button>
+              <button title="Navy" data-colour="navy" onclick="toggleColour(this)" class="cf-swatch w-7 h-7 rounded-full" style="background:#1a2744;"></button>
+              <button title="Rust" data-colour="rust" onclick="toggleColour(this)" class="cf-swatch w-7 h-7 rounded-full" style="background:#8b3a1e;"></button>
+            </div>
+            <p id="colour-hint" class="f-mono text-[.44rem] tracking-[.1em] text-dust/50 mt-3 hidden">Click again to deselect</p>
+          </div>
+        </div>
+        <div class="filter-section py-5">
+          <button class="filter-toggle w-full flex items-center justify-between" onclick="toggleSection(this)">
+            <span class="f-mono text-[.54rem] tracking-[.2em] uppercase text-ink">Tag</span>
+            <svg class="chevron open w-3.5 h-3.5 text-dust" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+          </button>
+          <div class="filter-body open mt-4 space-y-2.5">
+            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" class="filter-check filter-tag" value="sale" onchange="updateTagFilter()" /><span class="f-sans text-[.8rem] text-ink/55 group-hover:text-ink transition-colors">On Sale</span></label>
+            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" class="filter-check filter-tag" value="new_badge" onchange="updateTagFilter()" /><span class="f-sans text-[.8rem] text-ink/55 group-hover:text-ink transition-colors">New In</span></label>
+            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" class="filter-check filter-tag" value="limited" onchange="updateTagFilter()" /><span class="f-sans text-[.8rem] text-ink/55 group-hover:text-ink transition-colors">Limited Edition</span></label>
+          </div>
+        </div>
+        <div class="pt-6">
+          <div class="bg-cream-3 border-l-2 border-tawny px-5 py-5">
+            <p class="f-mono text-[.48rem] tracking-[.18em] uppercase text-tawny mb-2">Stylist's Pick</p>
+            <p class="f-serif italic text-[.95rem] text-ink/65 leading-[1.6] mb-4">"Layer the Cargo Jogger with the Oversized Graphic Tee for the season's defining off-duty look."</p>
+            <span class="f-sans text-[.7rem] text-dust font-light">— VELOUR Creative Team</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-5 border-b border-ink/8">
+        <div class="flex items-center gap-4">
+          <span class="f-mono text-[.52rem] tracking-[.14em] uppercase text-dust" id="result-count">Loading…</span>
+          <div id="mobile-active-tags" class="lg:hidden flex flex-wrap gap-1.5"></div>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="relative">
+            <button id="sort-btn" onclick="toggleSort()" class="flex items-center gap-2 f-mono text-[.52rem] tracking-[.14em] uppercase text-ink/50 hover:text-ink transition-colors border border-ink/12 px-4 py-2.5 hover:border-tawny">
+              Sort: <span id="sort-label">Featured</span>
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div id="sort-dropdown" class="absolute right-0 top-full mt-1 w-48 bg-cream border border-ink/10 shadow-xl z-20 py-2">
+              <button onclick="sortProducts('featured')" class="sort-opt w-full text-left px-5 py-2.5 f-mono text-[.5rem] tracking-[.12em] uppercase text-ink/55 hover:text-tawny hover:bg-cream-2 transition-colors">Featured</button>
+              <button onclick="sortProducts('price-asc')" class="sort-opt w-full text-left px-5 py-2.5 f-mono text-[.5rem] tracking-[.12em] uppercase text-ink/55 hover:text-tawny hover:bg-cream-2 transition-colors">Price: Low to High</button>
+              <button onclick="sortProducts('price-desc')" class="sort-opt w-full text-left px-5 py-2.5 f-mono text-[.5rem] tracking-[.12em] uppercase text-ink/55 hover:text-tawny hover:bg-cream-2 transition-colors">Price: High to Low</button>
+              <button onclick="sortProducts('name-asc')" class="sort-opt w-full text-left px-5 py-2.5 f-mono text-[.5rem] tracking-[.12em] uppercase text-ink/55 hover:text-tawny hover:bg-cream-2 transition-colors">A → Z</button>
+              <button onclick="sortProducts('newest')" class="sort-opt w-full text-left px-5 py-2.5 f-mono text-[.5rem] tracking-[.12em] uppercase text-ink/55 hover:text-tawny hover:bg-cream-2 transition-colors">Newest First</button>
+            </div>
+          </div>
+          <div class="hidden lg:flex items-center gap-1.5 border border-ink/10 p-1">
+            <button id="view-3" onclick="setView('grid-3')" class="view-btn active w-8 h-7 flex items-center justify-center hover:text-tawny transition-colors" title="3 columns">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16"><rect x="0" y="0" width="4" height="7"/><rect x="6" y="0" width="4" height="7"/><rect x="12" y="0" width="4" height="7"/><rect x="0" y="9" width="4" height="7"/><rect x="6" y="9" width="4" height="7"/><rect x="12" y="9" width="4" height="7"/></svg>
+            </button>
+            <button id="view-4" onclick="setView('grid-4')" class="view-btn w-8 h-7 flex items-center justify-center hover:text-tawny transition-colors" title="4 columns">
+              <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 16 16"><rect x="0" y="0" width="3" height="7"/><rect x="4.5" y="0" width="3" height="7"/><rect x="9" y="0" width="3" height="7"/><rect x="13.5" y="0" width="3" height="7"/><rect x="0" y="9" width="3" height="7"/><rect x="4.5" y="9" width="3" height="7"/><rect x="9" y="9" width="3" height="7"/><rect x="13.5" y="9" width="3" height="7"/></svg>
+            </button>
+            <button id="view-list" onclick="setView('list')" class="view-btn w-8 h-7 flex items-center justify-center hover:text-tawny transition-colors" title="List view">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3" cy="6" r="1.5" fill="currentColor"/><circle cx="3" cy="12" r="1.5" fill="currentColor"/><circle cx="3" cy="18" r="1.5" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="no-results" class="flex-col items-center justify-center text-center py-20 gap-4">
+        <svg class="w-10 h-10 text-dust/40" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <p class="f-serif italic text-xl text-ink/30">No pieces match your filters.</p>
+        <button onclick="clearAllFilters()" class="f-mono text-[.56rem] tracking-[.18em] uppercase text-tawny hover:text-ink transition-colors border-b border-current pb-0.5">Reset Filters</button>
+      </div>
+
+      <div id="products-grid" class="grid-3"></div>
+
+      <div class="text-center mt-14 pb-4">
+        <button id="load-more" class="inline-flex items-center gap-4 border border-ink text-ink f-mono text-[.6rem] tracking-[.2em] uppercase px-14 py-4 hover:bg-ink hover:text-cream transition-all duration-300 group">
+          <span id="load-more-text">Load More Pieces</span>
+          <span class="w-5 h-px bg-current group-hover:w-9 transition-all inline-block"></span>
+        </button>
+        <p id="load-more-counter" class="f-mono text-[.5rem] tracking-[.12em] uppercase text-dust/50 mt-3"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDITORIAL STRIP -->
+<section class="bg-cream-2 py-16 px-6 md:px-12 border-t border-ink/6 reveal">
+  <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-0 md:divide-x divide-ink/8">
+    <div class="text-center px-6">
+      <div class="w-10 h-10 border border-tawny/30 flex items-center justify-center text-tawny mx-auto mb-4"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+      <p class="f-serif font-semibold text-ink text-[1.05rem] mb-1.5">Couture Quality</p>
+      <p class="f-sans text-[.78rem] text-dust font-light leading-[1.8]">Master-tailored with intention at every stitch</p>
+    </div>
+    <div class="text-center px-6">
+      <div class="w-10 h-10 border border-tawny/30 flex items-center justify-center text-tawny mx-auto mb-4"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></div>
+      <p class="f-serif font-semibold text-ink text-[1.05rem] mb-1.5">Express Delivery</p>
+      <p class="f-sans text-[.78rem] text-dust font-light leading-[1.8]">Worldwide shipping within 3–5 business days</p>
+    </div>
+    <div class="text-center px-6">
+      <div class="w-10 h-10 border border-tawny/30 flex items-center justify-center text-tawny mx-auto mb-4"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <p class="f-serif font-semibold text-ink text-[1.05rem] mb-1.5">Free Returns</p>
+      <p class="f-sans text-[.78rem] text-dust font-light leading-[1.8]">30-day hassle-free return window, no questions</p>
+    </div>
+    <div class="text-center px-6">
+      <div class="w-10 h-10 border border-tawny/30 flex items-center justify-center text-tawny mx-auto mb-4"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <p class="f-serif font-semibold text-ink text-[1.05rem] mb-1.5">Sustainably Made</p>
+      <p class="f-sans text-[.78rem] text-dust font-light leading-[1.8]">Organic, deadstock, and ethically sourced materials</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[#080604] text-cream/35 px-6 md:px-12 pt-20 pb-10">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+    <div>
+      <div class="f-mono font-bold text-[1.6rem] tracking-[.28em] text-cream mb-5">VELOUR</div>
+      <p class="f-sans text-[.82rem] leading-[1.95] font-light max-w-[240px] mb-8">For women who dress with intention. Luxury clothing crafted to move with you — from Lagos to the world.</p>
+      <div class="flex gap-2.5">
+        <a href="#" class="w-8 h-8 border border-cream/10 flex items-center justify-center text-cream/25 hover:border-tawny hover:text-tawny transition-colors"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5ZM12 7a5 5 0 1 1 0 10A5 5 0 0 1 12 7Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.25-.75a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Z"/></svg></a>
+        <a href="#" class="w-8 h-8 border border-cream/10 flex items-center justify-center text-cream/25 hover:border-tawny hover:text-tawny transition-colors"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26L22.5 21.75h-6.75l-5.29-6.93-6.06 6.93H1.09l7.73-8.84L1.5 2.25h6.92l4.78 6.23 5.044-6.23z"/></svg></a>
+        <a href="#" class="w-8 h-8 border border-cream/10 flex items-center justify-center text-cream/25 hover:border-tawny hover:text-tawny transition-colors"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.2a2.84 2.84 0 0 0-2-2C19.7 3.8 12 3.8 12 3.8s-7.7 0-9.5.4a2.84 2.84 0 0 0-2 2A29.9 29.9 0 0 0 0 12a29.9 29.9 0 0 0 .5 5.8 2.84 2.84 0 0 0 2 2c1.8.4 9.5.4 9.5.4s7.7 0 9.5-.4a2.84 2.84 0 0 0 2-2A29.9 29.9 0 0 0 24 12a29.9 29.9 0 0 0-.5-5.8zM9.75 15.02V8.98l6.5 3.02-6.5 3.02z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <p class="f-mono text-[.56rem] tracking-[.22em] uppercase text-cream mb-6">Shop</p>
+      <ul class="space-y-3 list-none">
+        <li><a href="collections.html" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">New Arrivals</a></li>
+        <li><a href="collections.html?cat=street" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Streetwear</a></li>
+        <li><a href="collections.html?cat=urban" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Urban Fits</a></li>
+        <li><a href="collections.html?cat=access" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Accessories</a></li>
+        <li><a href="collections.html?cat=sale" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Sale</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-mono text-[.56rem] tracking-[.22em] uppercase text-cream mb-6">Company</p>
+      <ul class="space-y-3 list-none">
+        <li><a href="about.html" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Our Story</a></li>
+        <li><a href="lookbook.html" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Lookbook</a></li>
+        <li><a href="journal.html" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Journal</a></li>
+        <li><a href="careers.html" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Careers</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-mono text-[.56rem] tracking-[.22em] uppercase text-cream mb-6">Support</p>
+      <ul class="space-y-3 list-none">
+        <li><a href="#" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Size Guide</a></li>
+        <li><a href="#" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Returns &amp; Exchanges</a></li>
+        <li><a href="#" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Shipping Info</a></li>
+        <li><a href="#" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">FAQ</a></li>
+        <li><a href="contact.html" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto pt-7 border-t border-cream/5 flex flex-wrap items-center justify-between gap-4">
+    <p class="f-mono text-[.52rem] tracking-[.1em] text-cream/16">© 2026 VELOUR. All rights reserved. Made with intention.</p>
+    <div class="flex gap-5">
+      <a href="#" class="f-mono text-[.52rem] tracking-[.08em] text-cream/16 hover:text-tawny transition-colors">Privacy</a>
+      <a href="#" class="f-mono text-[.52rem] tracking-[.08em] text-cream/16 hover:text-tawny transition-colors">Terms</a>
+      <a href="#" class="f-mono text-[.52rem] tracking-[.08em] text-cream/16 hover:text-tawny transition-colors">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<button id="scroll-top" aria-label="Back to top" class="fixed bottom-7 right-7 z-30 w-10 h-10 bg-tawny text-cream flex items-center justify-center hover:bg-ink transition-colors duration-300">
+  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 19V5m0 0-7 7m7-7 7 7"/></svg>
+</button>
+
+<script>
+const PRODUCTS = [
+  {id:'p1',  name:'Oversized Graphic Tee',       cat:'street',     tag:'new_badge', price:89000,  origPrice:110000, label:'Streetwear',  colours:['black','tawny','cream'],          sizes:['XS','S','M','L','XL'],       img:'./images/img_3.jpg',   desc:'A deconstructed take on the classic tee. Garment-dyed cotton, dropped shoulders, extended back hem.'},
+  {id:'p2',  name:'Puffer Bomber Jacket',        cat:'urban new',  tag:'new_badge', price:145000, origPrice:null,   label:'Urban',       colours:['black','cream'],                  sizes:['S','M','L','XL','XXL'],      img:'./images/img_4.jpg',   desc:'Statement outerwear with a quilted silhouette. Fill-power insulation, oversized fit, ribbed cuffs.'},
+  {id:'p3',  name:'Cargo Jogger Pants',          cat:'street new', tag:'sale',      price:62000,  origPrice:85000,  label:'Streetwear',  colours:['cream','tawny'],                  sizes:['XS','S','M','L','XL','XXL'], img:'./images/img_5.jpg',   desc:'Six-pocket cargo silhouette reimagined in deadstock cotton twill. Elasticated waist, tapered leg.'},
+  {id:'p4',  name:'Utility Crossbody Bag',       cat:'access',     tag:'limited',   price:58000,  origPrice:null,   label:'Accessories', colours:['black','tawny'],                  sizes:['OS'],                        img:'./images/img_6.jpg',   desc:'Compact and architectural. Vachetta leather with aged brass hardware, adjustable strap.'},
+  {id:'p5',  name:'Washed Denim Hoodie',         cat:'street',     tag:'',          price:175000, origPrice:null,   label:'Streetwear',  colours:['black','plum'],                   sizes:['S','M','L','XL'],            img:'./images/img_7.jpg',   desc:'Japanese selvedge denim, garment-washed for a perfectly broken-in feel. Kangaroo pocket, dropped shoulders.'},
+  {id:'p6',  name:'Tech Fleece Track Jacket',    cat:'urban new',  tag:'new_badge', price:78000,  origPrice:null,   label:'Urban',       colours:['cream','black','sage'],            sizes:['XS','S','M','L','XL'],       img:'./images/img_8.jpg',  desc:'Performance fleece meets urban tailoring. Bonded seams, hidden pockets, full-length zip.'},
+  {id:'p7',  name:'Chunky Chain Necklace',       cat:'access new', tag:'new_badge', price:24500,  origPrice:null,   label:'Accessories', colours:['tawny','cream','camel'],           sizes:['OS'],                        img:'./images/img_9.jpg',  desc:'Architectural hardware jewellery. Solid brass curb chain, 18k gold flash-plated. Lobster clasp closure.'},
+  {id:'p8',  name:'Boxy Crop Windbreaker',       cat:'street new', tag:'new_badge', price:54000,  origPrice:null,   label:'Streetwear',  colours:['cream','pink','sage'],             sizes:['XS','S','M','L'],            img:'./images/img_10.jpg', desc:'Water-resistant ripstop nylon. Boxy cropped cut, adjustable hem, packable into chest pocket.'},
+  {id:'p9',  name:'Ribbed Knit Beanie',          cat:'access',     tag:'',          price:38500,  origPrice:null,   label:'Accessories', colours:['cream','black','tawny'],           sizes:['OS'],                        img:'./images/img_21.jpg', desc:'100% Mongolian cashmere in a fine rib knit. Slouchy fit, turned-up brim.'},
+  {id:'p10', name:'Silk Utility Trench',         cat:'urban',      tag:'',          price:110000, origPrice:null,   label:'Urban',       colours:['cream','black','camel'],           sizes:['XS','S','M','L','XL'],       img:'./images/img_22.jpg', desc:'Fluid silk-linen blend trench. Minimal hardware, self-belt, interior slip pocket.'},
+  {id:'p11', name:'Distressed Logo Sweatshirt',  cat:'street',     tag:'sale',      price:46000,  origPrice:64000,  label:'Streetwear',  colours:['black','tawny'],                  sizes:['S','M','L','XL','XXL'],      img:'./images/img_23.jpg', desc:'Heavyweight French terry. Vintage wash distressing, embroidered VELOUR wordmark, boxy silhouette.'},
+  {id:'p12', name:'Signature Leather Belt',      cat:'access',     tag:'limited',   price:68000,  origPrice:null,   label:'Accessories', colours:['tawny','black'],                  sizes:['S','M','L','XL'],            img:'./images/img_24.jpg', desc:'Full-grain Italian leather, 35mm width. Blind-embossed VELOUR logo, solid brass pin buckle.'},
+  {id:'p13', name:'Pleated Wide-Leg Trouser',    cat:'street',     tag:'',          price:92000,  origPrice:null,   label:'Streetwear',  colours:['cream','pink','black'],            sizes:['XS','S','M','L','XL'],       img:'./images/img_25.jpg', desc:'High-waisted wide leg with twin front pleats. Deadstock wool-blend suiting fabric, side zip closure.'},
+  {id:'p14', name:'Structured Wool Blazer',      cat:'urban new',  tag:'new_badge', price:220000, origPrice:null,   label:'Urban',       colours:['black','cream'],                  sizes:['XS','S','M','L','XL'],       img:'./images/img_26.jpg', desc:'Single-button wool blazer with sculpted shoulders. Patch pockets, pick-stitch detailing. Fully lined.'},
+  {id:'p15', name:'Mini Tote Bag',               cat:'access',     tag:'',          price:42000,  origPrice:null,   label:'Accessories', colours:['cream','black','tawny'],           sizes:['OS'],                        img:'./images/img_27.jpg', desc:'Structured pebbled leather mini tote. Internal zip pocket, removable card holder.'},
+  {id:'p16', name:'Open-Back Halter Top',        cat:'street new', tag:'new_badge', price:48000,  origPrice:null,   label:'Streetwear',  colours:['black','cream','rust'],            sizes:['XS','S','M','L'],            img:'./images/img_28.jpg', desc:'Stretch rib jersey, deep open back with tie closure. Pairs with everything.'},
+  {id:'p17', name:'Utility Cargo Vest',          cat:'street urban',tag:'',         price:67000,  origPrice:null,   label:'Streetwear',  colours:['camel','black','forest'],          sizes:['S','M','L','XL'],            img:'./images/img_29.jpg', desc:'Multi-pocket tactical vest in ripstop canvas. D-ring hardware, adjustable side tabs.'},
+  {id:'p18', name:'Minimal Hoop Earrings',       cat:'access new', tag:'new_badge', price:18500,  origPrice:null,   label:'Accessories', colours:['tawny','black'],                  sizes:['OS'],                        img:'./images/img_30.jpg', desc:'Sterling silver, 18k vermeil. 40mm diameter, lightweight drop for all-day wear.'},
+  {id:'p19', name:'Ribbed Midi Skirt',           cat:'urban new',  tag:'new_badge', price:72000,  origPrice:null,   label:'Urban',       colours:['black','tawny','rust'],            sizes:['XS','S','M','L','XL'],       img:'./images/img_31.jpg', desc:'Stretch viscose rib, midi length with side slit. Body-skimming silhouette, elasticated waist.'},
+  {id:'p20', name:'Deconstructed Denim Jacket',  cat:'street',     tag:'sale',      price:118000, origPrice:155000, label:'Streetwear',  colours:['black','plum','navy'],             sizes:['XS','S','M','L','XL','XXL'], img:'./images/img_32.jpg', desc:'Japanese denim, raw-edge detailing. Oversized fit, tonal stitching, removable collar.'},
+  {id:'p21', name:'Cashmere Turtleneck',         cat:'urban new',  tag:'new_badge', price:195000, origPrice:null,   label:'Urban',       colours:['cream','navy','forest'],           sizes:['XS','S','M','L'],            img:'./images/img_33.jpg', desc:'Grade-A Mongolian cashmere in a relaxed turtleneck. Dropped shoulder, ribbed cuffs and hem.'},
+  {id:'p22', name:'Chain-Link Bucket Hat',       cat:'access',     tag:'limited',   price:31000,  origPrice:null,   label:'Accessories', colours:['black','cream','camel'],           sizes:['OS'],                        img:'./images/img_34.jpg', desc:'Heavyweight canvas crown, chain-link trim at brim. Adjustable drawstring, woven logo patch.'},
+  {id:'p23', name:'Flare Leg Denim',             cat:'street new', tag:'new_badge', price:86000,  origPrice:null,   label:'Streetwear',  colours:['black','navy'],                   sizes:['XS','S','M','L','XL'],       img:'./images/img_35.jpg', desc:'High-rise flare cut in heavyweight selvedge denim. Felled seams, five-pocket construction.'},
+  {id:'p24', name:'Padded Shoulder Blazer',      cat:'urban',      tag:'',          price:168000, origPrice:null,   label:'Urban',       colours:['cream','black','plum'],            sizes:['XS','S','M','L','XL'],       img:'./images/img_36.jpg', desc:'Strong-shoulder blazer in brushed wool-blend. Single vent, welt pockets, fully lined.'},
+  {id:'p25', name:'Leather Ankle Boot',          cat:'access',     tag:'limited',   price:245000, origPrice:null,   label:'Accessories', colours:['black','tawny','camel'],           sizes:['36','37','38','39','40','41'], img:'./images/img_37.jpg', desc:'Full-grain leather, 6cm block heel. Side zip, square toe, leather sock lining.'},
+  {id:'p26', name:'Cropped MA-1 Bomber',         cat:'urban new',  tag:'new_badge', price:132000, origPrice:null,   label:'Urban',       colours:['sage','black','cream'],            sizes:['XS','S','M','L','XL'],       img:'./images/img_38.jpg', desc:'Nylon MA-1 silhouette cropped at hip. Reversible design, ribbed trims, contrast lining.'},
+  {id:'p27', name:'Sculptural Tote',             cat:'access new', tag:'new_badge', price:87000,  origPrice:null,   label:'Accessories', colours:['cream','black','tawny'],           sizes:['OS'],                        img:'./images/img_39.jpg', desc:'Rigid structured tote in pebbled leather. Magnetic closure, dual top handles, detachable strap.'},
+  {id:'p28', name:'Asymmetric Hem Dress',        cat:'urban street',tag:'sale',     price:95000,  origPrice:128000, label:'Urban',       colours:['black','rust'],                   sizes:['XS','S','M','L'],            img:'./images/img_40.jpg' , desc:'Jersey knit with asymmetric drape hem. Built-in shorts, hidden zip. For the woman who layers.'},
+  {id:'p29', name:'Thermal Long-Sleeve',         cat:'street',     tag:'',          price:44000,  origPrice:null,   label:'Streetwear',  colours:['cream','black','navy','tawny'],    sizes:['XS','S','M','L','XL','XXL'], img:'./images/img_41.jpg', desc:'Waffle-knit cotton thermal with elongated fit. Thumbhole cuffs, slightly cropped back hem.'},
+  {id:'p30', name:'Wrap Midi Skirt',             cat:'urban',      tag:'',          price:63000,  origPrice:null,   label:'Urban',       colours:['tawny','cream','rust'],            sizes:['XS','S','M','L','XL'],       img:'./images/img_42.jpg',  desc:'Bias-cut wrap silhouette in satin-finish fabric. Self-tie waist, asymmetric hem.'},
+  {id:'p31', name:'Printed Silk Scarf',          cat:'access',     tag:'',          price:29000,  origPrice:null,   label:'Accessories', colours:['tawny','cream','pink'],            sizes:['OS'],                        img:'./images/img_43.jpg', desc:'Hand-rolled edges, 90×90cm twill silk. Signature VELOUR print. Wear as neck tie or headband.'},
+  {id:'p32', name:'Double-Breasted Coat',        cat:'urban new',  tag:'new_badge', price:310000, origPrice:null,   label:'Urban',       colours:['black','camel','cream'],           sizes:['XS','S','M','L','XL'],       img:'./images/img_44.jpg', desc:'Oversized double-breasted wool coat. Notch lapel, horn buttons, satin-lined interior.'},
+  {id:'p33', name:'Biker Short Set',             cat:'street new', tag:'new_badge', price:58000,  origPrice:null,   label:'Streetwear',  colours:['black','plum'],                   sizes:['XS','S','M','L','XL'],       img:'./images/img_45.jpg', desc:'High-waisted biker short + matching crop top. Scuba fabric, stitch detail at hem.'},
+  {id:'p34', name:'Suede Chelsea Boot',          cat:'access',     tag:'sale',      price:189000, origPrice:230000, label:'Accessories', colours:['camel','black'],                  sizes:['36','37','38','39','40','41'], img:'./images/img_46.jpg', desc:'Premium suede upper, crepe rubber sole. Elastic gussets, stacked 4cm heel.'},
+  {id:'p35', name:'Workwear Straight Jean',      cat:'street',     tag:'',          price:97000,  origPrice:null,   label:'Streetwear',  colours:['black','navy'],                   sizes:['XS','S','M','L','XL','XXL'], img:'./images/img_47.jpg', desc:'Classic five-pocket straight cut in rigid denim. Mid-rise, clean silhouette, selvedge ID.'},
+  {id:'p36', name:'Satin Slip Dress',            cat:'urban',      tag:'limited',   price:84000,  origPrice:null,   label:'Urban',       colours:['cream','tawny','black'],           sizes:['XS','S','M','L'],            img:'./images/img_48.jpg', desc:'90s-inspired charmeuse slip. Adjustable straps, side slit, bias-cut for effortless drape.'},
+  {id:'p37', name:'Knit Vest Co-ord',            cat:'street urban',tag:'new_badge',price:74000,  origPrice:null,   label:'Streetwear',  colours:['cream','tawny','sage'],            sizes:['XS','S','M','L','XL'],       img:'./images/img_49.jpg', desc:'Open-stitch mesh knit vest and shorts set. Relaxed fit, co-ordinated ribbed trims.'},
+  {id:'p38', name:'Leather Gloves',              cat:'access',     tag:'limited',   price:52000,  origPrice:null,   label:'Accessories', colours:['black','tawny'],                  sizes:['S','M','L'],                 img:'./images/img_50.jpg', desc:'Nappa leather, cashmere-lined interior. Extended cuff, gold stud closures.'},
+  {id:'p39', name:'Balloon-Sleeve Shirt',        cat:'urban new',  tag:'new_badge', price:66000,  origPrice:null,   label:'Urban',       colours:['cream','pink','sage'],             sizes:['XS','S','M','L','XL'],       img:'./images/img_51.jpg', desc:'Poplin balloon sleeves, cropped body. Button placket, French cuffs.'},
+  {id:'p40', name:'Oversized Scarf Coat',        cat:'urban',      tag:'sale',      price:278000, origPrice:340000, label:'Urban',       colours:['camel','cream','black'],           sizes:['S','M','L','XL'],            img:'./images/img_52.jpg', desc:'Blanket-weight wool in oversized draped silhouette. Tonal self-belt, no buttons — pure form.'},
+  {id:'p41', name:'Racerback Sports Bra',        cat:'street',     tag:'',          price:34000,  origPrice:null,   label:'Streetwear',  colours:['black','tawny','sage'],            sizes:['XS','S','M','L','XL'],       img:'./images/img_53.jpg', desc:'High-support scuba fabric. Racerback cut, wire-free, seamless lining.'},
+  {id:'p42', name:'Wide Rib Cardigan',           cat:'urban',      tag:'new_badge', price:89000,  origPrice:null,   label:'Urban',       colours:['cream','plum','forest'],           sizes:['XS','S','M','L','XL'],       img:'./images/img_54.jpg', desc:'Chunky wide rib, longline silhouette. Button closure, oversized patch pockets.'},
+  {id:'p43', name:'Printed Co-ord Set',          cat:'street new', tag:'new_badge', price:112000, origPrice:null,   label:'Streetwear',  colours:['tawny','cream'],                  sizes:['XS','S','M','L','XL'],       img:'./images/img_55.jpg', desc:'Abstract print on stretch satin. Wide-leg trouser + matching crop blazer.'},
+  {id:'p44', name:'Suede Crossbody',             cat:'access new', tag:'new_badge', price:77000,  origPrice:null,   label:'Accessories', colours:['camel','tawny','black'],           sizes:['OS'],                        img:'./images/img_56.jpg', desc:'Suede with gold chain strap. Press-stud closure, interior zip pocket.'},
+  {id:'p45', name:'Jersey Maxi Dress',           cat:'urban',      tag:'',          price:79000,  origPrice:null,   label:'Urban',       colours:['black','rust','navy'],             sizes:['XS','S','M','L','XL','XXL'], img:'./images/img_57.jpg', desc:'Stretch jersey, floor-length silhouette with side slit. V-neck, racerback detail.'},
+  {id:'p46', name:'Lace-Trim Tank',              cat:'street',     tag:'sale',      price:28000,  origPrice:38000,  label:'Streetwear',  colours:['cream','black','pink'],            sizes:['XS','S','M','L'],            img:'./images/img_58.jpg', desc:'Cotton tank with delicate lace trim at neckline and hem. Relaxed boyfriend fit.'},
+  {id:'p47', name:'Embossed Card Wallet',        cat:'access',     tag:'',          price:22500,  origPrice:null,   label:'Accessories', colours:['black','tawny'],                  sizes:['OS'],                        img:'./images/img_59.jpg', desc:'Slim bi-fold card wallet in full-grain leather. 6 card slots, VELOUR emboss.'},
+  {id:'p48', name:'Patchwork Varsity Jacket',    cat:'street new', tag:'new_badge', price:157000, origPrice:null,   label:'Streetwear',  colours:['black','tawny','cream'],           sizes:['S','M','L','XL'],            img:'./images/img_60.jpg', desc:'Mixed fabric varsity with embroidered patchwork panels. Snap closures, ribbed trims.'},
+  {id:'p49', name:'Ballet Flat Shoe',            cat:'access new', tag:'new_badge', price:135000, origPrice:null,   label:'Accessories', colours:['black','cream','tawny','pink'],    sizes:['36','37','38','39','40','41'], img:'./images/img_61.jpg', desc:'Square-toe ballet flat, padded insole. Soft nappa upper, grosgrain bow.'},
+  {id:'p50', name:'Corset-Panel Jeans',          cat:'urban street',tag:'limited',  price:128000, origPrice:null,   label:'Urban',       colours:['black','navy'],                   sizes:['XS','S','M','L','XL'],       img:'./images/img_62.jpg', desc:'Denim with bonded corset panel front. Low-rise, straight leg, exposed boning detail.'},
+];
+
+const COLOUR_HEX = {black:'#0d0b09',cream:'#f8f4ee',tawny:'#b8714a',forest:'#2a4a2a',plum:'#4a2a4a',pink:'#d4a8a8',sage:'#8faa8f',camel:'#c2924a',navy:'#1a2744',rust:'#8b3a1e'};
+const COLOUR_LABEL = {black:'Black',cream:'Cream',tawny:'Tawny',forest:'Forest',plum:'Plum',pink:'Dusty Pink',sage:'Sage',camel:'Camel',navy:'Navy',rust:'Rust'};
+
+/* ─── CART — uses same key as index.html (velour_cart_v1) ── */
+const CART_KEY = 'velour_cart_v1';
+const Cart = {
+  items(){ try{ return JSON.parse(localStorage.getItem(CART_KEY))||[]; }catch{ return []; } },
+  save(i){ localStorage.setItem(CART_KEY,JSON.stringify(i)); },
+  add(p){
+    const list=this.items();
+    const key=p.id+'|'+p.size+'|'+p.colour;
+    const ex=list.find(i=>i.key===key);
+    if(ex){ ex.qty+=1; } else { list.push({...p,key,qty:1}); }
+    this.save(list); this.refresh(); this.flashBadge();
+  },
+  remove(key){ this.save(this.items().filter(i=>i.key!==key)); this.refresh(); },
+  updateQty(key,delta){
+    const list=this.items(); const it=list.find(i=>i.key===key);
+    if(!it)return; it.qty=Math.max(1,it.qty+delta);
+    this.save(list); this.refresh();
+  },
+  clear(){ this.save([]); this.refresh(); },
+  total(){ return this.items().reduce((s,i)=>s+i.price*i.qty,0); },
+  count(){ return this.items().reduce((s,i)=>s+i.qty,0); },
+  fmt(n){ return '₦'+n.toLocaleString('en-NG'); },
+  refresh(){
+    const list=this.items(); const cnt=this.count();
+    const badge=document.getElementById('cart-badge');
+    const dc=document.getElementById('cart-count-drawer');
+    if(badge){ badge.textContent=cnt; badge.classList.toggle('hidden',cnt===0); }
+    if(dc) dc.textContent=`(${cnt})`;
+    const sub=document.getElementById('cart-subtotal');
+    if(sub) sub.textContent=this.fmt(this.total());
+    const el=document.getElementById('cart-items');
+    const empty=document.getElementById('cart-empty');
+    const footer=document.getElementById('cart-footer');
+    if(!el) return;
+    if(list.length===0){
+      el.innerHTML=''; empty?.classList.remove('hidden'); footer?.classList.add('hidden');
+    } else {
+      empty?.classList.add('hidden'); footer?.classList.remove('hidden');
+      el.innerHTML=list.map(it=>`
+        <div class="cart-item flex gap-4 py-5">
+          <div class="w-16 h-20 shrink-0 overflow-hidden flex items-center justify-center text-dust" style="background:${it.bg||'#e0d6c8'}">
+            ${it.img?`<img src="${it.img}" class="w-full h-full object-cover" alt="${it.name}"/>`:`<svg class="w-5 h-5 opacity-25" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`}
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="f-mono text-[.44rem] tracking-[.12em] uppercase text-tawny mb-0.5">${it.label}</p>
+            <p class="f-serif font-semibold text-ink text-[.9rem] leading-tight mb-0.5">${it.name}</p>
+            <p class="f-mono text-[.46rem] tracking-[.1em] text-dust mb-1">${it.size?'Size: '+it.size:''}${it.size&&it.colour?' · ':''}${it.colour?it.colour.charAt(0).toUpperCase()+it.colour.slice(1):''}</p>
+            <p class="f-serif font-semibold text-[.88rem]">${this.fmt(it.price)}</p>
+            <div class="flex items-center gap-3 mt-2">
+              <button onclick="Cart.updateQty('${it.key}',-1)" class="w-6 h-6 border border-ink/14 flex items-center justify-center text-ink/50 hover:border-tawny hover:text-tawny transition-colors text-sm">−</button>
+              <span class="f-mono text-[.7rem] w-4 text-center">${it.qty}</span>
+              <button onclick="Cart.updateQty('${it.key}',1)" class="w-6 h-6 border border-ink/14 flex items-center justify-center text-ink/50 hover:border-tawny hover:text-tawny transition-colors text-sm">+</button>
+              <button onclick="Cart.remove('${it.key}')" class="ml-auto text-dust hover:text-tawny transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>`).join('');
+    }
+  },
+  flashBadge(){
+    const b=document.getElementById('cart-badge');
+    if(!b)return;
+    b.style.transform='scale(1.5)'; b.style.transition='transform .18s';
+    setTimeout(()=>{b.style.transform='scale(1)';},220);
+    this.openDrawer();
+  },
+  openDrawer(){ document.getElementById('cart-drawer')?.classList.add('open'); document.getElementById('cart-overlay')?.classList.add('open'); document.body.style.overflow='hidden'; },
+  closeDrawer(){ document.getElementById('cart-drawer')?.classList.remove('open'); document.getElementById('cart-overlay')?.classList.remove('open'); document.body.style.overflow=''; }
+};
+
+const WISH_KEY='velour_wish_v2';
+const Wish={
+  get(){ try{ return JSON.parse(localStorage.getItem(WISH_KEY))||[]; }catch{ return []; } },
+  save(w){ localStorage.setItem(WISH_KEY,JSON.stringify(w)); },
+  toggle(id){ let w=this.get(); const had=w.includes(id); w=had?w.filter(x=>x!==id):[...w,id]; this.save(w); this.syncUI(); showToast(had?'Removed from Wishlist':'♥ Added to Wishlist'); },
+  syncUI(){ const w=this.get(); document.querySelectorAll('.wish-btn').forEach(btn=>{ const id=btn.closest('.pcard')?.dataset.id; if(id) btn.classList.toggle('wished',w.includes(id)); }); }
+};
+
+function showToast(msg){
+  const t=document.getElementById('wish-toast');
+  if(!t)return; t.textContent=msg; t.classList.add('show');
+  clearTimeout(showToast._t); showToast._t=setTimeout(()=>t.classList.remove('show'),2000);
+}
+
+let activeCategories=[], activeTags=[], activeColours=[], activeSizeFilters=[], maxPrice=500000, currentSort='featured', currentView='grid-3', searchQuery='';
+const INITIAL_SHOW=12, BATCH=12;
+let shownCount=INITIAL_SHOW;
+let qvProduct=null, qvSelectedSize=null, qvSelectedColour=null;
+
+function buildCard(p, index){
+  const delay=['','reveal-delay-1','reveal-delay-2','reveal-delay-3'][index%4];
+  const badgeHtml = p.tag==='new_badge' ? `<span class="badge absolute top-3 left-3 bg-ink text-cream px-2.5 py-1.5 z-[2]">New</span>`
+    : p.tag==='sale' ? `<span class="badge absolute top-3 left-3 bg-tawny text-cream px-2.5 py-1.5 z-[2]">Sale</span>`
+    : p.tag==='limited' ? `<span class="badge absolute top-3 left-3 bg-tawny text-cream px-2.5 py-1.5 z-[2]">Limited</span>`
+    : '';
+  const swatchHtml = p.colours.slice(0,4).map(c=>`<span class="w-3 h-3 rounded-full inline-block" style="background:${COLOUR_HEX[c]||'#888'};border:1px solid rgba(0,0,0,0.15);" title="${c}"></span>`).join('');
+  const priceHtml = p.origPrice
+    ? `<div><span class="f-serif font-semibold text-[1rem]">${Cart.fmt(p.price)}</span><span class="f-sans text-[.76rem] text-dust line-through ml-1.5">${Cart.fmt(p.origPrice)}</span></div>`
+    : `<span class="f-serif font-semibold text-[1rem]">${Cart.fmt(p.price)}</span>`;
+  return `<div class="pcard reveal ${delay}" data-id="${p.id}" data-cat="${p.cat}" data-tag="${p.tag}" data-price="${p.price}" data-name="${p.name}" data-colours="${p.colours.join(' ')}" data-sizes="${p.sizes.join(',')}">
+    <div class="relative overflow-hidden mb-4" style="aspect-ratio:3/4;">
+      <div class="pcard-img img-slot absolute inset-0 ${p.img?'has-img':''}" style="background:${p.bg};">
+        ${p.img?`<img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover" />`:''}
+        <div class="img-slot-label"><svg class="w-6 h-6 text-ink/30" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
+      </div>
+      <div class="pcard-overlay absolute inset-0 z-[1]"></div>
+      ${badgeHtml}
+      <button class="wish-btn absolute top-3 right-3 w-8 h-8 bg-cream/80 flex items-center justify-center text-dust hover:text-tawny transition-colors z-[2]">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+      <div class="pcard-action absolute bottom-0 left-0 right-0 p-3 z-[2] flex gap-1.5">
+        <button class="add-to-cart flex-1 bg-ink text-cream f-mono text-[.5rem] tracking-[.14em] uppercase py-3 hover:bg-tawny transition-colors">Add to Bag</button>
+        <button class="quick-view w-10 bg-cream/90 text-ink hover:bg-tawny hover:text-cream transition-colors flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="pcard-body">
+      <p class="f-mono text-[.48rem] tracking-[.16em] uppercase text-tawny mb-1.5">${p.label}</p>
+      <h3 class="f-serif font-semibold text-ink text-[1.05rem] leading-tight mb-2.5">${p.name}</h3>
+      <div class="flex items-center justify-between">${priceHtml}<div class="flex gap-1">${swatchHtml}</div></div>
+    </div>
+  </div>`;
+}
+
+function renderGrid(){
+  const grid=document.getElementById('products-grid'); if(!grid) return;
+  const filtered=getFiltered(); const toShow=filtered.slice(0,shownCount);
+  grid.innerHTML=toShow.map((p,i)=>buildCard(p,i)).join('');
+  attachCardListeners(); Wish.syncUI(); updateResultCount(filtered.length); updateLoadMore(filtered.length); updateCategoryCounts();
+  document.querySelectorAll('.pcard.reveal').forEach(el=>revealObserver.observe(el));
+}
+
+function getFiltered(){
+  let list=[...PRODUCTS];
+  if(searchQuery){ const q=searchQuery.toLowerCase(); list=list.filter(p=>p.name.toLowerCase().includes(q)||p.label.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)); }
+  if(activeCategories.length>0) list=list.filter(p=>activeCategories.some(c=>p.cat.includes(c)));
+  if(activeTags.length>0) list=list.filter(p=>activeTags.some(t=>p.tag.includes(t)));
+  if(activeColours.length>0) list=list.filter(p=>activeColours.some(c=>p.colours.includes(c)));
+  if(activeSizeFilters.length>0) list=list.filter(p=>activeSizeFilters.some(s=>p.sizes.includes(s)));
+  list=list.filter(p=>p.price<=maxPrice);
+  if(currentSort==='price-asc') list.sort((a,b)=>a.price-b.price);
+  else if(currentSort==='price-desc') list.sort((a,b)=>b.price-a.price);
+  else if(currentSort==='name-asc') list.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(currentSort==='newest') list.sort((a,b)=>(b.tag.includes('new')?1:0)-(a.tag.includes('new')?1:0));
+  else list.sort((a,b)=>PRODUCTS.indexOf(a)-PRODUCTS.indexOf(b));
+  return list;
+}
+
+function updateCategoryCounts(){
+  ['all','street','urban','access','new'].forEach(cat=>{
+    const cnt=cat==='all'?PRODUCTS.length:PRODUCTS.filter(p=>p.cat.includes(cat)).length;
+    document.querySelectorAll(`.cat-count[data-count-for="${cat}"]`).forEach(el=>el.textContent=cnt);
+    document.querySelectorAll(`.sidebar-count[data-sc="${cat}"]`).forEach(el=>el.textContent=cnt);
+  });
+  const hero=document.getElementById('hero-total'); if(hero) hero.textContent=PRODUCTS.length;
+}
+
+function attachCardListeners(){
+  document.querySelectorAll('.add-to-cart').forEach(btn=>{
+    btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      const card=btn.closest('.pcard'); const pid=card.dataset.id; const prod=PRODUCTS.find(p=>p.id===pid); if(!prod) return;
+      if(prod.sizes.length>1 && prod.sizes[0]!=='OS'){ openQV(prod); return; }
+      Cart.add({id:prod.id,name:prod.name,price:prod.price,label:prod.label,img:prod.img,bg:prod.bg,size:prod.sizes[0]||'OS',colour:prod.colours[0],key:prod.id+'|'+(prod.sizes[0]||'OS')+'|'+prod.colours[0]});
+      const orig=btn.textContent; btn.textContent='✓ Added'; btn.disabled=true;
+      setTimeout(()=>{btn.textContent=orig;btn.disabled=false;},1400);
+    });
+  });
+  document.querySelectorAll('.quick-view').forEach(btn=>{
+    btn.addEventListener('click',e=>{ e.stopPropagation(); openQV(PRODUCTS.find(p=>p.id===btn.closest('.pcard').dataset.id)); });
+  });
+  document.querySelectorAll('.wish-btn').forEach(btn=>{
+    btn.addEventListener('click',e=>{ e.stopPropagation(); e.preventDefault(); Wish.toggle(btn.closest('.pcard')?.dataset.id); });
+  });
+}
+
+function openQV(prod){
+  if(!prod) return;
+  qvProduct=prod; qvSelectedSize=null; qvSelectedColour=prod.colours[0]||null;
+  document.getElementById('qv-name').textContent=prod.name;
+  document.getElementById('qv-label').textContent=prod.label;
+  document.getElementById('qv-price').textContent=Cart.fmt(prod.price);
+  document.getElementById('qv-desc').textContent=prod.desc;
+  const qvImg=document.getElementById('qv-img'); qvImg.style.background=prod.bg;
+  const old=qvImg.querySelector('img'); if(old) old.remove();
+  if(prod.img){ const img=document.createElement('img'); img.src=prod.img; img.alt=prod.name; img.className='absolute inset-0 w-full h-full object-cover'; qvImg.appendChild(img); qvImg.classList.add('has-img'); } else { qvImg.classList.remove('has-img'); }
+  const qvColours=document.getElementById('qv-colours');
+  qvColours.innerHTML=prod.colours.map(c=>`<button class="qv-colour-btn cf-swatch w-7 h-7 rounded-full ${c===qvSelectedColour?'selected':''}" data-c="${c}" style="background:${COLOUR_HEX[c]||'#888'};border:1px solid rgba(0,0,0,.15);" title="${COLOUR_LABEL[c]||c}"></button>`).join('');
+  document.getElementById('qv-selected-colour').textContent=qvSelectedColour?(COLOUR_LABEL[qvSelectedColour]||qvSelectedColour):'';
+  qvColours.querySelectorAll('.qv-colour-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{ qvSelectedColour=btn.dataset.c; qvColours.querySelectorAll('.qv-colour-btn').forEach(b=>b.classList.remove('selected')); btn.classList.add('selected'); document.getElementById('qv-selected-colour').textContent=COLOUR_LABEL[qvSelectedColour]||qvSelectedColour; });
+  });
+  const qvSizes=document.getElementById('qv-sizes');
+  qvSizes.innerHTML=prod.sizes.map(s=>`<button class="size-opt ${s===qvSelectedSize?'selected':''}" data-s="${s}">${s}</button>`).join('');
+  document.getElementById('qv-selected-size').textContent=qvSelectedSize||'';
+  qvSizes.querySelectorAll('.size-opt').forEach(btn=>{
+    btn.addEventListener('click',()=>{ qvSelectedSize=btn.dataset.s; qvSizes.querySelectorAll('.size-opt').forEach(b=>b.classList.remove('selected')); btn.classList.add('selected'); document.getElementById('qv-selected-size').textContent=qvSelectedSize; document.getElementById('qv-size-err').classList.add('hidden'); });
+  });
+  document.getElementById('qv-size-err').classList.add('hidden');
+  document.getElementById('qv-modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function updateFilters(){ activeCategories=[...document.querySelectorAll('.filter-check:not(.filter-tag):checked')].map(c=>c.value); shownCount=INITIAL_SHOW; renderGrid(); renderActiveTags(); }
+function updateTagFilter(){ activeTags=[...document.querySelectorAll('.filter-tag:checked')].map(c=>c.value); shownCount=INITIAL_SHOW; renderGrid(); renderActiveTags(); }
+function updatePriceLabel(val){ maxPrice=parseInt(val); document.getElementById('price-label').textContent=`Up to ₦${Math.round(maxPrice/1000)}k`; shownCount=INITIAL_SHOW; renderGrid(); }
+
+function toggleSizeFilter(btn){
+  const sz=btn.dataset.sz; const active=activeSizeFilters.includes(sz);
+  if(active){ activeSizeFilters=activeSizeFilters.filter(s=>s!==sz); btn.classList.remove('bg-ink','text-cream','border-ink'); btn.classList.add('border-ink/12'); }
+  else { activeSizeFilters.push(sz); btn.classList.add('bg-ink','text-cream','border-ink'); btn.classList.remove('border-ink/12'); }
+  shownCount=INITIAL_SHOW; renderGrid(); renderActiveTags();
+}
+
+function toggleColour(btn){
+  const c=btn.dataset.colour; const sel=btn.classList.contains('selected');
+  if(sel){ btn.classList.remove('selected'); activeColours=activeColours.filter(x=>x!==c); }
+  else { btn.classList.add('selected'); activeColours.push(c); }
+  document.getElementById('colour-hint').classList.toggle('hidden',activeColours.length===0);
+  shownCount=INITIAL_SHOW; renderGrid(); renderActiveTags();
+}
+
+function applyCategory(cat){
+  document.querySelectorAll('.filter-check:not(.filter-tag)').forEach(c=>c.checked=false);
+  activeCategories=[];
+  if(cat!=='all'){ const m=document.querySelector(`.filter-check[value="${cat}"]`); if(m){m.checked=true;activeCategories=[cat];} }
+  document.querySelectorAll('.cat-strip-btn').forEach(b=>{
+    const active=b.dataset.catbtn===cat;
+    b.classList.toggle('bg-tawny',active); b.classList.toggle('text-cream',active); b.classList.toggle('border-tawny',active);
+    b.classList.toggle('bg-cream-2',!active); b.classList.toggle('border-ink/10',!active);
+  });
+  shownCount=INITIAL_SHOW; renderGrid(); renderActiveTags();
+  document.getElementById('shop')?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function renderActiveTags(){
+  const container=document.getElementById('active-tags'); const wrapper=document.getElementById('active-filters'); const mContainer=document.getElementById('mobile-active-tags');
+  if(!container) return;
+  const labelMap={street:'Streetwear',urban:'Urban',new:'New Season',access:'Accessories',sale:'Sale',new_badge:'New In',limited:'Limited'};
+  const allActive=[...activeCategories,...activeTags,...activeColours,...activeSizeFilters];
+  if(allActive.length===0){ wrapper?.classList.add('hidden'); if(mContainer) mContainer.innerHTML=''; return; }
+  wrapper?.classList.remove('hidden');
+  const html=allActive.map(f=>`<span class="active-tag">${labelMap[f]||(COLOUR_LABEL[f]||f)}<button onclick="removeFilter('${f}')" class="hover:text-tawny transition-colors ml-1">✕</button></span>`).join('');
+  container.innerHTML=html; if(mContainer) mContainer.innerHTML=html;
+}
+
+function removeFilter(val){
+  const check=document.querySelector(`.filter-check[value="${val}"]`); if(check) check.checked=false;
+  activeCategories=activeCategories.filter(c=>c!==val); activeTags=activeTags.filter(t=>t!==val);
+  if(activeColours.includes(val)){ activeColours=activeColours.filter(c=>c!==val); document.querySelector(`.cf-swatch[data-colour="${val}"]`)?.classList.remove('selected'); document.getElementById('colour-hint')?.classList.toggle('hidden',activeColours.length===0); }
+  if(activeSizeFilters.includes(val)){ activeSizeFilters=activeSizeFilters.filter(s=>s!==val); document.querySelector(`.size-filter-btn[data-sz="${val}"]`)?.classList.remove('bg-ink','text-cream','border-ink'); document.querySelector(`.size-filter-btn[data-sz="${val}"]`)?.classList.add('border-ink/12'); }
+  shownCount=INITIAL_SHOW; renderGrid(); renderActiveTags();
+}
+
+function clearAllFilters(){
+  document.querySelectorAll('.filter-check').forEach(c=>c.checked=false);
+  activeCategories=[]; activeTags=[]; activeColours=[]; activeSizeFilters=[]; maxPrice=500000; searchQuery='';
+  const pr=document.getElementById('price-range'); if(pr) pr.value=500000;
+  document.getElementById('price-label').textContent='Up to ₦500k';
+  document.querySelectorAll('.cf-swatch').forEach(s=>s.classList.remove('selected'));
+  document.getElementById('colour-hint')?.classList.add('hidden');
+  document.querySelectorAll('.size-filter-btn').forEach(b=>{b.classList.remove('bg-ink','text-cream','border-ink');b.classList.add('border-ink/12');});
+  document.querySelectorAll('.cat-strip-btn').forEach((b,i)=>{
+    b.classList.toggle('bg-tawny',i===0); b.classList.toggle('text-cream',i===0); b.classList.toggle('border-tawny',i===0);
+    b.classList.toggle('bg-cream-2',i!==0); b.classList.toggle('border-ink/10',i!==0);
+  });
+  const si=document.getElementById('search-input'); if(si) si.value='';
+  shownCount=INITIAL_SHOW; renderGrid(); renderActiveTags();
+}
+
+function toggleSort(){ document.getElementById('sort-dropdown')?.classList.toggle('open'); }
+function sortProducts(val){
+  currentSort=val;
+  const labels={featured:'Featured','price-asc':'Low → High','price-desc':'High → Low','name-asc':'A → Z',newest:'Newest'};
+  document.getElementById('sort-label').textContent=labels[val]||val;
+  document.getElementById('sort-dropdown')?.classList.remove('open'); renderGrid();
+}
+
+function setView(v){
+  currentView=v; const grid=document.getElementById('products-grid'); if(!grid) return; grid.className=v;
+  if(v==='list'){ grid.querySelectorAll('.pcard').forEach(card=>{ card.classList.add('list-view'); const iw=card.querySelector('.relative.overflow-hidden.mb-4'); if(iw){iw.classList.remove('mb-4');iw.classList.add('pcard-thumb');} }); }
+  else { grid.querySelectorAll('.pcard').forEach(card=>{ card.classList.remove('list-view'); const th=card.querySelector('.pcard-thumb'); if(th){th.classList.remove('pcard-thumb');th.classList.add('mb-4');} }); }
+  document.querySelectorAll('.view-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById({'grid-3':'view-3','grid-4':'view-4',list:'view-list'}[v])?.classList.add('active');
+}
+
+function toggleSection(btn){ const body=btn.nextElementSibling; const chev=btn.querySelector('.chevron'); if(!body)return; const open=body.classList.contains('open'); body.classList.toggle('open',!open); body.classList.toggle('closed',open); chev?.classList.toggle('open',!open); }
+function loadMore(){ shownCount+=BATCH; renderGrid(); }
+function updateResultCount(total){
+  const shown=Math.min(shownCount,total);
+  document.getElementById('result-count').textContent=`Showing ${shown} of ${total} piece${total!==1?'s':''}`;
+  document.getElementById('no-results')?.classList.toggle('show',total===0);
+}
+function updateLoadMore(total){
+  const shown=Math.min(shownCount,total); const btn=document.getElementById('load-more'); const counter=document.getElementById('load-more-counter'); const txt=document.getElementById('load-more-text');
+  if(shown>=total){ btn?.classList.add('opacity-40','cursor-not-allowed'); if(txt) txt.textContent='All Pieces Loaded ✓'; if(counter) counter.textContent=`All ${total} pieces shown`; }
+  else { btn?.classList.remove('opacity-40','cursor-not-allowed'); if(txt) txt.textContent='Load More Pieces'; if(counter) counter.textContent=`Showing ${shown} of ${total} pieces`; }
+}
+
+const revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('in');revealObserver.unobserve(e.target);} });
+},{threshold:0.06});
+
+document.addEventListener('DOMContentLoaded',()=>{
+  Cart.refresh(); Wish.syncUI(); renderGrid();
+
+  const params=new URLSearchParams(window.location.search);
+  const catParam=params.get('cat');
+  if(catParam){ setTimeout(()=>applyCategory(catParam),80); }
+
+  document.getElementById('cart-btn')?.addEventListener('click',()=>Cart.openDrawer());
+  document.getElementById('close-cart')?.addEventListener('click',()=>Cart.closeDrawer());
+  document.getElementById('cart-overlay')?.addEventListener('click',()=>Cart.closeDrawer());
+  document.getElementById('clear-cart')?.addEventListener('click',()=>{ if(confirm('Clear your bag?')) Cart.clear(); });
+
+  document.getElementById('close-qv')?.addEventListener('click',()=>{ document.getElementById('qv-modal').classList.remove('open'); document.body.style.overflow=''; });
+  document.getElementById('qv-modal')?.addEventListener('click',e=>{ if(e.target===document.getElementById('qv-modal')){ document.getElementById('qv-modal').classList.remove('open'); document.body.style.overflow=''; } });
+  document.getElementById('qv-add')?.addEventListener('click',()=>{
+    if(!qvProduct) return;
+    const needsSize=qvProduct.sizes.length>1||qvProduct.sizes[0]!=='OS';
+    if(needsSize&&!qvSelectedSize){ document.getElementById('qv-size-err').classList.remove('hidden'); return; }
+    Cart.add({id:qvProduct.id,name:qvProduct.name,price:qvProduct.price,label:qvProduct.label,img:qvProduct.img,bg:qvProduct.bg,size:qvSelectedSize||qvProduct.sizes[0],colour:qvSelectedColour||qvProduct.colours[0]});
+    document.getElementById('qv-modal').classList.remove('open'); document.body.style.overflow='';
+  });
+
+  document.getElementById('load-more')?.addEventListener('click',()=>{ if(!document.getElementById('load-more').classList.contains('cursor-not-allowed')) loadMore(); });
+
+  document.getElementById('search-btn')?.addEventListener('click',()=>{ const bar=document.getElementById('search-bar'); bar?.classList.toggle('open'); if(bar?.classList.contains('open')) document.getElementById('search-input')?.focus(); });
+  document.getElementById('search-input')?.addEventListener('input',e=>{ searchQuery=e.target.value.trim(); shownCount=INITIAL_SHOW; renderGrid(); });
+
+  const mobNav=document.getElementById('mob-nav'); const mobOv=document.getElementById('mob-overlay'); const ham=document.getElementById('ham-btn');
+  const openMob=()=>{ mobNav.classList.add('open'); mobOv.classList.add('open'); document.body.style.overflow='hidden'; ham?.setAttribute('aria-expanded','true'); };
+  const closeMob=()=>{ mobNav.classList.remove('open'); mobOv.classList.remove('open'); document.body.style.overflow=''; ham?.setAttribute('aria-expanded','false'); };
+  ham?.addEventListener('click',openMob);
+  document.getElementById('close-mob')?.addEventListener('click',closeMob);
+  mobOv?.addEventListener('click',closeMob);
+  mobNav?.querySelectorAll('a').forEach(l=>l.addEventListener('click',closeMob));
+
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeMob(); Cart.closeDrawer(); document.getElementById('qv-modal')?.classList.remove('open'); document.body.style.overflow=''; } });
+  document.getElementById('filter-toggle-mob')?.addEventListener('click',()=>{ const sb=document.getElementById('sidebar'); sb?.classList.toggle('hidden'); sb?.classList.toggle('block'); });
+  document.addEventListener('click',e=>{ if(!e.target.closest('#sort-btn')&&!e.target.closest('#sort-dropdown')) document.getElementById('sort-dropdown')?.classList.remove('open'); });
+
+  const stb=document.getElementById('scroll-top');
+  window.addEventListener('scroll',()=>stb?.classList.toggle('show',window.scrollY>400));
+  stb?.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+  const ticker=document.querySelector('.ticker-track'); if(ticker) ticker.innerHTML+=ticker.innerHTML;
+  document.querySelectorAll('.reveal:not(.pcard)').forEach(el=>revealObserver.observe(el));
+});
+</script>
+</body>
+</html>

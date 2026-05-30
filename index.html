@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELOUR — Luxury Clothing</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@200;300;400;500&family=Syncopate:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style type="text/tailwindcss">
+    @theme {
+      --color-ink:      #0d0b09;
+      --color-ink-2:    #1c1814;
+      --color-ink-3:    #2e2820;
+      --color-cream:    #f8f4ee;
+      --color-cream-2:  #ede7dc;
+      --color-cream-3:  #e0d6c8;
+      --color-tawny:    #b8714a;
+      --color-tawny-2:  #cc8a65;
+      --color-dust:     #8a8078;
+      --color-dust-2:   #b0a898;
+      --font-serif:  'Cormorant Garamond', Georgia, serif;
+      --font-sans:   'DM Sans', sans-serif;
+      --font-mono:   'Syncopate', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; }
+    body { font-family: var(--font-sans); background: var(--color-cream); color: var(--color-ink); }
+
+    .f-serif { font-family: var(--font-serif); }
+    .f-sans  { font-family: var(--font-sans); }
+    .f-mono  { font-family: var(--font-mono); }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--color-ink); }
+    ::-webkit-scrollbar-thumb { background: var(--color-tawny); }
+
+    /* ── Marquee ── */
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .ticker-track { animation: ticker 38s linear infinite; }
+
+    /* ── Fade-in on scroll ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.72s cubic-bezier(.16,1,.3,1), transform 0.72s cubic-bezier(.16,1,.3,1);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── Hero lines ── */
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(50px) skewY(2deg); }
+      to   { opacity: 1; transform: translateY(0) skewY(0deg); }
+    }
+    .hero-line-1 { animation: slideIn .9s cubic-bezier(.16,1,.3,1) .2s both; }
+    .hero-line-2 { animation: slideIn .9s cubic-bezier(.16,1,.3,1) .38s both; }
+    .hero-line-3 { animation: slideIn .9s cubic-bezier(.16,1,.3,1) .56s both; }
+    .hero-sub    { animation: slideIn .9s cubic-bezier(.16,1,.3,1) .74s both; }
+    .hero-cta    { animation: slideIn .9s cubic-bezier(.16,1,.3,1) .9s  both; }
+
+    /* ── Nav underline ── */
+    .nav-item { position: relative; }
+    .nav-item::after {
+      content: ''; position: absolute;
+      left: 50%; right: 50%; bottom: -3px;
+      height: 1px; background: var(--color-tawny);
+      transition: left .22s, right .22s;
+    }
+    .nav-item:hover::after { left: 0; right: 0; }
+
+    /* ── Product card ── */
+    .pcard-img { transition: transform .65s cubic-bezier(.16,1,.3,1); }
+    .pcard:hover .pcard-img { transform: scale(1.055); }
+    .pcard-action {
+      transform: translateY(8px);
+      opacity: 0;
+      transition: transform .25s ease, opacity .25s ease;
+    }
+    .pcard:hover .pcard-action { transform: translateY(0); opacity: 1; }
+
+    /* ── Category cards ── */
+    .ccard-img { transition: transform .6s cubic-bezier(.16,1,.3,1); }
+    .ccard:hover .ccard-img { transform: scale(1.07); }
+    .ccard-text { transition: background .28s; }
+    .ccard:hover .ccard-text { background: rgba(184,113,74,.9); }
+
+    /* ── Cart drawer ── */
+    #cart-drawer {
+      transform: translateX(100%);
+      transition: transform .42s cubic-bezier(.4,0,.2,1);
+    }
+    #cart-drawer.open { transform: translateX(0); }
+    #cart-overlay { opacity: 0; pointer-events: none; transition: opacity .3s; }
+    #cart-overlay.open { opacity: 1; pointer-events: all; }
+
+    /* ── Mobile nav ── */
+    #mob-nav {
+      position: fixed;
+      top: 0; left: 0;
+      height: 100%;
+      width: min(290px, 82vw);
+      background: var(--color-cream);
+      z-index: 46;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      box-shadow: 4px 0 32px rgba(0,0,0,.18);
+      transform: translateX(-100%);
+      transition: transform .4s cubic-bezier(.4,0,.2,1);
+      overflow-y: auto;
+    }
+    #mob-nav.open { transform: translateX(0); }
+    #mob-overlay { opacity: 0; pointer-events: none; transition: opacity .28s; }
+    #mob-overlay.open { opacity: 1; pointer-events: all; }
+
+    /* ── Search ── */
+    #search-bar { max-height: 0; overflow: hidden; transition: max-height .32s ease; }
+    #search-bar.open { max-height: 70px; }
+
+    /* ── Scroll top ── */
+    #scroll-top { opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .28s, transform .28s; }
+    #scroll-top.show { opacity: 1; pointer-events: all; transform: translateY(0); }
+
+    /* ── Image placeholder ── */
+    .img-slot {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(0,0,0,.04) 0px, rgba(0,0,0,.04) 1px,
+        transparent 1px, transparent 8px
+      );
+      border: 1px dashed rgba(0,0,0,.12);
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .img-slot img:not([src]), .img-slot img[src=""] { display: none; }
+    .img-slot-label {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      opacity: .55; pointer-events: none;
+      text-align: center;
+      position: relative; z-index: 1;
+    }
+    .img-slot.has-img img { display: block; }
+
+    /* ── Lookbook strip ── */
+    .lb-strip { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4px; }
+
+    /* ── Testimonial card ── */
+    .tcard { transition: border-color .25s; }
+    .tcard:hover { border-color: var(--color-tawny) !important; }
+
+    /* ── Blog cards ── */
+    .bcard-img { transition: transform .5s ease; }
+    .bcard:hover .bcard-img { transform: scale(1.05); }
+
+    /* ── Feature tiles ── */
+    .ftile { transition: border-color .25s, transform .25s; }
+    .ftile:hover { border-color: var(--color-tawny); transform: translateY(-4px); }
+    .ftile-icon { transition: background .25s, color .25s; }
+    .ftile:hover .ftile-icon { background: var(--color-tawny); color: #fff; }
+
+    /* ── Cart item ── */
+    .cart-item + .cart-item { border-top: 1px solid rgba(0,0,0,.06); }
+
+    /* Tag badge */
+    .badge { font-family: var(--font-mono); font-size: .5rem; letter-spacing: .14em; text-transform: uppercase; }
+
+    /* Grain overlay on hero */
+    #hero-grain {
+      position: absolute; inset: 0; pointer-events: none; z-index: 2;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: .04;
+    }
+
+    @keyframes pulse-dot { 0%,100%{opacity:.4;transform:scale(1)} 50%{opacity:1;transform:scale(1.5)} }
+    .pulse-dot { animation: pulse-dot 2.4s ease-in-out infinite; }
+
+    /* ── Wishlist heart ── */
+    @keyframes heartPop {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.5); }
+      70%  { transform: scale(.85); }
+      100% { transform: scale(1); }
+    }
+    .wish-btn svg { transition: fill .2s ease, stroke .2s ease; }
+    .wish-btn.wished { color: #b8714a !important; }
+    .wish-btn.wished svg {
+      fill: #b8714a;
+      stroke: #b8714a;
+      animation: heartPop .4s cubic-bezier(.16,1,.3,1) both;
+    }
+    .wish-btn:not(.wished):hover svg { fill: rgba(184,113,74,.22); }
+
+    /* ── Wishlist toast ── */
+    #wish-toast {
+      position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(12px);
+      background: var(--color-ink); color: var(--color-cream);
+      font-family: var(--font-mono); font-size: .54rem; letter-spacing: .18em; text-transform: uppercase;
+      padding: 12px 24px; z-index: 999;
+      opacity: 0; pointer-events: none;
+      transition: opacity .22s, transform .22s;
+      white-space: nowrap;
+    }
+    #wish-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ── NAVBAR MOBILE FIX ── */
+    /* Topbar: hide phone number on very small screens */
+    @media (max-width: 380px) {
+      .topbar-phone { display: none; }
+    }
+
+    /* Nav: lock height, prevent overflow */
+    #main-nav {
+      height: 60px;
+    }
+    @media (min-width: 1024px) {
+      #main-nav { height: 68px; }
+    }
+
+    /* Nav logo: always centered on mobile, left-aligned on desktop */
+    #nav-logo {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    @media (min-width: 1024px) {
+      #nav-logo {
+        position: static;
+        transform: none;
+      }
+    }
+
+    /* Mobile nav inner layout */
+    .mob-nav-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px 20px;
+      border-bottom: 1px solid rgba(13,11,9,.06);
+      flex-shrink: 0;
+    }
+    .mob-nav-body {
+      flex: 1;
+      padding: 8px 0;
+      overflow-y: auto;
+    }
+    .mob-nav-footer {
+      padding: 20px 24px;
+      border-top: 1px solid rgba(13,11,9,.06);
+      flex-shrink: 0;
+    }
+    .mob-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      font-family: var(--font-sans);
+      font-size: .72rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: rgba(13,11,9,.5);
+      transition: color .2s, background .2s;
+      border-bottom: 1px solid rgba(13,11,9,.05);
+    }
+    .mob-link:hover, .mob-link:active { color: var(--color-tawny); background: rgba(184,113,74,.04); }
+    .mob-link-arrow { opacity: .2; font-size: 14px; transition: opacity .2s, transform .2s; }
+    .mob-link:hover .mob-link-arrow { opacity: .7; transform: translateX(3px); }
+  </style>
+
+  <style>
+    /* WHY VELOUR section */
+    .vl-section { font-family: 'DM Sans', sans-serif; background: #F7F4EF; padding: 4rem 2rem; }
+    .vl-eyebrow { font-size: 10px; letter-spacing: .32em; text-transform: uppercase; color: #9E6B45; font-weight: 400; margin-bottom: .6rem; }
+    .vl-heading { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 300; color: #1E1C18; line-height: 1.15; margin: 0 0 1rem; }
+    .vl-heading em { color: #9E6B45; font-style: italic; font-weight: 300; }
+    .vl-rule { width: 40px; height: 1px; background: #9E6B45; margin: 0 auto 3rem; }
+    .vl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+    .vl-tile { position: relative; background: #F7F4EF; padding: 3rem 2.5rem 3rem; border-left: 0.5px solid rgba(30,28,24,.12); transition: background .35s; cursor: default; overflow: hidden; }
+    .vl-tile:first-child { border-left: none; }
+    .vl-tile::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: #9E6B45; transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.25,.8,.25,1); }
+    .vl-tile:hover::before { transform: scaleX(1); }
+    .vl-tile:hover { background: #F0EBE3; }
+    .vl-num { font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 300; color: rgba(158,107,69,.13); line-height: 1; position: absolute; top: 1.2rem; right: 1.8rem; letter-spacing: -.02em; pointer-events: none; }
+    .vl-icon { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; border: 0.5px solid rgba(30,28,24,.18); }
+    .vl-icon svg { width: 18px; height: 18px; stroke: #1E1C18; fill: none; stroke-width: 1.5; }
+    .vl-tile-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 500; color: #1E1C18; margin: 0 0 .9rem; letter-spacing: .01em; }
+    .vl-tile-body { font-size: 12.5px; color: #7A7265; line-height: 2; font-weight: 300; letter-spacing: .01em; margin: 0; }
+    .vl-tag { display: inline-block; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: #9E6B45; border: 0.5px solid #9E6B45; padding: 3px 8px; margin-bottom: 1.2rem; }
+    @media (max-width: 600px) {
+      .vl-grid { grid-template-columns: 1fr; }
+      .vl-tile { border-left: none; border-top: 0.5px solid rgba(30,28,24,.12); }
+      .vl-tile:first-child { border-top: none; }
+    }
+  </style>
+</head>
+
+<body class="bg-cream text-ink overflow-x-hidden">
+
+<!-- Wishlist toast -->
+<div id="wish-toast">♥ Added to Wishlist</div>
+
+<!-- ═══════════════════════════════════════════
+     CART DRAWER
+═══════════════════════════════════════════ -->
+<div id="cart-overlay" class="fixed inset-0 bg-ink/50 backdrop-blur-sm z-50"></div>
+
+<div id="cart-drawer" class="fixed top-0 right-0 h-full w-[min(420px,95vw)] bg-cream z-[60] flex flex-col shadow-2xl">
+  <div class="flex items-center justify-between px-7 py-6 border-b border-ink/8">
+    <div>
+      <p class="f-mono text-[.58rem] tracking-[.22em] uppercase text-tawny mb-1">Your Selection</p>
+      <h2 class="f-serif text-2xl font-semibold text-ink">Shopping Bag <span id="cart-count-drawer" class="text-tawny text-xl">(0)</span></h2>
+    </div>
+    <button id="close-cart" class="w-9 h-9 flex items-center justify-center text-dust hover:text-tawny transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div id="cart-items" class="flex-1 overflow-y-auto px-7 py-4 space-y-0"></div>
+  <div id="cart-empty" class="flex-1 flex flex-col items-center justify-center text-center px-7 py-12">
+    <div class="w-16 h-16 border border-ink/10 flex items-center justify-center text-dust mb-5">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    </div>
+    <p class="f-serif italic text-xl text-ink/40 mb-2">Your bag is empty</p>
+    <p class="f-sans text-sm text-dust font-light">Discover pieces made to be worn.</p>
+  </div>
+  <div id="cart-footer" class="hidden border-t border-ink/8 px-7 py-6 space-y-4">
+    <div class="flex items-center justify-between">
+      <span class="f-sans text-[.78rem] tracking-wide text-dust uppercase font-medium">Subtotal</span>
+      <span id="cart-subtotal" class="f-serif text-2xl font-semibold">₦0</span>
+    </div>
+    <p class="f-sans text-[.72rem] text-dust font-light">Shipping &amp; taxes calculated at checkout.</p>
+    <button class="w-full bg-ink text-cream f-mono text-[.6rem] tracking-[.2em] uppercase py-4 hover:bg-tawny transition-colors duration-300">Proceed to Checkout</button>
+    <button id="clear-cart" class="w-full border border-ink/12 text-dust f-mono text-[.58rem] tracking-[.18em] uppercase py-3 hover:border-tawny hover:text-tawny transition-colors">Clear Bag</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TOPBAR
+═══════════════════════════════════════════ -->
+<div class="bg-ink text-cream/40 f-mono text-[.55rem] tracking-[.24em] uppercase px-4 md:px-12 py-2.5 flex items-center justify-between relative">
+  <span class="topbar-phone">+234 8100 333 113</span>
+  <div class="hidden md:block absolute left-1/2 -translate-x-1/2 bg-tawny text-cream text-[.54rem] tracking-[.12em] px-8 py-1 uppercase">
+    Free Returns · SS 2026 Collection Now Live
+  </div>
+  <!-- On mobile, show promo text centered -->
+  <div class="md:hidden flex-1 text-center text-[.5rem] tracking-[.1em] text-tawny">
+    Free Returns · SS 2026
+  </div>
+  <div class="flex items-center gap-3 shrink-0">
+    <a href="#" class="hover:text-tawny-2 transition-colors">EN</a>
+    <span class="opacity-20">|</span>
+    <a href="#" class="hover:text-tawny-2 transition-colors">₦</a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR — MOBILE-FIRST REWRITE
+═══════════════════════════════════════════ -->
+<nav id="main-nav" class="sticky top-0 z-40 bg-cream/96 backdrop-blur-md border-b border-ink/6 flex items-center justify-between px-4 md:px-8 lg:px-12 relative">
+
+  <!-- LEFT: Hamburger (mobile) | empty spacer (desktop) -->
+  <div class="flex items-center w-[80px] lg:w-auto">
+    <!-- Hamburger — mobile only -->
+    <button id="ham-btn" class="lg:hidden flex flex-col gap-[5px] p-2 -ml-2 group" aria-label="Open menu" aria-expanded="false">
+      <span class="w-5 h-px bg-ink group-hover:bg-tawny transition-colors duration-200"></span>
+      <span class="w-3.5 h-px bg-ink group-hover:w-5 group-hover:bg-tawny transition-all duration-200"></span>
+      <span class="w-5 h-px bg-ink group-hover:bg-tawny transition-colors duration-200"></span>
+    </button>
+
+    <!-- Desktop nav links (left / center area) -->
+    <ul class="hidden lg:flex items-center list-none gap-0 ml-4">
+      <li><a href="index.html"       class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase text-ink/55 hover:text-ink px-4 py-2 block transition-colors">Home</a></li>
+      <li><a href="collections.html" class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase text-ink/55 hover:text-ink px-4 py-2 block transition-colors">Collections</a></li>
+      <li><a href="lookbook.html"    class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase text-ink/55 hover:text-ink px-4 py-2 block transition-colors">Lookbook</a></li>
+      <li><a href="journal.html"     class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase text-ink/55 hover:text-ink px-4 py-2 block transition-colors">Journal</a></li>
+      <li><a href="contact.html"     class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase text-ink/55 hover:text-ink px-4 py-2 block transition-colors">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- CENTER: Logo — absolutely centered on mobile, static on desktop -->
+  <a href="index.html" id="nav-logo" class="f-mono font-bold text-[1.25rem] md:text-[1.4rem] lg:text-[1.5rem] tracking-[.28em] text-ink select-none whitespace-nowrap">VELOUR</a>
+
+  <!-- RIGHT: Icons -->
+  <div class="flex items-center gap-0 w-[80px] lg:w-auto justify-end">
+    <button id="search-btn" class="w-10 h-10 flex items-center justify-center text-ink/50 hover:text-tawny transition-colors" aria-label="Search">
+      <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    </button>
+    <button class="hidden sm:flex w-10 h-10 items-center justify-center text-ink/50 hover:text-tawny transition-colors" aria-label="Wishlist">
+      <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </button>
+    <button id="cart-btn" class="relative w-10 h-10 flex items-center justify-center text-ink/50 hover:text-tawny transition-colors" aria-label="Shopping bag">
+      <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span id="cart-badge" class="absolute top-1.5 right-1.5 w-3.5 h-3.5 bg-tawny text-cream text-[.48rem] font-bold rounded-full flex items-center justify-center hidden">0</span>
+    </button>
+    <a href="collections.html" class="hidden lg:block ml-2 bg-ink text-cream f-mono text-[.6rem] tracking-[.18em] uppercase px-6 py-2.5 hover:bg-tawny transition-colors duration-300 whitespace-nowrap">
+      Shop
+    </a>
+  </div>
+</nav>
+
+<!-- Search bar -->
+<div id="search-bar" class="bg-cream-2 border-b border-ink/8 px-4 md:px-12 overflow-hidden">
+  <div class="py-3.5">
+    <input type="text" placeholder="Search collections, styles…"
+      class="w-full bg-transparent border-b border-ink/18 pb-2 f-serif italic text-[1.1rem] text-ink outline-none placeholder:text-dust focus:border-tawny transition-colors" />
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MOBILE NAV DRAWER
+═══════════════════════════════════════════ -->
+<div id="mob-overlay" class="fixed inset-0 bg-ink/55 backdrop-blur-sm z-[45]"></div>
+
+<div id="mob-nav" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <!-- Header -->
+  <div class="mob-nav-header">
+    <span class="f-mono font-bold text-[1.2rem] tracking-[.26em] text-ink">VELOUR</span>
+    <button id="close-mob" class="w-9 h-9 flex items-center justify-center text-dust hover:text-tawny transition-colors -mr-2" aria-label="Close menu">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <!-- Nav links -->
+  <nav class="mob-nav-body">
+    <a href="index.html"       class="mob-link">Home <span class="mob-link-arrow">→</span></a>
+    <a href="collections.html" class="mob-link">Collections <span class="mob-link-arrow">→</span></a>
+    <a href="lookbook.html"    class="mob-link">Lookbook <span class="mob-link-arrow">→</span></a>
+    <a href="journal.html"     class="mob-link">Journal <span class="mob-link-arrow">→</span></a>
+    <a href="contact.html"     class="mob-link">Contact <span class="mob-link-arrow">→</span></a>
+
+    <!-- Mobile-only extras -->
+    <div class="px-6 pt-6 pb-2">
+      <p class="f-mono text-[.5rem] tracking-[.2em] uppercase text-dust/60 mb-4">Account</p>
+      <div class="flex items-center gap-4">
+        <button class="flex items-center gap-2 f-sans text-[.78rem] text-ink/55 hover:text-tawny transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          Wishlist
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Footer CTA -->
+  <div class="mob-nav-footer">
+    <a href="collections.html" class="block text-center bg-ink text-cream f-mono text-[.62rem] tracking-[.2em] uppercase py-4 hover:bg-tawny transition-colors">
+      Shop Now
+    </a>
+    <div class="flex justify-center gap-5 mt-4">
+      <a href="#" class="f-mono text-[.5rem] tracking-[.1em] uppercase text-dust/50 hover:text-tawny transition-colors">EN</a>
+      <span class="text-dust/20 text-xs">|</span>
+      <a href="#" class="f-mono text-[.5rem] tracking-[.1em] uppercase text-dust/50 hover:text-tawny transition-colors">NGN ₦</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<section id="hero" class="relative min-h-screen flex items-end overflow-hidden"
+  style="background: linear-gradient(148deg, #100b07 0%, #1e1109 40%, #130c0a 100%);">
+
+  <div id="hero-grain"></div>
+
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 60% 55% at 72% 30%, rgba(184,113,74,.16) 0%, transparent 60%), radial-gradient(ellipse 40% 40% at 12% 75%, rgba(184,113,74,.07) 0%, transparent 55%);"></div>
+  <div class="absolute pointer-events-none" style="width:1px;height:160%;top:-30%;left:58%;transform:rotate(-11deg);background:linear-gradient(to bottom,transparent,rgba(184,113,74,.22),transparent);"></div>
+  <div class="absolute right-0 bottom-0 leading-none f-serif font-bold text-cream/[.028] select-none pointer-events-none" style="font-size: 55vw; line-height: 1;">V</div>
+
+  <div class="absolute right-0 top-0 h-full w-[48%] hidden lg:block">
+    <div class="img-slot w-full h-full" id="hero-img-slot">
+      <img src="./images/img_1.jpg" alt="Hero model" id="hero-img" class="rounded h-full"/>
+    </div>
+    <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to right, #100b07 0%, transparent 30%, transparent 80%, #130c0a 100%);"></div>
+  </div>
+
+  <div class="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-14 pb-28 pt-20">
+    <div class="max-w-[540px]">
+      <p class="hero-line-1 f-mono text-[.54rem] tracking-[.4em] uppercase text-tawny flex items-center gap-3 mb-7">
+        <span class="w-10 h-px bg-tawny inline-block"></span>Spring · Summer 2026
+      </p>
+      <h1 class="f-serif font-semibold text-cream leading-[.9] mb-8" style="font-size: clamp(4.2rem, 11vw, 9.5rem)">
+        <span class="hero-line-1 block overflow-hidden">DRESS</span>
+        <span class="hero-line-2 block overflow-hidden italic font-light text-tawny-2">with</span>
+        <span class="hero-line-3 block overflow-hidden">INTENT.</span>
+      </h1>
+      <p class="hero-sub f-sans text-cream/45 font-light leading-[2] text-[.9rem] max-w-[380px] mb-11">
+        Garments that speak before you do. Our new season collection blends couture tailoring with everyday wearability — for the woman who moves through the world with purpose.
+      </p>
+      <div class="hero-cta flex flex-wrap items-center gap-5">
+        <a href="collections.html" class="bg-tawny text-cream f-mono text-[.6rem] tracking-[.22em] uppercase px-11 py-4 hover:bg-tawny-2 transition-colors duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_36px_rgba(184,113,74,.38)] inline-block">
+          Shop Collection
+        </a>
+        <a href="lookbook.html" class="flex items-center gap-3 text-cream/45 f-mono text-[.58rem] tracking-[.2em] uppercase hover:text-tawny-2 transition-colors group">
+          <span class="w-8 h-px bg-current group-hover:w-12 transition-all"></span>View Lookbook
+        </a>
+      </div>
+    </div>
+
+    <div class="hidden lg:flex absolute bottom-28 right-14 flex-col gap-7 text-right z-10">
+      <div><div class="f-serif font-bold text-tawny text-[2.4rem] leading-none">340+</div><div class="f-mono text-[.5rem] tracking-[.18em] uppercase text-cream/22 mt-1">Styles</div></div>
+      <div><div class="f-serif font-bold text-tawny text-[2.4rem] leading-none">12k</div><div class="f-mono text-[.5rem] tracking-[.18em] uppercase text-cream/22 mt-1">Clients</div></div>
+      <div><div class="f-serif font-bold text-tawny text-[2.4rem] leading-none">8yr</div><div class="f-mono text-[.5rem] tracking-[.18em] uppercase text-cream/22 mt-1">In Fashion</div></div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-9 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10">
+    <div class="pulse-dot w-1 h-1 rounded-full bg-tawny"></div>
+    <span class="f-mono text-[.48rem] tracking-[.3em] uppercase text-cream/18">Scroll</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TICKER
+═══════════════════════════════════════════ -->
+<div class="bg-ink/95 py-3 overflow-hidden">
+  <div class="flex w-max ticker-track">
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>New Season Arrivals</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Sustainable Luxury</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Free Returns · 30 Days</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Couture Craftsmanship</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Exclusive Collections</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Ethically Made</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Express Worldwide</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     CATEGORIES
+═══════════════════════════════════════════ -->
+<section class="py-20 px-6 md:px-12 max-w-7xl mx-auto">
+  <div class="text-center mb-14 reveal">
+    <span class="f-mono text-[.54rem] tracking-[.34em] uppercase text-tawny block mb-3">Browse by Category</span>
+    <h2 class="f-serif font-semibold text-ink" style="font-size: clamp(2rem,4vw,3rem)">Shop the <em class="text-tawny italic font-light">Edit</em></h2>
+  </div>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+    <a href="collections.html?cat=streetwear" class="ccard relative overflow-hidden cursor-pointer block" style="aspect-ratio:2/3;">
+      <div class="ccard-img img-slot absolute inset-0"><img src="./images/img_2.jpg" alt="Streetwear" class="h-full w-full"/></div>
+      <div class="ccard-text absolute bottom-0 left-0 right-0 bg-ink/70 px-5 py-5">
+        <p class="f-mono text-[.5rem] tracking-[.18em] uppercase text-tawny mb-1">Category</p>
+        <p class="f-serif font-semibold text-cream text-[1.15rem]">Streetwear</p>
+        <p class="f-mono text-[.48rem] tracking-[.1em] text-cream/35 mt-1 uppercase">48 pieces</p>
+      </div>
+    </a>
+    <a href="collections.html?cat=urban" class="ccard relative overflow-hidden cursor-pointer block" style="aspect-ratio:2/3;">
+      <div class="ccard-img img-slot absolute inset-0"><img src="./images/img_11.jpg" alt="Urban" /></div>
+      <div class="ccard-text absolute bottom-0 left-0 right-0 bg-ink/70 px-5 py-5">
+        <p class="f-mono text-[.5rem] tracking-[.18em] uppercase text-tawny mb-1">Category</p>
+        <p class="f-serif font-semibold text-cream text-[1.15rem]">Urban Fits</p>
+        <p class="f-mono text-[.48rem] tracking-[.1em] text-cream/35 mt-1 uppercase">31 pieces</p>
+      </div>
+    </a>
+    <a href="collections.html?cat=tops" class="ccard relative overflow-hidden cursor-pointer block" style="aspect-ratio:2/3;">
+      <div class="ccard-img img-slot absolute inset-0"><img src="./images/img_12.jpg" alt="Tops" /></div>
+      <div class="ccard-text absolute bottom-0 left-0 right-0 bg-ink/70 px-5 py-5">
+        <p class="f-mono text-[.5rem] tracking-[.18em] uppercase text-tawny mb-1">Category</p>
+        <p class="f-serif font-semibold text-cream text-[1.15rem]">Tops &amp; Tees</p>
+        <p class="f-mono text-[.48rem] tracking-[.1em] text-cream/35 mt-1 uppercase">62 pieces</p>
+      </div>
+    </a>
+    <a href="collections.html?cat=accessories" class="ccard relative overflow-hidden cursor-pointer block" style="aspect-ratio:2/3;">
+      <div class="ccard-img img-slot absolute inset-0"><img src="./images/img_13.jpg" alt="Accessories" /></div>
+      <div class="ccard-text absolute bottom-0 left-0 right-0 bg-ink/70 px-5 py-5">
+        <p class="f-mono text-[.5rem] tracking-[.18em] uppercase text-tawny mb-1">Category</p>
+        <p class="f-serif font-semibold text-cream text-[1.15rem]">Accessories</p>
+        <p class="f-mono text-[.48rem] tracking-[.1em] text-cream/35 mt-1 uppercase">95 pieces</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FEATURED PRODUCTS
+═══════════════════════════════════════════ -->
+<section id="shop" class="py-20 px-6 md:px-12 bg-cream-2">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-wrap items-end justify-between mb-12 reveal">
+      <div>
+        <span class="f-mono text-[.54rem] tracking-[.34em] uppercase text-tawny block mb-3">New Arrivals</span>
+        <h2 class="f-serif font-semibold text-ink" style="font-size: clamp(2rem,4vw,3rem)">Featured <em class="text-tawny font-light italic">Pieces</em></h2>
+      </div>
+      <a href="collections.html" class="hidden md:inline-flex items-center gap-2 f-mono text-[.58rem] tracking-[.16em] uppercase text-ink/38 hover:text-tawny transition-colors group">
+        View All <span class="w-6 h-px bg-current group-hover:w-12 transition-all inline-block ml-1"></span>
+      </a>
+    </div>
+    <div class="flex flex-wrap gap-2 mb-10 reveal">
+      <button onclick="filterProducts(this,'all')"    class="filter-btn active-filter f-mono text-[.54rem] tracking-[.14em] uppercase px-5 py-2 border border-ink bg-ink text-cream transition-all">All</button>
+      <button onclick="filterProducts(this,'new')"    class="filter-btn f-mono text-[.54rem] tracking-[.14em] uppercase px-5 py-2 border border-ink/14 text-dust hover:border-ink hover:text-ink transition-all">New Season</button>
+      <button onclick="filterProducts(this,'street')" class="filter-btn f-mono text-[.54rem] tracking-[.14em] uppercase px-5 py-2 border border-ink/14 text-dust hover:border-ink hover:text-ink transition-all">Streetwear</button>
+      <button onclick="filterProducts(this,'urban')"  class="filter-btn f-mono text-[.54rem] tracking-[.14em] uppercase px-5 py-2 border border-ink/14 text-dust hover:border-ink hover:text-ink transition-all">Urban</button>
+      <button onclick="filterProducts(this,'access')" class="filter-btn f-mono text-[.54rem] tracking-[.14em] uppercase px-5 py-2 border border-ink/14 text-dust hover:border-ink hover:text-ink transition-all">Accessories</button>
+    </div>
+    <div id="products-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+
+      <div class="pcard reveal" data-cat="street" data-id="p1" data-name="Oversized Graphic Tee" data-price="89000" data-label="Streetwear">
+        <div class="relative overflow-hidden bg-cream-3 mb-4" style="aspect-ratio:3/4;">
+          <div class="pcard-img img-slot absolute inset-0" style="background:linear-gradient(145deg,#e8d5c4,#c9a88a);">
+            <img src="./images/img_3.jpg" alt="Oversized Graphic Tee" />
+          </div>
+          <span class="badge absolute top-3 left-3 bg-ink text-cream px-2.5 py-1.5">New</span>
+          <button class="wish-btn absolute top-3 right-3 w-8 h-8 bg-cream/80 flex items-center justify-center text-dust hover:text-tawny transition-colors" aria-label="Add to wishlist">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <div class="pcard-action absolute bottom-0 left-0 right-0 p-3">
+            <button class="add-to-cart w-full bg-ink text-cream f-mono text-[.52rem] tracking-[.16em] uppercase py-3 hover:bg-tawny transition-colors">Add to Bag</button>
+          </div>
+        </div>
+        <p class="f-mono text-[.5rem] tracking-[.18em] uppercase text-tawny mb-1">Streetwear</p>
+        <h3 class="f-serif font-semibold text-ink text-[1.05rem] leading-tight mb-2">Oversized Graphic Tee</h3>
+        <div class="flex items-center justify-between">
+          <div><span class="f-serif font-semibold text-[1rem]">₦89,000</span><span class="f-sans text-[.76rem] text-dust line-through ml-1.5">₦110,000</span></div>
+          <div class="flex gap-1"><span class="w-3 h-3 rounded-full bg-ink"></span><span class="w-3 h-3 rounded-full border border-ink/20" style="background:#b8714a"></span><span class="w-3 h-3 rounded-full border border-ink/20" style="background:#d4c9b8"></span></div>
+        </div>
+      </div>
+
+      <div class="pcard reveal reveal-delay-1" data-cat="urban new" data-id="p2" data-name="Puffer Bomber Jacket" data-price="145000" data-label="Urban">
+        <div class="relative overflow-hidden mb-4" style="aspect-ratio:3/4;">
+          <div class="pcard-img img-slot absolute inset-0" style="background:linear-gradient(145deg,#ccd4cc,#b4c0b4);">
+            <img src="./images/img_4.jpg" alt="Puffer Bomber Jacket" />
+          </div>
+          <button class="wish-btn absolute top-3 right-3 w-8 h-8 bg-cream/80 flex items-center justify-center text-dust hover:text-tawny transition-colors" aria-label="Add to wishlist">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <div class="pcard-action absolute bottom-0 left-0 right-0 p-3">
+            <button class="add-to-cart w-full bg-ink text-cream f-mono text-[.52rem] tracking-[.16em] uppercase py-3 hover:bg-tawny transition-colors">Add to Bag</button>
+          </div>
+        </div>
+        <p class="f-mono text-[.5rem] tracking-[.18em] uppercase text-tawny mb-1">Urban</p>
+        <h3 class="f-serif font-semibold text-ink text-[1.05rem] leading-tight mb-2">Puffer Bomber Jacket</h3>
+        <div class="flex items-center justify-between">
+          <span class="f-serif font-semibold text-[1rem]">₦145,000</span>
+          <div class="flex gap-1"><span class="w-3 h-3 rounded-full bg-ink"></span><span class="w-3 h-3 rounded-full border border-ink/20" style="background:#9a9189"></span></div>
+        </div>
+      </div>
+
+      <div class="pcard reveal reveal-delay-2" data-cat="street new" data-id="p3" data-name="Cargo Jogger Pants" data-price="62000" data-label="Streetwear">
+        <div class="relative overflow-hidden mb-4" style="aspect-ratio:3/4;">
+          <div class="pcard-img img-slot absolute inset-0" style="background:linear-gradient(145deg,#e8d5c4,#d4b8a0);">
+            <img src="./images/img_5.jpg" alt="Cargo Jogger Pants" />
+          </div>
+          <span class="badge absolute top-3 left-3 bg-tawny text-cream px-2.5 py-1.5">Sale</span>
+          <button class="wish-btn absolute top-3 right-3 w-8 h-8 bg-cream/80 flex items-center justify-center text-dust hover:text-tawny transition-colors" aria-label="Add to wishlist">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <div class="pcard-action absolute bottom-0 left-0 right-0 p-3">
+            <button class="add-to-cart w-full bg-ink text-cream f-mono text-[.52rem] tracking-[.16em] uppercase py-3 hover:bg-tawny transition-colors">Add to Bag</button>
+          </div>
+        </div>
+        <p class="f-mono text-[.5rem] tracking-[.18em] uppercase text-tawny mb-1">Streetwear</p>
+        <h3 class="f-serif font-semibold text-ink text-[1.05rem] leading-tight mb-2">Cargo Jogger Pants</h3>
+        <div class="flex items-center justify-between">
+          <div><span class="f-serif font-semibold text-[1rem]">₦62,000</span><span class="f-sans text-[.76rem] text-dust line-through ml-1.5">₦85,000</span></div>
+          <div class="flex gap-1"><span class="w-3 h-3 rounded-full border border-ink/20" style="background:#e8d5c4"></span><span class="w-3 h-3 rounded-full border border-ink/20" style="background:#b8714a"></span></div>
+        </div>
+      </div>
+
+      <div class="pcard reveal reveal-delay-3" data-cat="access" data-id="p4" data-name="Utility Crossbody Bag" data-price="58000" data-label="Accessories">
+        <div class="relative overflow-hidden mb-4" style="aspect-ratio:3/4;">
+          <div class="pcard-img img-slot absolute inset-0"><img src="./images/img_6.jpg" alt="Utility Crossbody Bag" /></div>
+          <span class="badge absolute top-3 left-3 bg-tawny text-cream px-2.5 py-1.5">Limited</span>
+          <button class="wish-btn absolute top-3 right-3 w-8 h-8 bg-cream/80 flex items-center justify-center text-dust hover:text-tawny transition-colors" aria-label="Add to wishlist">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <div class="pcard-action absolute bottom-0 left-0 right-0 p-3">
+            <button class="add-to-cart w-full bg-cream text-ink f-mono text-[.52rem] tracking-[.16em] uppercase py-3 hover:bg-tawny hover:text-cream transition-colors">Add to Bag</button>
+          </div>
+        </div>
+        <p class="f-mono text-[.5rem] tracking-[.18em] uppercase text-tawny mb-1">Accessories</p>
+        <h3 class="f-serif font-semibold text-ink text-[1.05rem] leading-tight mb-2">Utility Crossbody Bag</h3>
+        <div class="flex items-center justify-between">
+          <span class="f-serif font-semibold text-[1rem]">₦58,000</span>
+          <div class="flex gap-1"><span class="w-3 h-3 rounded-full bg-ink"></span><span class="w-3 h-3 rounded-full border border-ink/20" style="background:#8b5e3c"></span></div>
+        </div>
+      </div>
+
+      <div class="pcard reveal" data-cat="street" data-id="p5" data-name="Washed Denim Hoodie" data-price="175000" data-label="Streetwear">
+        <div class="relative overflow-hidden mb-4" style="aspect-ratio:3/4;">
+          <div class="pcard-img img-slot absolute inset-0"><img src="./images/img_7.jpg" alt="Washed Denim Hoodie" /></div>
+          <button class="wish-btn absolute top-3 right-3 w-8 h-8 bg-cream/80 flex items-center justify-center text-dust hover:text-tawny transition-colors" aria-label="Add to wishlist">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <div class="pcard-action absolute bottom-0 left-0 right-0 p-3">
+            <button class="add-to-cart w-full bg-cream text-ink f-mono text-[.52rem] tracking-[.16em] uppercase py-3 hover:bg-tawny hover:text-cream transition-colors">Add to Bag</button>
+          </div>
+        </div>
+        <p class="f-mono text-[.5rem] tracking-[.18em] uppercase text-tawny mb-1">Streetwear</p>
+        <h3 class="f-serif font-semibold text-ink text-[1.05rem] leading-tight mb-2">Washed Denim Hoodie</h3>
+        <div class="flex items-center justify-between">
+          <span class="f-serif font-semibold text-[1rem]">₦175,000</span>
+          <div class="flex gap-1"><span class="w-3 h-3 rounded-full bg-ink"></span><span class="w-3 h-3 rounded-full border border-ink/20" style="background:#4a2a4a"></span></div>
+        </div>
+      </div>
+
+      <div class="pcard reveal reveal-delay-1" data-cat="urban new" data-id="p6" data-name="Tech Fleece Track Jacket" data-price="78000" data-label="Urban">
+        <div class="relative overflow-hidden mb-4" style="aspect-ratio:3/4;">
+          <div class="pcard-img img-slot absolute inset-0"><img src="./images/img_8.jpg" alt="Tech Fleece Track Jacket" /></div>
+          <span class="badge absolute top-3 left-3 bg-ink text-cream px-2.5 py-1.5">New</span>
+          <button class="wish-btn absolute top-3 right-3 w-8 h-8 bg-cream/80 flex items-center justify-center text-dust hover:text-tawny transition-colors" aria-label="Add to wishlist">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <div class="pcard-action absolute bottom-0 left-0 right-0 p-3">
+            <button class="add-to-cart w-full bg-ink text-cream f-mono text-[.52rem] tracking-[.16em] uppercase py-3 hover:bg-tawny transition-colors">Add to Bag</button>
+          </div>
+        </div>
+        <p class="f-mono text-[.5rem] tracking-[.18em] uppercase text-tawny mb-1">Urban</p>
+        <h3 class="f-serif font-semibold text-ink text-[1.05rem] leading-tight mb-2">Tech Fleece Track Jacket</h3>
+        <div class="flex items-center justify-between">
+          <span class="f-serif font-semibold text-[1rem]">₦78,000</span>
+          <div class="flex gap-1"><span class="w-3 h-3 rounded-full border border-ink/20" style="background:#a8beb8"></span><span class="w-3 h-3 rounded-full bg-ink"></span></div>
+        </div>
+      </div>
+
+      <div class="pcard reveal reveal-delay-2" data-cat="access new" data-id="p7" data-name="Chunky Chain Necklace" data-price="24500" data-label="Accessories">
+        <div class="relative overflow-hidden mb-4" style="aspect-ratio:3/4;">
+          <div class="pcard-img img-slot absolute inset-0" style="background:linear-gradient(145deg,#e8d8b8,#d4c090);">
+            <img src="./images/img_9.jpg" alt="Chunky Chain Necklace" />
+          </div>
+          <button class="wish-btn absolute top-3 right-3 w-8 h-8 bg-cream/80 flex items-center justify-center text-dust hover:text-tawny transition-colors" aria-label="Add to wishlist">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <div class="pcard-action absolute bottom-0 left-0 right-0 p-3">
+            <button class="add-to-cart w-full bg-ink text-cream f-mono text-[.52rem] tracking-[.16em] uppercase py-3 hover:bg-tawny transition-colors">Add to Bag</button>
+          </div>
+        </div>
+        <p class="f-mono text-[.5rem] tracking-[.18em] uppercase text-tawny mb-1">Accessories</p>
+        <h3 class="f-serif font-semibold text-ink text-[1.05rem] leading-tight mb-2">Chunky Chain Necklace</h3>
+        <div class="flex items-center justify-between">
+          <span class="f-serif font-semibold text-[1rem]">₦24,500</span>
+          <div class="flex gap-1"><span class="w-3 h-3 rounded-full border border-ink/20" style="background:#d4c090"></span><span class="w-3 h-3 rounded-full border border-ink/20" style="background:#c0c0c0"></span></div>
+        </div>
+      </div>
+
+      <div class="pcard reveal reveal-delay-3" data-cat="street new" data-id="p8" data-name="Boxy Crop Windbreaker" data-price="54000" data-label="Urban">
+        <div class="relative overflow-hidden mb-4" style="aspect-ratio:3/4;">
+          <div class="pcard-img img-slot absolute inset-0" style="background:linear-gradient(145deg,#f0e8e0,#e0d0c0);">
+            <img src="./images/img_10.jpg" alt="Boxy Crop Windbreaker" />
+          </div>
+          <span class="badge absolute top-3 left-3 bg-ink text-cream px-2.5 py-1.5">New</span>
+          <button class="wish-btn absolute top-3 right-3 w-8 h-8 bg-cream/80 flex items-center justify-center text-dust hover:text-tawny transition-colors" aria-label="Add to wishlist">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <div class="pcard-action absolute bottom-0 left-0 right-0 p-3">
+            <button class="add-to-cart w-full bg-ink text-cream f-mono text-[.52rem] tracking-[.16em] uppercase py-3 hover:bg-tawny transition-colors">Add to Bag</button>
+          </div>
+        </div>
+        <p class="f-mono text-[.5rem] tracking-[.18em] uppercase text-tawny mb-1">Urban</p>
+        <h3 class="f-serif font-semibold text-ink text-[1.05rem] leading-tight mb-2">Boxy Crop Windbreaker</h3>
+        <div class="flex items-center justify-between">
+          <span class="f-serif font-semibold text-[1rem]">₦54,000</span>
+          <div class="flex gap-1"><span class="w-3 h-3 rounded-full border border-ink/20" style="background:#f0e8e0"></span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-14 reveal">
+      <a href="collections.html" class="inline-block border border-ink text-ink f-mono text-[.62rem] tracking-[.2em] uppercase px-14 py-4 hover:bg-ink hover:text-cream transition-all duration-300">
+        View Full Collection
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     LOOKBOOK STRIP
+═══════════════════════════════════════════ -->
+<section id="lookbook" class="relative py-24 overflow-hidden" style="background:linear-gradient(150deg,#100b07 0%,#1e1209 100%);">
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 50% 50%,rgba(184,113,74,.09) 0%,transparent 65%);"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-16 items-center">
+      <div class="reveal">
+        <span class="f-mono text-[.54rem] tracking-[.34em] uppercase text-tawny block mb-5">SS 2026 Campaign</span>
+        <h2 class="f-serif font-semibold text-cream leading-[.92] mb-6" style="font-size:clamp(2.8rem,6vw,5.5rem)">
+          The <em class="text-tawny-2 font-light">Lookbook</em><br>is Here.
+        </h2>
+        <p class="f-sans text-cream/38 font-light leading-[1.95] max-w-sm mb-10 text-[.88rem]">
+          This season we explore the tension between structure and fluidity — garments that hold their shape but move with you. Shot across Lagos, Paris and the coast.
+        </p>
+        <a href="lookbook.html" class="inline-flex items-center gap-4 text-tawny f-mono text-[.62rem] tracking-[.22em] uppercase hover:gap-8 transition-all duration-300 group">
+          Explore Lookbook
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="lb-strip reveal reveal-delay-2">
+        <div class="img-slot" style="aspect-ratio:2/3;background:linear-gradient(155deg,#2a1520,#3a2030);">
+          <img src="./images/img_14.jpg" alt="Lookbook 1" class="rounded" />
+        </div>
+        <div class="flex flex-col gap-1">
+          <div class="img-slot flex-1" style="background:linear-gradient(155deg,#1a2a2a,#2a3a3a);">
+            <img src="./images/img_15.jpg" alt="Lookbook 2" class="rounded" />
+          </div>
+          <div class="img-slot flex-1" style="background:linear-gradient(155deg,#1a1a2a,#2a2a4a);">
+            <img src="./images/img_16.jpg" alt="Lookbook 3" class="rounded"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SPLIT — Design Philosophy
+═══════════════════════════════════════════ -->
+<section class="grid grid-cols-1 lg:grid-cols-2 min-h-[560px] reveal">
+  <div class="img-slot min-h-[380px] lg:min-h-0">
+    <img src="./images/img_17.jpg" alt="Design philosophy" />
+  </div>
+  <div class="bg-cream flex flex-col justify-center px-10 py-16 lg:px-16 lg:py-20">
+    <span class="f-mono text-[.54rem] tracking-[.3em] uppercase text-tawny mb-4 block">Design Philosophy</span>
+    <h2 class="f-serif font-semibold text-ink leading-[1.08] mb-5" style="font-size:clamp(2rem,3.5vw,2.8rem)">
+      Where <em class="text-tawny font-light italic">Elegance</em><br>Meets Ease
+    </h2>
+    <p class="f-sans text-[.88rem] leading-[2] text-dust font-light mb-10 max-w-md">
+      We believe great style transforms how you carry yourself. Each garment is cut to inspire confidence, invite movement, and bring lasting presence — merging timeless craft with modern living.
+    </p>
+    <div class="flex flex-wrap gap-3">
+      <a href="collections.html" class="bg-ink text-cream f-mono text-[.64rem] tracking-[.18em] uppercase px-8 py-3 hover:bg-tawny transition-colors duration-300">Shop Now</a>
+      <a href="about.html" class="border border-ink text-ink f-mono text-[.64rem] tracking-[.18em] uppercase px-8 py-3 hover:bg-ink hover:text-cream transition-colors duration-300">Our Story</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SPLIT — The Collection
+═══════════════════════════════════════════ -->
+<section class="grid grid-cols-1 lg:grid-cols-2 min-h-[560px] reveal">
+  <div class="bg-cream-2 flex flex-col justify-center px-10 py-16 lg:px-16 lg:py-20 order-2 lg:order-1">
+    <span class="f-mono text-[.54rem] tracking-[.3em] uppercase text-tawny mb-4 block">The Collection</span>
+    <h2 class="f-serif font-semibold text-ink leading-[1.08] mb-5" style="font-size:clamp(2rem,3.5vw,2.8rem)">
+      Dressed for<br><em class="text-tawny font-light italic">Every Scene</em>
+    </h2>
+    <p class="f-sans text-[.88rem] leading-[2] text-dust font-light mb-10 max-w-md">
+      From boardroom to evening, our pieces transition seamlessly. Thoughtfully layered, effortlessly worn — because your wardrobe should work as hard as you do, without ever looking like it tries.
+    </p>
+    <div class="flex flex-wrap gap-3">
+      <a href="collections.html" class="bg-ink text-cream f-mono text-[.64rem] tracking-[.18em] uppercase px-8 py-3 hover:bg-tawny transition-colors duration-300">View Collection</a>
+      <a href="about.html" class="border border-ink text-ink f-mono text-[.64rem] tracking-[.18em] uppercase px-8 py-3 hover:bg-ink hover:text-cream transition-colors duration-300">Learn More</a>
+    </div>
+  </div>
+  <div class="img-slot min-h-[380px] lg:min-h-0 order-1 lg:order-2">
+    <img src="./images/img_18.jpg" alt="The collection" />
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     WHY VELOUR
+═══════════════════════════════════════════ -->
+<h2 class="sr-only">Why choose VELOUR — three brand promises: couture quality, easy returns, and sustainable materials</h2>
+<div class="vl-section">
+  <div style="text-align:center;">
+    <p class="vl-eyebrow">Our Promise</p>
+    <h2 class="vl-heading">Why Choose <em>VELOUR</em></h2>
+    <div class="vl-rule"></div>
+  </div>
+  <div class="vl-grid">
+    <div class="vl-tile">
+      <span class="vl-num" aria-hidden="true">01</span>
+      <span class="vl-tag">Quality</span>
+      <div class="vl-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <h3 class="vl-tile-title">Couture Quality</h3>
+      <p class="vl-tile-body">Every stitch placed with intention. We work with master tailors whose families have crafted garments for generations — ensuring heirloom quality in every piece.</p>
+    </div>
+    <div class="vl-tile">
+      <span class="vl-num" aria-hidden="true">02</span>
+      <span class="vl-tag">Returns</span>
+      <div class="vl-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <h3 class="vl-tile-title">Easy Returns</h3>
+      <p class="vl-tile-body">Try it. Wear it. Love it — or return it. Our 30-day return window means you shop with complete confidence, every single time. No questions asked.</p>
+    </div>
+    <div class="vl-tile">
+      <span class="vl-num" aria-hidden="true">03</span>
+      <span class="vl-tag">Sustainability</span>
+      <div class="vl-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3 class="vl-tile-title">Sustainably Made</h3>
+      <p class="vl-tile-body">From organic cotton to deadstock silks, our materials are chosen to minimise impact. Fashion's future is responsible, circular, and kind to the earth.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PULL QUOTE
+═══════════════════════════════════════════ -->
+<section class="relative bg-ink py-28 px-6 md:px-12 text-center overflow-hidden reveal">
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 50% 50%,rgba(184,113,74,.07) 0%,transparent 65%);"></div>
+  <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 f-serif font-bold text-cream/[.018] select-none pointer-events-none" style="font-size:30vw;line-height:1">"</div>
+  <p class="relative z-10 f-serif italic font-light text-cream leading-[1.22] max-w-5xl mx-auto mb-7" style="font-size:clamp(1.7rem,4.2vw,3.4rem)">
+    "Fashion is the armor to survive the reality of everyday life — and <span class="text-tawny-2 not-italic font-semibold">VELOUR</span> is the finest armor I know."
+  </p>
+  <p class="relative z-10 f-mono text-[.54rem] tracking-[.3em] uppercase text-cream/20 mb-14">— Creative Director, VELOUR</p>
+  <a href="collections.html" class="relative z-10 inline-block bg-tawny text-cream f-mono text-[.66rem] tracking-[.22em] uppercase px-14 py-4 hover:bg-tawny-2 transition-colors duration-300">
+    Shop The Collection
+  </a>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     JOURNAL
+═══════════════════════════════════════════ -->
+<section id="blog" class="py-24 px-6 md:px-12 max-w-7xl mx-auto">
+  <div class="flex flex-wrap items-end justify-between mb-14 reveal">
+    <div>
+      <span class="f-mono text-[.54rem] tracking-[.34em] uppercase text-tawny block mb-3">Stories &amp; Style</span>
+      <h2 class="f-serif font-semibold text-ink" style="font-size:clamp(2rem,4vw,3rem)">From the <em class="text-tawny font-light italic">Journal</em></h2>
+    </div>
+    <a href="journal.html" class="hidden md:inline-flex items-center gap-2 f-mono text-[.58rem] tracking-[.16em] uppercase text-ink/35 hover:text-tawny transition-colors group">
+      All Articles <span class="w-5 h-px bg-current group-hover:w-12 transition-all inline-block ml-1"></span>
+    </a>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-5 reveal">
+    <a href="journal.html#capsule" class="bcard cursor-pointer md:col-span-2 lg:col-span-1 block">
+      <div class="overflow-hidden mb-5" style="aspect-ratio:16/10;">
+        <div class="bcard-img img-slot w-full h-full" style="background:linear-gradient(155deg,#2a1520,#4a2030);">
+          <img src="" alt="Capsule Wardrobe" />
+          <div class="img-slot-label">
+            <span class="f-mono text-[.4rem] tracking-[.1em] text-cream/60 uppercase">640 × 400 px</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 mb-3">
+        <span class="f-mono text-[.5rem] tracking-[.18em] uppercase text-tawny">Style Guide</span>
+        <span class="f-sans text-[.7rem] text-dust font-light">May 20, 2026</span>
+      </div>
+      <h3 class="f-serif font-semibold text-ink text-[1.3rem] leading-[1.2] mb-2">How to Build a Capsule Wardrobe That Actually Works</h3>
+      <p class="f-sans text-[.84rem] text-dust leading-[1.85] mb-4 font-light">Less is more — but only when each piece is intentional. 12 foundational garments that carry you anywhere.</p>
+      <span class="f-mono text-[.54rem] tracking-[.14em] uppercase text-ink hover:text-tawny transition-colors border-b border-current pb-0.5">Read More →</span>
+    </a>
+    <a href="journal.html#silk" class="bcard cursor-pointer block">
+      <div class="overflow-hidden mb-5" style="aspect-ratio:16/10;">
+        <div class="bcard-img img-slot w-full h-full"></div>
+      </div>
+      <div class="flex items-center gap-4 mb-3">
+        <span class="f-mono text-[.5rem] tracking-[.18em] uppercase text-tawny">Materials</span>
+        <span class="f-sans text-[.7rem] text-dust font-light">May 5, 2026</span>
+      </div>
+      <h3 class="f-serif font-semibold text-ink text-[1.1rem] leading-[1.2] mb-2">The Truth About Silk: Why We'll Never Compromise on Fabric</h3>
+      <p class="f-sans text-[.84rem] text-dust leading-[1.85] mb-4 font-light">From mulberry silk to charmeuse — what matters in fabric choice and why hand-feel is the first thing we test.</p>
+      <span class="f-mono text-[.54rem] tracking-[.14em] uppercase text-ink hover:text-tawny transition-colors border-b border-current pb-0.5">Read More →</span>
+    </a>
+    <a href="journal.html#lagos" class="bcard cursor-pointer block">
+      <div class="overflow-hidden mb-5" style="aspect-ratio:16/10;">
+        <div class="bcard-img img-slot w-full h-full" style="background:linear-gradient(155deg,#1a2a1a,#2a4a2a);"></div>
+      </div>
+      <div class="flex items-center gap-4 mb-3">
+        <span class="f-mono text-[.5rem] tracking-[.18em] uppercase text-tawny">Culture</span>
+        <span class="f-sans text-[.7rem] text-dust font-light">Apr 18, 2026</span>
+      </div>
+      <h3 class="f-serif font-semibold text-ink text-[1.1rem] leading-[1.2] mb-2">Lagos Fashion Week 2026: The Designers You Need to Know</h3>
+      <p class="f-sans text-[.84rem] text-dust leading-[1.85] mb-4 font-light">From emerging talent to established names, spotlight on designers redefining African fashion on the world stage.</p>
+      <span class="f-mono text-[.54rem] tracking-[.14em] uppercase text-ink hover:text-tawny transition-colors border-b border-current pb-0.5">Read More →</span>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     NEWSLETTER
+═══════════════════════════════════════════ -->
+<div class="bg-cream-3 py-20 px-6 md:px-12 reveal">
+  <div class="max-w-lg mx-auto text-center">
+    <span class="f-mono text-[.54rem] tracking-[.34em] uppercase text-tawny/75 block mb-4">Inner Circle</span>
+    <h2 class="f-serif font-semibold text-ink mb-4" style="font-size:clamp(1.9rem,4vw,2.8rem)">First Access.<br><em class="text-tawny font-light italic">Always Exclusive.</em></h2>
+    <p class="f-sans text-[.84rem] text-dust font-light mb-9 leading-[1.85]">New arrivals, member-only discounts, and styling tips — curated for women who appreciate the art of dressing well.</p>
+    <div class="flex">
+      <input type="email" placeholder="your@email.com" class="flex-1 min-w-0 border border-ink/14 bg-cream/60 px-5 py-4 f-sans text-[.9rem] text-ink font-light outline-none focus:border-tawny transition-colors placeholder:text-ink/25" />
+      <button class="shrink-0 bg-ink text-cream f-mono text-[.58rem] tracking-[.18em] uppercase px-6 py-4 hover:bg-tawny transition-colors duration-300">Join</button>
+    </div>
+    <p class="f-sans text-[.68rem] text-dust/60 mt-3 font-light">No spam. Unsubscribe anytime.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer class="bg-[#080604] text-cream/35 px-6 md:px-12 pt-20 pb-10">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+    <div>
+      <div class="f-mono font-bold text-[1.6rem] tracking-[.28em] text-cream mb-5">VELOUR</div>
+      <p class="f-sans text-[.82rem] leading-[1.95] font-light max-w-[240px] mb-8">For women who dress with intention. Luxury clothing crafted to move with you — from Lagos to the world.</p>
+      <div class="flex gap-2.5">
+        <a href="#" class="w-8 h-8 border border-cream/10 flex items-center justify-center text-cream/25 hover:border-tawny hover:text-tawny transition-colors">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5ZM12 7a5 5 0 1 1 0 10A5 5 0 0 1 12 7Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.25-.75a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Z"/></svg>
+        </a>
+        <a href="#" class="w-8 h-8 border border-cream/10 flex items-center justify-center text-cream/25 hover:border-tawny hover:text-tawny transition-colors">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26L22.5 21.75h-6.75l-5.29-6.93-6.06 6.93H1.09l7.73-8.84L1.5 2.25h6.92l4.78 6.23 5.044-6.23z"/></svg>
+        </a>
+        <a href="#" class="w-8 h-8 border border-cream/10 flex items-center justify-center text-cream/25 hover:border-tawny hover:text-tawny transition-colors">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.2a2.84 2.84 0 0 0-2-2C19.7 3.8 12 3.8 12 3.8s-7.7 0-9.5.4a2.84 2.84 0 0 0-2 2A29.9 29.9 0 0 0 0 12a29.9 29.9 0 0 0 .5 5.8 2.84 2.84 0 0 0 2 2c1.8.4 9.5.4 9.5.4s7.7 0 9.5-.4a2.84 2.84 0 0 0 2-2A29.9 29.9 0 0 0 24 12a29.9 29.9 0 0 0-.5-5.8zM9.75 15.02V8.98l6.5 3.02-6.5 3.02z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <p class="f-mono text-[.56rem] tracking-[.22em] uppercase text-cream mb-6">Shop</p>
+      <ul class="space-y-3 list-none">
+        <li><a href="collections.html" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">New Arrivals</a></li>
+        <li><a href="collections.html?cat=streetwear" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Streetwear</a></li>
+        <li><a href="collections.html?cat=urban" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Urban Fits</a></li>
+        <li><a href="collections.html?cat=accessories" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Accessories</a></li>
+        <li><a href="collections.html?cat=sale" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Sale</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-mono text-[.56rem] tracking-[.22em] uppercase text-cream mb-6">Company</p>
+      <ul class="space-y-3 list-none">
+        <li><a href="about.html" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Our Story</a></li>
+        <li><a href="about.html#sustainability" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Sustainability</a></li>
+        <li><a href="lookbook.html" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Lookbook</a></li>
+        <li><a href="journal.html" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Journal</a></li>
+        <li><a href="careers.html" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Careers</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-mono text-[.56rem] tracking-[.22em] uppercase text-cream mb-6">Support</p>
+      <ul class="space-y-3 list-none">
+        <li><a href="#" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Size Guide</a></li>
+        <li><a href="#" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Returns &amp; Exchanges</a></li>
+        <li><a href="#" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Shipping Info</a></li>
+        <li><a href="#" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">FAQ</a></li>
+        <li><a href="contact.html" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto pt-7 border-t border-cream/5 flex flex-wrap items-center justify-between gap-4">
+    <p class="f-mono text-[.52rem] tracking-[.1em] text-cream/16">© 2026 VELOUR. All rights reserved. Made with intention.</p>
+    <div class="flex gap-5">
+      <a href="#" class="f-mono text-[.52rem] tracking-[.08em] text-cream/16 hover:text-tawny transition-colors">Privacy</a>
+      <a href="#" class="f-mono text-[.52rem] tracking-[.08em] text-cream/16 hover:text-tawny transition-colors">Terms</a>
+      <a href="#" class="f-mono text-[.52rem] tracking-[.08em] text-cream/16 hover:text-tawny transition-colors">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll-to-top -->
+<button id="scroll-top" aria-label="Back to top" class="fixed bottom-7 right-7 z-30 w-10 h-10 bg-tawny text-cream flex items-center justify-center hover:bg-ink transition-colors duration-300">
+  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 19V5m0 0-7 7m7-7 7 7"/></svg>
+</button>
+
+<!-- ═══════════════════════════════════════════
+     CART + WISHLIST ENGINE
+═══════════════════════════════════════════ -->
+<script>
+const VELOUR_CART_KEY = 'velour_cart_v1';
+const VelourCart = {
+  getItems() { try { return JSON.parse(localStorage.getItem(VELOUR_CART_KEY)) || []; } catch { return []; } },
+  saveItems(items) { localStorage.setItem(VELOUR_CART_KEY, JSON.stringify(items)); },
+  addItem(product) {
+    const items = this.getItems();
+    const existing = items.find(i => i.id === product.id);
+    if (existing) { existing.qty += 1; } else { items.push({ ...product, qty: 1 }); }
+    this.saveItems(items); this.refresh(); this.flashBadge();
+  },
+  removeItem(id) { this.saveItems(this.getItems().filter(i => i.id !== id)); this.refresh(); },
+  updateQty(id, delta) {
+    const items = this.getItems();
+    const item = items.find(i => i.id === id);
+    if (!item) return;
+    item.qty = Math.max(1, item.qty + delta);
+    this.saveItems(items); this.refresh();
+  },
+  clear() { this.saveItems([]); this.refresh(); },
+  total() { return this.getItems().reduce((s, i) => s + i.price * i.qty, 0); },
+  count() { return this.getItems().reduce((s, i) => s + i.qty, 0); },
+  fmt(n) { return '₦' + n.toLocaleString('en-NG'); },
+  refresh() {
+    const items = this.getItems();
+    const count = this.count();
+    const badge = document.getElementById('cart-badge');
+    const drawerCount = document.getElementById('cart-count-drawer');
+    if (badge) { badge.textContent = count; badge.classList.toggle('hidden', count === 0); }
+    if (drawerCount) drawerCount.textContent = `(${count})`;
+    const sub = document.getElementById('cart-subtotal');
+    if (sub) sub.textContent = this.fmt(this.total());
+    const list = document.getElementById('cart-items');
+    const empty = document.getElementById('cart-empty');
+    const footer = document.getElementById('cart-footer');
+    if (!list) return;
+    if (items.length === 0) {
+      list.innerHTML = '';
+      if (empty) empty.classList.remove('hidden');
+      if (footer) footer.classList.add('hidden');
+    } else {
+      if (empty) empty.classList.add('hidden');
+      if (footer) footer.classList.remove('hidden');
+      list.innerHTML = items.map(item => `
+        <div class="cart-item flex gap-4 py-5" data-id="${item.id}">
+          <div class="w-16 h-20 shrink-0 overflow-hidden flex items-center justify-center text-dust" style="background:${item.bg || '#e0d6c8'}">
+            ${item.img ? `<img src="${item.img}" class="w-full h-full object-cover" alt="${item.name}" />` : `<svg class="w-6 h-6 opacity-30" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`}
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="f-mono text-[.48rem] tracking-[.16em] uppercase text-tawny mb-0.5">${item.label}</p>
+            <p class="f-serif font-semibold text-ink text-[.95rem] leading-tight mb-2">${item.name}</p>
+            <p class="f-serif font-semibold text-[.9rem]">${this.fmt(item.price)}</p>
+            <div class="flex items-center gap-3 mt-3">
+              <button onclick="VelourCart.updateQty('${item.id}',-1)" class="w-6 h-6 border border-ink/14 flex items-center justify-center text-ink/50 hover:border-tawny hover:text-tawny transition-colors text-sm">−</button>
+              <span class="f-mono text-[.7rem] w-4 text-center">${item.qty}</span>
+              <button onclick="VelourCart.updateQty('${item.id}',1)" class="w-6 h-6 border border-ink/14 flex items-center justify-center text-ink/50 hover:border-tawny hover:text-tawny transition-colors text-sm">+</button>
+              <button onclick="VelourCart.removeItem('${item.id}')" class="ml-auto text-dust hover:text-tawny transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+  },
+  flashBadge() {
+    const badge = document.getElementById('cart-badge');
+    if (!badge) return;
+    badge.style.transform = 'scale(1.5)';
+    badge.style.transition = 'transform .18s';
+    setTimeout(() => { badge.style.transform = 'scale(1)'; }, 220);
+    this.openDrawer();
+  },
+  openDrawer() {
+    document.getElementById('cart-drawer')?.classList.add('open');
+    document.getElementById('cart-overlay')?.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  },
+  closeDrawer() {
+    document.getElementById('cart-drawer')?.classList.remove('open');
+    document.getElementById('cart-overlay')?.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+};
+
+const WISH_KEY = 'velour_wishlist_v1';
+const VelourWishlist = {
+  get() { try { return JSON.parse(localStorage.getItem(WISH_KEY)) || []; } catch { return []; } },
+  save(w) { localStorage.setItem(WISH_KEY, JSON.stringify(w)); },
+  toggle(id) {
+    let w = this.get();
+    const had = w.includes(id);
+    w = had ? w.filter(x => x !== id) : [...w, id];
+    this.save(w);
+    this.syncUI();
+    this.showToast(had ? 'Removed from Wishlist' : '♥ Added to Wishlist');
+  },
+  syncUI() {
+    const w = this.get();
+    document.querySelectorAll('.wish-btn').forEach(btn => {
+      const id = btn.closest('.pcard')?.dataset.id;
+      if (!id) return;
+      const isWished = w.includes(id);
+      btn.classList.toggle('wished', isWished);
+      btn.setAttribute('aria-label', isWished ? 'Remove from wishlist' : 'Add to wishlist');
+    });
+  },
+  showToast(msg) {
+    const t = document.getElementById('wish-toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  VelourCart.refresh();
+  VelourWishlist.syncUI();
+
+  /* Cart */
+  document.getElementById('cart-btn')?.addEventListener('click', () => VelourCart.openDrawer());
+  document.getElementById('close-cart')?.addEventListener('click', () => VelourCart.closeDrawer());
+  document.getElementById('cart-overlay')?.addEventListener('click', () => VelourCart.closeDrawer());
+  document.getElementById('clear-cart')?.addEventListener('click', () => { if (confirm('Clear your bag?')) VelourCart.clear(); });
+
+  /* Add to cart */
+  document.querySelectorAll('.add-to-cart').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const card = btn.closest('.pcard');
+      if (!card) return;
+      const imgEl = card.querySelector('.pcard-img img');
+      const product = {
+        id: card.dataset.id, name: card.dataset.name,
+        price: parseInt(card.dataset.price, 10), label: card.dataset.label || '',
+        img: imgEl?.getAttribute('src') || '', bg: card.querySelector('.pcard-img')?.style.background || ''
+      };
+      const orig = btn.textContent;
+      btn.textContent = '✓ Added'; btn.disabled = true;
+      setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 1400);
+      VelourCart.addItem(product);
+    });
+  });
+
+  /* Wishlist */
+  document.querySelectorAll('.wish-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation(); e.preventDefault();
+      const card = btn.closest('.pcard');
+      if (!card) return;
+      VelourWishlist.toggle(card.dataset.id);
+    });
+  });
+
+  /* Search */
+  document.getElementById('search-btn')?.addEventListener('click', () => {
+    const bar = document.getElementById('search-bar');
+    bar.classList.toggle('open');
+    if (bar.classList.contains('open')) bar.querySelector('input')?.focus();
+  });
+
+  /* Mobile nav */
+  const mobNav = document.getElementById('mob-nav');
+  const mobOverlay = document.getElementById('mob-overlay');
+  const hamBtn = document.getElementById('ham-btn');
+
+  const openMob = () => {
+    mobNav.classList.add('open');
+    mobOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    hamBtn?.setAttribute('aria-expanded', 'true');
+    // Focus first link for accessibility
+    mobNav.querySelector('a')?.focus();
+  };
+  const closeMob = () => {
+    mobNav.classList.remove('open');
+    mobOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+    hamBtn?.setAttribute('aria-expanded', 'false');
+  };
+
+  hamBtn?.addEventListener('click', openMob);
+  document.getElementById('close-mob')?.addEventListener('click', closeMob);
+  mobOverlay?.addEventListener('click', closeMob);
+
+  // Close on link click
+  mobNav?.querySelectorAll('a').forEach(l => l.addEventListener('click', closeMob));
+
+  // Close on Escape
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (mobNav?.classList.contains('open')) closeMob();
+      if (document.getElementById('cart-drawer')?.classList.contains('open')) VelourCart.closeDrawer();
+    }
+  });
+
+  /* Scroll to top */
+  const stb = document.getElementById('scroll-top');
+  window.addEventListener('scroll', () => stb?.classList.toggle('show', window.scrollY > 500));
+  stb?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* Scroll reveal */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* Product filter */
+  window.filterProducts = function(btn, cat) {
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.remove('bg-ink', 'text-cream', 'border-ink');
+      b.classList.add('text-dust');
+    });
+    btn.classList.add('bg-ink', 'text-cream', 'border-ink');
+    btn.classList.remove('text-dust');
+    document.querySelectorAll('#products-grid .pcard').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat.includes(cat)) ? '' : 'none';
+    });
+  };
+
+  /* Ticker duplicate */
+  const ticker = document.querySelector('.ticker-track');
+  if (ticker) ticker.innerHTML += ticker.innerHTML;
+
+  /* Image slot detection */
+  document.querySelectorAll('.img-slot img').forEach(img => {
+    const src = img.getAttribute('src');
+    if (src && src.trim() !== '') img.closest('.img-slot')?.classList.add('has-img');
+  });
+});
+</script>
+</body>
+</html>

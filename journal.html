@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Journal — VELOUR</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@200;300;400;500&family=Syncopate:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style type="text/tailwindcss">
+    @theme {
+      --color-ink:      #0d0b09;
+      --color-ink-2:    #1c1814;
+      --color-ink-3:    #2e2820;
+      --color-cream:    #f8f4ee;
+      --color-cream-2:  #ede7dc;
+      --color-cream-3:  #e0d6c8;
+      --color-tawny:    #b8714a;
+      --color-tawny-2:  #cc8a65;
+      --color-dust:     #8a8078;
+      --color-dust-2:   #b0a898;
+      --font-serif:  'Cormorant Garamond', Georgia, serif;
+      --font-sans:   'DM Sans', sans-serif;
+      --font-mono:   'Syncopate', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; }
+    body { font-family: var(--font-sans); background: var(--color-cream); color: var(--color-ink); overflow-x: hidden; }
+    .f-serif { font-family: var(--font-serif); }
+    .f-sans  { font-family: var(--font-sans); }
+    .f-mono  { font-family: var(--font-mono); }
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--color-ink); }
+    ::-webkit-scrollbar-thumb { background: var(--color-tawny); }
+  </style>
+
+  <style>
+    /* ─── Progress bar ─────────────────── */
+    #progress-bar {
+      position: fixed; top: 0; left: 0; height: 2px;
+      background: linear-gradient(to right, #b8714a, #cc8a65);
+      z-index: 200; transform-origin: left; transform: scaleX(0);
+      transition: transform .05s linear;
+    }
+
+    /* ─── Nav underline ─────────────────── */
+    .nav-item { position: relative; }
+    .nav-item::after {
+      content: ''; position: absolute;
+      left: 50%; right: 50%; bottom: -3px;
+      height: 1px; background: #b8714a;
+      transition: left .22s, right .22s;
+    }
+    .nav-item:hover::after { left: 0; right: 0; }
+
+    /* ─── Navbar ────────────────────────── */
+    #main-nav { height: 60px; }
+    @media (min-width: 1024px) { #main-nav { height: 68px; } }
+    #nav-logo { position: absolute; left: 50%; transform: translateX(-50%); }
+    @media (min-width: 1024px) { #nav-logo { position: static; transform: none; } }
+
+    /* ─── Search bar ────────────────────── */
+    #search-bar { max-height: 0; overflow: hidden; transition: max-height .32s ease; }
+    #search-bar.open { max-height: 70px; }
+
+    /* ─── Mobile nav ────────────────────── */
+    #mob-nav {
+      position: fixed; top: 0; left: 0; height: 100%; width: min(290px, 82vw);
+      background: #f8f4ee; z-index: 46; display: flex; flex-direction: column;
+      box-shadow: 4px 0 32px rgba(0,0,0,.18);
+      transform: translateX(-100%); transition: transform .4s cubic-bezier(.4,0,.2,1);
+      overflow-y: auto;
+    }
+    #mob-nav.open { transform: translateX(0); }
+    #mob-overlay { opacity: 0; pointer-events: none; transition: opacity .28s; }
+    #mob-overlay.open { opacity: 1; pointer-events: all; }
+    .mob-nav-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid rgba(13,11,9,.06); flex-shrink: 0; }
+    .mob-nav-body { flex: 1; padding: 8px 0; overflow-y: auto; }
+    .mob-nav-footer { padding: 20px 24px; border-top: 1px solid rgba(13,11,9,.06); flex-shrink: 0; }
+    .mob-link { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; font-family: 'DM Sans', sans-serif; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(13,11,9,.5); transition: color .2s, background .2s; border-bottom: 1px solid rgba(13,11,9,.05); }
+    .mob-link:hover, .mob-link:active { color: #b8714a; background: rgba(184,113,74,.04); }
+    .mob-link.active { color: #b8714a; }
+    .mob-link-arrow { opacity: .2; font-size: 14px; transition: opacity .2s, transform .2s; }
+    .mob-link:hover .mob-link-arrow { opacity: .7; transform: translateX(3px); }
+
+    /* ─── Cart drawer ───────────────────── */
+    #cart-drawer { transform: translateX(100%); transition: transform .42s cubic-bezier(.4,0,.2,1); }
+    #cart-drawer.open { transform: translateX(0); }
+    #cart-overlay { opacity: 0; pointer-events: none; transition: opacity .3s; }
+    #cart-overlay.open { opacity: 1; pointer-events: all; }
+    .cart-item + .cart-item { border-top: 1px solid rgba(0,0,0,.06); }
+
+    /* ─── Topbar phone ──────────────────── */
+    @media (max-width: 380px) { .topbar-phone { display: none; } }
+
+    /* ─── Scroll top ────────────────────── */
+    #scroll-top { opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .28s, transform .28s; }
+    #scroll-top.show { opacity: 1; pointer-events: all; transform: translateY(0); }
+
+    /* ─── Reveal ────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .72s cubic-bezier(.16,1,.3,1), transform .72s cubic-bezier(.16,1,.3,1); }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal-d1 { transition-delay: .08s; }
+    .reveal-d2 { transition-delay: .16s; }
+    .reveal-d3 { transition-delay: .24s; }
+    .reveal-d4 { transition-delay: .32s; }
+
+    /* ─── Hero ──────────────────────────── */
+    @keyframes slideIn { from { opacity:0; transform:translateY(50px) skewY(1.5deg); } to { opacity:1; transform:none; } }
+    .h1 { animation: slideIn .9s cubic-bezier(.16,1,.3,1) .15s both; }
+    .h2 { animation: slideIn .9s cubic-bezier(.16,1,.3,1) .3s both; }
+    .h3 { animation: slideIn .9s cubic-bezier(.16,1,.3,1) .45s both; }
+    .h4 { animation: slideIn .9s cubic-bezier(.16,1,.3,1) .6s both; }
+
+    /* ─── Image placeholder ─────────────── */
+    .img-slot {
+      background: repeating-linear-gradient(-45deg, rgba(0,0,0,.04) 0, rgba(0,0,0,.04) 1px, transparent 1px, transparent 8px);
+      border: 1px dashed rgba(0,0,0,.12);
+      position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .img-slot img { width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* ─── Article card ──────────────────── */
+    .article-card { position: relative; }
+    .article-card .card-img { overflow: hidden; }
+    .article-card .card-img img { transition: transform .7s cubic-bezier(.16,1,.3,1); display: block; width:100%; height:100%; object-fit:cover; }
+    .article-card:hover .card-img img { transform: scale(1.05); }
+    .article-card .read-more { opacity: 0; transform: translateX(-8px); transition: opacity .3s ease, transform .3s ease; }
+    .article-card:hover .read-more { opacity: 1; transform: translateX(0); }
+
+    /* ─── Featured article ──────────────── */
+    .feat-img img { transition: transform .9s cubic-bezier(.16,1,.3,1); }
+    .feat-img:hover img { transform: scale(1.03); }
+
+    /* ─── Category pill ─────────────────── */
+    .cat-pill { display: inline-block; font-family: 'Syncopate', sans-serif; font-size: .48rem; letter-spacing: .22em; text-transform: uppercase; }
+
+    /* ─── Ticker ────────────────────────── */
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .ticker-track { animation: ticker 38s linear infinite; }
+    .ticker-track-rev { animation: ticker 44s linear infinite reverse; }
+
+    /* ─── Pull quote decoration ─────────── */
+    .pull-quote-block { border-left: 2px solid #b8714a; }
+
+    /* ─── Issue number bg ───────────────── */
+    .issue-num { font-family: 'Cormorant Garamond', serif; font-weight: 700; line-height: 1; color: rgba(13,11,9,.04); pointer-events: none; user-select: none; }
+
+    /* ─── Tag badge ─────────────────────── */
+    .badge { font-family: 'Syncopate', sans-serif; font-size: .46rem; letter-spacing: .14em; text-transform: uppercase; }
+
+    /* ─── Horizontal divider rule ───────── */
+    .rule { display: flex; align-items: center; gap: 1.5rem; }
+    .rule-line { flex: 1; height: 1px; background: rgba(13,11,9,.08); }
+
+    /* ─── Newsletter focus ──────────────── */
+    .nl-input:focus { outline: none; border-color: #b8714a; }
+
+    /* ─── Reading time dot ──────────────── */
+    .rdot { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: #b8714a; margin: 0 8px; vertical-align: middle; }
+
+    /* ─── Grain ─────────────────────────── */
+    .grain {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: .04; z-index: 1;
+    }
+
+    /* ─── Sidebar sticky ────────────────── */
+    .sidebar-sticky { position: sticky; top: 88px; }
+
+    /* ─── Wishlist toast ────────────────── */
+    #wish-toast {
+      position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(12px);
+      background: #0d0b09; color: #f8f4ee;
+      font-family: 'Syncopate', sans-serif; font-size: .54rem; letter-spacing: .18em; text-transform: uppercase;
+      padding: 12px 24px; z-index: 999; opacity: 0; pointer-events: none;
+      transition: opacity .22s, transform .22s; white-space: nowrap;
+    }
+    #wish-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ─── Category filter tabs ──────────── */
+    .cat-tab { transition: color .2s, border-color .2s, background .2s; }
+    .cat-tab.active { color: #f8f4ee; background: #0d0b09; border-color: #0d0b09; }
+
+    /* ─── Article card hover line ───────── */
+    .article-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px; background: #b8714a; transform: scaleX(0); transform-origin: left;
+      transition: transform .35s cubic-bezier(.25,.8,.25,1);
+    }
+    .article-card:hover::after { transform: scaleX(1); }
+
+    @media (max-width: 768px) {
+      .sidebar-sticky { position: static; }
+    }
+
+    /* ═══════════════════════════════════════
+       ARTICLE MODAL
+    ═══════════════════════════════════════ */
+    #article-modal {
+      position: fixed; inset: 0; z-index: 300;
+      display: flex; align-items: flex-start; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity .35s cubic-bezier(.16,1,.3,1);
+    }
+    #article-modal.open {
+      opacity: 1; pointer-events: all;
+    }
+    #article-modal-bg {
+      position: absolute; inset: 0;
+      background: rgba(13,11,9,.75);
+      backdrop-filter: blur(6px);
+    }
+    #article-modal-panel {
+      position: relative; z-index: 10;
+      background: #f8f4ee;
+      width: min(820px, 96vw);
+      max-height: 92vh;
+      margin-top: 4vh;
+      overflow-y: auto;
+      transform: translateY(40px) scale(.98);
+      transition: transform .4s cubic-bezier(.16,1,.3,1);
+    }
+    #article-modal.open #article-modal-panel {
+      transform: translateY(0) scale(1);
+    }
+    #article-modal-panel::-webkit-scrollbar { width: 3px; }
+    #article-modal-panel::-webkit-scrollbar-track { background: #ede7dc; }
+    #article-modal-panel::-webkit-scrollbar-thumb { background: #b8714a; }
+
+    .modal-hero-img {
+      width: 100%; aspect-ratio: 16/7; overflow: hidden;
+      position: relative;
+    }
+    .modal-hero-img img { width:100%; height:100%; object-fit:cover; display:block; }
+    .modal-hero-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 55%, rgba(248,244,238,.9) 100%);
+    }
+
+    .modal-body { padding: 2.5rem 3rem 4rem; }
+    @media (max-width: 600px) { .modal-body { padding: 1.75rem 1.5rem 3rem; } }
+
+    .modal-close {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; justify-content: flex-end;
+      padding: 1rem 1.25rem 0;
+      background: #f8f4ee;
+    }
+    .modal-close button {
+      display: flex; align-items: center; gap: 6px;
+      font-family: 'Syncopate', sans-serif; font-size: .5rem; letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(13,11,9,.4);
+      padding: 8px 12px;
+      border: 1px solid rgba(13,11,9,.12);
+      transition: color .2s, border-color .2s;
+      background: #f8f4ee;
+    }
+    .modal-close button:hover { color: #b8714a; border-color: #b8714a; }
+
+    .modal-article-body p {
+      font-family: 'DM Sans', sans-serif;
+      font-size: .92rem;
+      line-height: 2;
+      color: rgba(13,11,9,.75);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+    .modal-article-body h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #0d0b09;
+      line-height: 1.2;
+      margin: 2.5rem 0 1rem;
+    }
+    .modal-article-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #0d0b09;
+      margin: 2rem 0 .75rem;
+    }
+    .modal-article-body blockquote {
+      border-left: 2px solid #b8714a;
+      padding: 1rem 1.5rem;
+      margin: 2rem 0;
+      background: rgba(184,113,74,.04);
+    }
+    .modal-article-body blockquote p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      font-weight: 400;
+      color: #0d0b09;
+      margin: 0;
+    }
+    .modal-article-body ul {
+      list-style: none;
+      margin: 1.25rem 0 1.75rem;
+      padding: 0;
+    }
+    .modal-article-body ul li {
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      line-height: 1.8;
+      color: rgba(13,11,9,.7);
+      font-weight: 300;
+      padding: .5rem 0 .5rem 1.5rem;
+      position: relative;
+      border-bottom: 1px solid rgba(13,11,9,.05);
+    }
+    .modal-article-body ul li::before {
+      content: '✦';
+      position: absolute; left: 0;
+      color: #b8714a; font-size: .5rem;
+      top: .75rem;
+    }
+
+    /* Read next bar */
+    .read-next-bar {
+      border-top: 1px solid rgba(13,11,9,.08);
+      padding: 1.75rem 3rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 600px) { .read-next-bar { padding: 1.5rem; } }
+
+    /* clickable cards */
+    .open-article { cursor: pointer; }
+  </style>
+</head>
+
+<body class="bg-cream text-ink">
+
+<!-- Progress bar -->
+<div id="progress-bar"></div>
+
+<!-- Wish toast -->
+<div id="wish-toast">♥ Added to Wishlist</div>
+
+<!-- ═══════════════ ARTICLE MODAL ═══════════════ -->
+<div id="article-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div id="article-modal-bg"></div>
+  <div id="article-modal-panel">
+    <div class="modal-close">
+      <button id="close-modal-btn" aria-label="Close article">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        Close
+      </button>
+    </div>
+    <div id="modal-content"><!-- injected by JS --></div>
+  </div>
+</div>
+
+<!-- ═══════════════ CART DRAWER ═══════════════ -->
+<div id="cart-overlay" class="fixed inset-0 bg-ink/50 backdrop-blur-sm z-50"></div>
+<div id="cart-drawer" class="fixed top-0 right-0 h-full w-[min(420px,95vw)] bg-cream z-[60] flex flex-col shadow-2xl">
+  <div class="flex items-center justify-between px-7 py-6 border-b border-ink/8">
+    <div>
+      <p class="f-mono text-[.58rem] tracking-[.22em] uppercase text-tawny mb-1">Your Selection</p>
+      <h2 class="f-serif text-2xl font-semibold text-ink">Shopping Bag <span id="cart-count-drawer" class="text-tawny text-xl">(0)</span></h2>
+    </div>
+    <button id="close-cart" class="w-9 h-9 flex items-center justify-center text-dust hover:text-tawny transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div id="cart-items" class="flex-1 overflow-y-auto px-7 py-4"></div>
+  <div id="cart-empty" class="flex-1 flex flex-col items-center justify-center text-center px-7 py-12">
+    <div class="w-16 h-16 border border-ink/10 flex items-center justify-center text-dust mb-5">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    </div>
+    <p class="f-serif italic text-xl text-ink/40 mb-2">Your bag is empty</p>
+    <p class="f-sans text-sm text-dust font-light">Discover pieces made to be worn.</p>
+  </div>
+  <div id="cart-footer" class="hidden border-t border-ink/8 px-7 py-6 space-y-4">
+    <div class="flex items-center justify-between">
+      <span class="f-sans text-[.78rem] tracking-wide text-dust uppercase font-medium">Subtotal</span>
+      <span id="cart-subtotal" class="f-serif text-2xl font-semibold">₦0</span>
+    </div>
+    <p class="f-sans text-[.72rem] text-dust font-light">Shipping &amp; taxes calculated at checkout.</p>
+    <button class="w-full bg-ink text-cream f-mono text-[.6rem] tracking-[.2em] uppercase py-4 hover:bg-tawny transition-colors duration-300">Proceed to Checkout</button>
+    <button id="clear-cart" class="w-full border border-ink/12 text-dust f-mono text-[.58rem] tracking-[.18em] uppercase py-3 hover:border-tawny hover:text-tawny transition-colors">Clear Bag</button>
+  </div>
+</div>
+
+<!-- ═══════════════ TOPBAR ═══════════════ -->
+<div class="bg-ink text-cream/40 f-mono text-[.55rem] tracking-[.24em] uppercase px-4 md:px-12 py-2.5 flex items-center justify-between relative">
+  <span class="topbar-phone">+234 8100 333 113</span>
+  <div class="hidden md:block absolute left-1/2 -translate-x-1/2 bg-tawny text-cream text-[.54rem] tracking-[.12em] px-8 py-1 uppercase">
+    Free Returns · SS 2026 Collection Now Live
+  </div>
+  <div class="md:hidden flex-1 text-center text-[.5rem] tracking-[.1em] text-tawny">Free Returns · SS 2026</div>
+  <div class="flex items-center gap-3 shrink-0">
+    <a href="#" class="hover:text-tawny-2 transition-colors">EN</a>
+    <span class="opacity-20">|</span>
+    <a href="#" class="hover:text-tawny-2 transition-colors">₦</a>
+  </div>
+</div>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav id="main-nav" class="sticky top-0 z-40 bg-cream/96 backdrop-blur-md border-b border-ink/6 flex items-center justify-between px-4 md:px-8 lg:px-12 relative">
+  <div class="flex items-center w-[80px] lg:w-auto">
+    <button id="ham-btn" class="lg:hidden flex flex-col gap-[5px] p-2 -ml-2 group" aria-label="Open menu" aria-expanded="false">
+      <span class="w-5 h-px bg-ink group-hover:bg-tawny transition-colors duration-200"></span>
+      <span class="w-3.5 h-px bg-ink group-hover:w-5 group-hover:bg-tawny transition-all duration-200"></span>
+      <span class="w-5 h-px bg-ink group-hover:bg-tawny transition-colors duration-200"></span>
+    </button>
+    <ul class="hidden lg:flex items-center list-none gap-0 ml-4">
+      <li><a href="index.html"       class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase text-ink/55 hover:text-ink px-4 py-2 block transition-colors">Home</a></li>
+      <li><a href="collections.html" class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase text-ink/55 hover:text-ink px-4 py-2 block transition-colors">Collections</a></li>
+      <li><a href="lookbook.html"    class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase text-ink/55 hover:text-ink px-4 py-2 block transition-colors">Lookbook</a></li>
+      <li><a href="journal.html"     class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase px-4 py-2 block transition-colors" style="color:#b8714a">Journal</a></li>
+      <li><a href="contact.html"     class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase text-ink/55 hover:text-ink px-4 py-2 block transition-colors">Contact</a></li>
+    </ul>
+  </div>
+  <a href="index.html" id="nav-logo" class="f-mono font-bold text-[1.25rem] md:text-[1.4rem] lg:text-[1.5rem] tracking-[.28em] text-ink select-none whitespace-nowrap">VELOUR</a>
+  <div class="flex items-center gap-0 w-[80px] lg:w-auto justify-end">
+    <button id="search-btn" class="w-10 h-10 flex items-center justify-center text-ink/50 hover:text-tawny transition-colors" aria-label="Search">
+      <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    </button>
+    <button class="hidden sm:flex w-10 h-10 items-center justify-center text-ink/50 hover:text-tawny transition-colors" aria-label="Wishlist">
+      <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </button>
+    <button id="cart-btn" class="relative w-10 h-10 flex items-center justify-center text-ink/50 hover:text-tawny transition-colors" aria-label="Shopping bag">
+      <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span id="cart-badge" class="absolute top-1.5 right-1.5 w-3.5 h-3.5 bg-tawny text-cream text-[.48rem] font-bold rounded-full flex items-center justify-center hidden">0</span>
+    </button>
+    <a href="collections.html" class="hidden lg:block ml-2 bg-ink text-cream f-mono text-[.6rem] tracking-[.18em] uppercase px-6 py-2.5 hover:bg-tawny transition-colors duration-300 whitespace-nowrap">Shop</a>
+  </div>
+</nav>
+
+<!-- Search bar -->
+<div id="search-bar" class="bg-cream-2 border-b border-ink/8 px-4 md:px-12 overflow-hidden">
+  <div class="py-3.5">
+    <input type="text" placeholder="Search articles, styles, culture…" class="w-full bg-transparent border-b border-ink/18 pb-2 f-serif italic text-[1.1rem] text-ink outline-none placeholder:text-dust focus:border-tawny transition-colors" />
+  </div>
+</div>
+
+<!-- ═══════════════ MOBILE NAV ═══════════════ -->
+<div id="mob-overlay" class="fixed inset-0 bg-ink/55 backdrop-blur-sm z-[45]"></div>
+<div id="mob-nav" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mob-nav-header">
+    <span class="f-mono font-bold text-[1.2rem] tracking-[.26em] text-ink">VELOUR</span>
+    <button id="close-mob" class="w-9 h-9 flex items-center justify-center text-dust hover:text-tawny transition-colors -mr-2" aria-label="Close menu">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <nav class="mob-nav-body">
+    <a href="index.html"       class="mob-link">Home <span class="mob-link-arrow">→</span></a>
+    <a href="collections.html" class="mob-link">Collections <span class="mob-link-arrow">→</span></a>
+    <a href="lookbook.html"    class="mob-link">Lookbook <span class="mob-link-arrow">→</span></a>
+    <a href="journal.html"     class="mob-link active">Journal <span class="mob-link-arrow" style="opacity:.7">→</span></a>
+    <a href="contact.html"     class="mob-link">Contact <span class="mob-link-arrow">→</span></a>
+  </nav>
+  <div class="mob-nav-footer">
+    <a href="collections.html" class="block text-center bg-ink text-cream f-mono text-[.62rem] tracking-[.2em] uppercase py-4 hover:bg-tawny transition-colors">Shop Now</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section class="relative overflow-hidden" style="background:linear-gradient(150deg,#100b07 0%,#1e1109 45%,#130c0a 100%);min-height:75vh;">
+  <div class="grain"></div>
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 55% 50% at 75% 35%,rgba(184,113,74,.14) 0%,transparent 60%),radial-gradient(ellipse 35% 40% at 8% 80%,rgba(184,113,74,.06) 0%,transparent 55%);"></div>
+  <div class="absolute pointer-events-none" style="width:1px;height:180%;top:-40%;left:62%;transform:rotate(-10deg);background:linear-gradient(to bottom,transparent,rgba(184,113,74,.15),transparent);"></div>
+  <div class="absolute right-[-2vw] top-1/2 -translate-y-1/2 issue-num select-none pointer-events-none hidden lg:block" style="font-size:38vw;">5</div>
+  <div class="absolute right-0 top-0 h-full w-[42%] hidden lg:block overflow-hidden">
+    <div class="img-slot w-full h-full" style="background:linear-gradient(145deg,#2a1a10,#1a0e08);border:none;">
+      <img src="./images/img_71.jpg" alt="Journal hero" class="w-full h-full object-cover opacity-55" />
+      <div class="absolute inset-0" style="background:linear-gradient(to right,#100b07 0%,transparent 30%,transparent 75%,#130c0a 100%);"></div>
+    </div>
+  </div>
+  <div class="relative z-10 max-w-7xl mx-auto px-8 md:px-14 flex flex-col justify-center" style="min-height:75vh;padding-top:5rem;padding-bottom:5rem;">
+    <div class="max-w-[580px]">
+      <p class="h1 f-mono text-[.5rem] tracking-[.3em] uppercase text-cream/25 flex items-center gap-2 mb-10">
+        <a href="index.html" class="hover:text-tawny transition-colors">Home</a>
+        <span class="opacity-30">—</span>
+        <span class="text-tawny">Journal</span>
+      </p>
+      <p class="h2 f-mono text-[.54rem] tracking-[.42em] uppercase text-tawny flex items-center gap-3 mb-6">
+        <span class="w-10 h-px bg-tawny inline-block"></span>Stories &amp; Style
+      </p>
+      <h1 class="h3 f-serif font-semibold text-cream leading-[.88] mb-7" style="font-size:clamp(4rem,10vw,8.5rem)">
+        THE<br/><em class="italic font-light" style="color:#cc8a65">JOURNAL</em>
+      </h1>
+      <p class="h4 f-sans text-cream/40 font-light leading-[2] text-[.9rem] max-w-[400px]">
+        A space for ideas, craft, and culture — from the VELOUR studio and beyond. Essays, interviews, and stories for the intentionally dressed.
+      </p>
+      <div class="h4 flex flex-wrap items-center gap-8 mt-12">
+        <div><div class="f-serif font-bold text-tawny text-[2.2rem] leading-none">17</div><div class="f-mono text-[.48rem] tracking-[.18em] uppercase text-cream/22 mt-1">Articles</div></div>
+        <div style="width:1px;height:44px;background:rgba(248,244,238,.1)"></div>
+        <div><div class="f-serif font-bold text-tawny text-[2.2rem] leading-none">5</div><div class="f-mono text-[.48rem] tracking-[.18em] uppercase text-cream/22 mt-1">Categories</div></div>
+        <div style="width:1px;height:44px;background:rgba(248,244,238,.1)"></div>
+        <div><div class="f-serif font-bold text-tawny text-[2.2rem] leading-none">SS26</div><div class="f-mono text-[.48rem] tracking-[.18em] uppercase text-cream/22 mt-1">Current Issue</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TICKER ═══════════════ -->
+<div class="bg-ink/95 py-3 overflow-hidden">
+  <div class="flex w-max ticker-track">
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Style Guides</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Culture &amp; Craft</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Designer Interviews</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Lagos Fashion Week 2026</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Materials &amp; Provenance</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Sustainability</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Style Guides</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Culture &amp; Craft</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Designer Interviews</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Lagos Fashion Week 2026</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Materials &amp; Provenance</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Sustainability</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     FEATURED ARTICLE
+══════════════════════════════════════════ -->
+<section class="py-20 px-6 md:px-12 max-w-7xl mx-auto reveal">
+  <div class="rule mb-14">
+    <div class="rule-line"></div>
+    <p class="f-mono text-[.52rem] tracking-[.32em] uppercase text-dust flex-shrink-0">Featured Story</p>
+    <div class="rule-line"></div>
+  </div>
+
+  <div class="open-article feat-img grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-0 group" data-article="capsule">
+    <div class="feat-img overflow-hidden" style="aspect-ratio:16/10;min-height:420px;">
+      <div class="img-slot w-full h-full" style="background:linear-gradient(145deg,#1e1008,#3a200e);">
+        <img src="./images/img_72.jpg" alt="Capsule Wardrobe — Featured" class="w-full h-full object-cover" />
+      </div>
+    </div>
+    <div class="bg-cream-2 flex flex-col justify-center px-10 py-14 lg:px-14 lg:py-16">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="badge bg-tawny text-cream px-3 py-1.5">Featured</span>
+        <span class="badge border border-tawny/40 text-tawny px-3 py-1.5">Style Guide</span>
+      </div>
+      <p class="f-mono text-[.5rem] tracking-[.2em] uppercase text-dust mb-4">May 20, 2026 <span class="rdot"></span> 8 min read</p>
+      <h2 class="f-serif font-semibold text-ink leading-[1.05] mb-5" style="font-size:clamp(1.9rem,3.5vw,2.9rem);">
+        How to Build a Capsule Wardrobe<br class="hidden lg:block"/> That Actually Works
+      </h2>
+      <p class="f-sans text-[.88rem] text-dust leading-[2] font-light mb-8 max-w-md">
+        Less is more — but only when each piece is chosen with absolute intention. We break down the 12 foundational garments that will carry you through every scene, every season, without compromise.
+      </p>
+      <div class="flex items-center gap-3 read-more" style="opacity:1;transform:none;">
+        <span class="w-8 h-px bg-tawny inline-block transition-all group-hover:w-16"></span>
+        <span class="f-mono text-[.56rem] tracking-[.2em] uppercase text-tawny">Read Article</span>
+        <svg class="w-3.5 h-3.5 text-tawny" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CATEGORY FILTER + MAIN GRID
+══════════════════════════════════════════ -->
+<section class="py-4 px-6 md:px-12 max-w-7xl mx-auto">
+  <div class="flex flex-wrap gap-2 mb-14 reveal">
+    <button onclick="filterArticles(this,'all')" class="cat-tab active f-mono text-[.52rem] tracking-[.14em] uppercase px-5 py-2.5 border border-ink bg-ink text-cream transition-all">All</button>
+    <button onclick="filterArticles(this,'style')" class="cat-tab f-mono text-[.52rem] tracking-[.14em] uppercase px-5 py-2.5 border border-ink/14 text-dust hover:border-ink hover:text-ink transition-all">Style Guides</button>
+    <button onclick="filterArticles(this,'culture')" class="cat-tab f-mono text-[.52rem] tracking-[.14em] uppercase px-5 py-2.5 border border-ink/14 text-dust hover:border-ink hover:text-ink transition-all">Culture</button>
+    <button onclick="filterArticles(this,'materials')" class="cat-tab f-mono text-[.52rem] tracking-[.14em] uppercase px-5 py-2.5 border border-ink/14 text-dust hover:border-ink hover:text-ink transition-all">Materials</button>
+    <button onclick="filterArticles(this,'interviews')" class="cat-tab f-mono text-[.52rem] tracking-[.14em] uppercase px-5 py-2.5 border border-ink/14 text-dust hover:border-ink hover:text-ink transition-all">Interviews</button>
+    <button onclick="filterArticles(this,'sustainability')" class="cat-tab f-mono text-[.52rem] tracking-[.14em] uppercase px-5 py-2.5 border border-ink/14 text-dust hover:border-ink hover:text-ink transition-all">Sustainability</button>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-[1fr_300px] xl:grid-cols-[1fr_320px] gap-14 xl:gap-20">
+
+    <!-- ARTICLES GRID -->
+    <div id="articles-grid" class="space-y-0">
+
+      <!-- Row 1: 2-up -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+
+        <div class="open-article article-card pb-6" data-cat="materials" data-article="silk">
+          <div class="card-img mb-5" style="aspect-ratio:16/10;overflow:hidden;">
+            <div class="img-slot w-full h-full" style="background:linear-gradient(145deg,#1a1010,#2a1a18);">
+              <img src="./images/img_1.jpg" alt="Silk article" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="cat-pill text-tawny">Materials</span>
+            <span class="f-sans text-[.7rem] text-dust font-light">May 5, 2026 <span class="rdot"></span> 6 min</span>
+          </div>
+          <h3 class="f-serif font-semibold text-ink leading-[1.15] mb-3" style="font-size:1.35rem;">The Truth About Silk: Why We'll Never Compromise on Fabric</h3>
+          <p class="f-sans text-[.84rem] text-dust leading-[1.9] font-light mb-4">From mulberry to charmeuse — what truly matters in fabric choice and why hand-feel is the first test we run.</p>
+          <span class="read-more flex items-center gap-2 f-mono text-[.52rem] tracking-[.16em] uppercase text-tawny">
+            <span class="w-5 h-px bg-tawny inline-block"></span>Read More
+          </span>
+        </div>
+
+        <div class="open-article article-card pb-6" data-cat="culture" data-article="lagos">
+          <div class="card-img mb-5" style="aspect-ratio:16/10;overflow:hidden;">
+            <div class="img-slot w-full h-full" style="background:linear-gradient(145deg,#1a2a1a,#2a4a20);">
+              <img src="./images/img_2.jpg" alt="Lagos Fashion Week" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="cat-pill text-tawny">Culture</span>
+            <span class="f-sans text-[.7rem] text-dust font-light">Apr 18, 2026 <span class="rdot"></span> 10 min</span>
+          </div>
+          <h3 class="f-serif font-semibold text-ink leading-[1.15] mb-3" style="font-size:1.35rem;">Lagos Fashion Week 2026: The Designers You Need to Know</h3>
+          <p class="f-sans text-[.84rem] text-dust leading-[1.9] font-light mb-4">From emerging talent to established names — a spotlight on the designers redefining African fashion on the global stage.</p>
+          <span class="read-more flex items-center gap-2 f-mono text-[.52rem] tracking-[.16em] uppercase text-tawny">
+            <span class="w-5 h-px bg-tawny inline-block"></span>Read More
+          </span>
+        </div>
+
+      </div>
+
+      <!-- Pull quote -->
+      <div class="py-12 mb-10 reveal" style="border-top:1px solid rgba(13,11,9,.07);border-bottom:1px solid rgba(13,11,9,.07);">
+        <div class="pull-quote-block pl-6 max-w-2xl">
+          <p class="f-serif italic font-light text-ink leading-[1.5] mb-3" style="font-size:clamp(1.4rem,3vw,2rem);">"Fashion is not about what you wear. It's about the discipline to choose only what speaks to who you are — and the courage to leave the rest behind."</p>
+          <p class="f-mono text-[.5rem] tracking-[.2em] uppercase text-dust">— Caleb Anyacho, Creative Director · VELOUR</p>
+        </div>
+      </div>
+
+      <!-- Row 2: Wide + stacked -->
+      <div class="grid grid-cols-1 md:grid-cols-[1.4fr_1fr] gap-6 mb-12 reveal">
+
+        <div class="open-article article-card pb-6" data-cat="sustainability" data-article="deadstock">
+          <div class="card-img mb-5" style="aspect-ratio:4/3;overflow:hidden;">
+            <div class="img-slot w-full h-full" style="background:linear-gradient(145deg,#0e1a10,#1a2818);">
+              <img src="./images/img_17.jpg" alt="Deadstock article" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="badge bg-ink text-cream px-2.5 py-1.5">New</span>
+            <span class="cat-pill text-tawny">Sustainability</span>
+            <span class="f-sans text-[.7rem] text-dust font-light">Apr 2, 2026 <span class="rdot"></span> 7 min</span>
+          </div>
+          <h3 class="f-serif font-semibold text-ink leading-[1.1] mb-3" style="font-size:1.5rem;">Deadstock &amp; Dead Ends: The Fashion Industry's Waste Problem (And Our Answer)</h3>
+          <p class="f-sans text-[.84rem] text-dust leading-[1.9] font-light mb-4">Every season, millions of metres of unsold fabric are incinerated. We're repurposing them. Here's how our deadstock programme works.</p>
+          <span class="read-more flex items-center gap-2 f-mono text-[.52rem] tracking-[.16em] uppercase text-tawny">
+            <span class="w-5 h-px bg-tawny inline-block"></span>Read More
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-6">
+          <div class="open-article article-card pb-6 border-b border-ink/8" data-cat="interviews" data-article="amara">
+            <div class="flex gap-4">
+              <div class="card-img shrink-0" style="width:100px;height:110px;overflow:hidden;">
+                <div class="img-slot w-full h-full" style="background:linear-gradient(145deg,#2a1510,#3a2018);">
+                  <img src="./images/img_3.jpg" alt="Interview" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="cat-pill text-tawny" style="font-size:.44rem;">Interviews</span>
+                  <span class="f-sans text-[.66rem] text-dust font-light">Mar 22, 2026</span>
+                </div>
+                <h4 class="f-serif font-semibold text-ink leading-[1.2] mb-2" style="font-size:1.05rem;">"I Design for Women Who Know Their Own Power" — Amara Osei in Conversation</h4>
+                <span class="read-more flex items-center gap-2 f-mono text-[.48rem] tracking-[.12em] uppercase text-tawny" style="opacity:1;transform:none;">
+                  <span class="w-4 h-px bg-tawny inline-block"></span>Read
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="open-article article-card pb-6" data-cat="style" data-article="layering">
+            <div class="flex gap-4">
+              <div class="card-img shrink-0" style="width:100px;height:110px;overflow:hidden;">
+                <div class="img-slot w-full h-full" style="background:linear-gradient(145deg,#1a1520,#28182a);">
+                  <img src="./images/img_4.jpg" alt="Layering" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="cat-pill text-tawny" style="font-size:.44rem;">Style Guide</span>
+                  <span class="f-sans text-[.66rem] text-dust font-light">Mar 10, 2026</span>
+                </div>
+                <h4 class="f-serif font-semibold text-ink leading-[1.2] mb-2" style="font-size:1.05rem;">The Art of Layering: How to Build Depth Into Every Outfit</h4>
+                <span class="read-more flex items-center gap-2 f-mono text-[.48rem] tracking-[.12em] uppercase text-tawny" style="opacity:1;transform:none;">
+                  <span class="w-4 h-px bg-tawny inline-block"></span>Read
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Inline editorial CTA -->
+      <div class="relative overflow-hidden mb-12 reveal" style="background:linear-gradient(135deg,#100b07 0%,#1e1109 100%);min-height:200px;">
+        <div class="grain"></div>
+        <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 50% 80% at 80% 50%,rgba(184,113,74,.1) 0%,transparent 60%);"></div>
+        <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 px-8 md:px-12 py-10">
+          <div>
+            <p class="f-mono text-[.5rem] tracking-[.36em] uppercase text-tawny mb-2">SS 2026 Lookbook</p>
+            <h3 class="f-serif font-semibold text-cream leading-[.95]" style="font-size:clamp(1.6rem,3.5vw,2.6rem);">See the <em class="italic font-light text-tawny-2">Looks</em> Behind the Stories</h3>
+          </div>
+          <a href="lookbook.html" class="shrink-0 bg-tawny text-cream f-mono text-[.58rem] tracking-[.2em] uppercase px-9 py-3.5 hover:bg-tawny-2 transition-colors">View Lookbook →</a>
+        </div>
+      </div>
+
+      <!-- Row 3: 3-up grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 reveal">
+
+        <div class="open-article article-card pb-6" data-cat="style" data-article="colour">
+          <div class="card-img mb-5" style="aspect-ratio:3/2;overflow:hidden;">
+            <div class="img-slot w-full h-full" style="background:linear-gradient(145deg,#e8d5c4,#d4b899);">
+              <img src="./images/img_5.jpg" alt="Colour theory" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div class="flex items-center gap-2 mb-3"><span class="cat-pill text-tawny">Style Guide</span></div>
+          <h4 class="f-serif font-semibold text-ink leading-[1.2] mb-2" style="font-size:1.15rem;">Colour Theory for the Intentionally Dressed</h4>
+          <p class="f-sans text-[.8rem] text-dust leading-[1.85] font-light mb-3">Why the colours you wear shape how the world responds to you.</p>
+          <span class="f-mono text-[.48rem] tracking-[.12em] uppercase text-dust">Apr 28, 2026 <span class="rdot"></span> 5 min</span>
+        </div>
+
+        <div class="open-article article-card pb-6" data-cat="culture" data-article="tailoring">
+          <div class="card-img mb-5" style="aspect-ratio:3/2;overflow:hidden;">
+            <div class="img-slot w-full h-full" style="background:linear-gradient(145deg,#181018,#281828);">
+              <img src="./images/img_6.jpg" alt="Tailoring" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div class="flex items-center gap-2 mb-3"><span class="cat-pill text-tawny">Culture</span></div>
+          <h4 class="f-serif font-semibold text-ink leading-[1.2] mb-2" style="font-size:1.15rem;">Lagos Tailoring: A Living Tradition</h4>
+          <p class="f-sans text-[.8rem] text-dust leading-[1.85] font-light mb-3">Inside the ateliers of Lagos's master craftspeople.</p>
+          <span class="f-mono text-[.48rem] tracking-[.12em] uppercase text-dust">Apr 12, 2026 <span class="rdot"></span> 9 min</span>
+        </div>
+
+        <div class="open-article article-card pb-6" data-cat="materials" data-article="cotton">
+          <div class="card-img mb-5" style="aspect-ratio:3/2;overflow:hidden;">
+            <div class="img-slot w-full h-full" style="background:linear-gradient(145deg,#f0e8e0,#e0d0c0);">
+              <img src="./images/img_7.jpg" alt="Organic cotton" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div class="flex items-center gap-2 mb-3"><span class="cat-pill text-tawny">Materials</span></div>
+          <h4 class="f-serif font-semibold text-ink leading-[1.2] mb-2" style="font-size:1.15rem;">Organic Cotton: Why the Premium Is Worth Paying</h4>
+          <p class="f-sans text-[.8rem] text-dust leading-[1.85] font-light mb-3">What separates organic certified cotton from conventional.</p>
+          <span class="f-mono text-[.48rem] tracking-[.12em] uppercase text-dust">Mar 30, 2026 <span class="rdot"></span> 4 min</span>
+        </div>
+
+      </div>
+
+      <!-- Row 4: Full-width long read -->
+      <div class="open-article article-card block mb-12 reveal" data-cat="culture" data-article="manifesto">
+        <div class="grid grid-cols-1 md:grid-cols-[0.9fr_1.1fr] gap-0 group">
+          <div class="card-img overflow-hidden" style="min-height:320px;">
+            <div class="img-slot w-full h-full" style="background:linear-gradient(145deg,#0d0806,#1c1008);">
+              <img src="./images/img_18.jpg" alt="The VELOUR Manifesto" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div class="bg-ink flex flex-col justify-center px-10 py-14 md:px-14">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="badge bg-tawny text-cream px-3 py-1.5">Long Read</span>
+              <span class="badge border border-cream/20 text-cream/50 px-3 py-1.5">Culture</span>
+            </div>
+            <p class="f-mono text-[.5rem] tracking-[.2em] uppercase text-cream/25 mb-4">Mar 1, 2026 <span class="rdot"></span> 15 min read</p>
+            <h3 class="f-serif font-semibold text-cream leading-[1.05] mb-5" style="font-size:clamp(1.7rem,3vw,2.5rem);">
+              The VELOUR Manifesto: On Dressing With Intention in a World That Moves Too Fast
+            </h3>
+            <p class="f-sans text-cream/40 font-light leading-[1.95] text-[.86rem] mb-7 max-w-md">
+              A meditation on slowness, presence, and the profound act of choosing what touches your skin each morning.
+            </p>
+            <div class="flex items-center gap-3 read-more" style="opacity:1;transform:none;">
+              <span class="w-8 h-px bg-tawny inline-block transition-all group-hover:w-16"></span>
+              <span class="f-mono text-[.54rem] tracking-[.2em] uppercase text-tawny">Read the Full Essay</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 5: 2-up -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 reveal">
+
+        <div class="open-article article-card pb-6" data-cat="style" data-article="accessories">
+          <div class="card-img mb-5" style="aspect-ratio:16/10;overflow:hidden;">
+            <div class="img-slot w-full h-full" style="background:linear-gradient(145deg,#181010,#281810);">
+              <img src="./images/img_8.jpg" alt="Accessories" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="cat-pill text-tawny">Style Guide</span>
+            <span class="f-sans text-[.7rem] text-dust font-light">Feb 18, 2026 <span class="rdot"></span> 6 min</span>
+          </div>
+          <h3 class="f-serif font-semibold text-ink leading-[1.15] mb-3" style="font-size:1.3rem;">Five Accessories That Finish Any Look — and None of Them Are Loud</h3>
+          <p class="f-sans text-[.84rem] text-dust leading-[1.9] font-light mb-4">The jewellery, bags, and finishing touches that elevate without overwhelming.</p>
+          <span class="read-more flex items-center gap-2 f-mono text-[.52rem] tracking-[.16em] uppercase text-tawny">
+            <span class="w-5 h-px bg-tawny inline-block"></span>Read More
+          </span>
+        </div>
+
+        <div class="open-article article-card pb-6" data-cat="culture" data-article="paris">
+          <div class="card-img mb-5" style="aspect-ratio:16/10;overflow:hidden;">
+            <div class="img-slot w-full h-full" style="background:linear-gradient(145deg,#1a1a28,#101018);">
+              <img src="./images/img_9.jpg" alt="Paris" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="cat-pill text-tawny">Culture</span>
+            <span class="f-sans text-[.7rem] text-dust font-light">Feb 5, 2026 <span class="rdot"></span> 8 min</span>
+          </div>
+          <h3 class="f-serif font-semibold text-ink leading-[1.15] mb-3" style="font-size:1.3rem;">Paris Through African Eyes: Notes on Fashion Week from Our Creative Team</h3>
+          <p class="f-sans text-[.84rem] text-dust leading-[1.9] font-light mb-4">What it felt like to bring VELOUR to the City of Light — and what Paris revealed about our identity.</p>
+          <span class="read-more flex items-center gap-2 f-mono text-[.52rem] tracking-[.16em] uppercase text-tawny">
+            <span class="w-5 h-px bg-tawny inline-block"></span>Read More
+          </span>
+        </div>
+
+      </div>
+
+      <!-- Row 6: 3-up — articles 11–13 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 reveal">
+
+        <div class="open-article article-card pb-6" data-cat="sustainability" data-article="slowfashion">
+          <div class="card-img mb-5" style="aspect-ratio:3/2;overflow:hidden;">
+            <div class="img-slot w-full h-full" style="background:linear-gradient(145deg,#1a2a18,#2a3a28);">
+              <img src="./images/img_10.jpg" alt="Slow Fashion" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div class="flex items-center gap-2 mb-3"><span class="cat-pill text-tawny">Sustainability</span></div>
+          <h4 class="f-serif font-semibold text-ink leading-[1.2] mb-2" style="font-size:1.15rem;">The Slow Fashion Revolution: Why Buying Less Means Having More</h4>
+          <p class="f-sans text-[.8rem] text-dust leading-[1.85] font-light mb-3">A deep look at what it truly means to invest in your wardrobe sustainably.</p>
+          <span class="f-mono text-[.48rem] tracking-[.12em] uppercase text-dust">May 12, 2026 <span class="rdot"></span> 8 min</span>
+        </div>
+
+        <div class="open-article article-card pb-6" data-cat="interviews" data-article="tobi">
+          <div class="card-img mb-5" style="aspect-ratio:3/2;overflow:hidden;">
+            <div class="img-slot w-full h-full" style="background:linear-gradient(145deg,#281820,#381028);">
+              <img src="./images/img_11.jpg" alt="Tobi Interview" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div class="flex items-center gap-2 mb-3"><span class="cat-pill text-tawny">Interviews</span></div>
+          <h4 class="f-serif font-semibold text-ink leading-[1.2] mb-2" style="font-size:1.15rem;">Tobi Adeyemi on Craft, Lagos, and Why He Still Sews by Hand</h4>
+          <p class="f-sans text-[.8rem] text-dust leading-[1.85] font-light mb-3">The master tailor behind some of Nigeria's finest suiting opens his studio.</p>
+          <span class="f-mono text-[.48rem] tracking-[.12em] uppercase text-dust">Apr 30, 2026 <span class="rdot"></span> 11 min</span>
+        </div>
+
+        <div class="open-article article-card pb-6" data-cat="materials" data-article="linen">
+          <div class="card-img mb-5" style="aspect-ratio:3/2;overflow:hidden;">
+            <div class="img-slot w-full h-full" style="background:linear-gradient(145deg,#e8e0d0,#d8d0c0);">
+              <img src="./images/img_12.jpg" alt="Linen" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div class="flex items-center gap-2 mb-3"><span class="cat-pill text-tawny">Materials</span></div>
+          <h4 class="f-serif font-semibold text-ink leading-[1.2] mb-2" style="font-size:1.15rem;">Linen: The Ancient Fabric Reborn for the Modern Wardrobe</h4>
+          <p class="f-sans text-[.8rem] text-dust leading-[1.85] font-light mb-3">How a 36,000-year-old fibre became the defining textile of contemporary fashion.</p>
+          <span class="f-mono text-[.48rem] tracking-[.12em] uppercase text-dust">Apr 8, 2026 <span class="rdot"></span> 6 min</span>
+        </div>
+
+      </div>
+
+      <!-- Row 7: 2-up — articles 14–15 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12 reveal">
+
+        <div class="open-article article-card pb-6" data-cat="style" data-article="dressing">
+          <div class="card-img mb-5" style="aspect-ratio:16/10;overflow:hidden;">
+            <div class="img-slot w-full h-full" style="background:linear-gradient(145deg,#201818,#301a18);">
+              <img src="./images/img_13.jpg" alt="Dressing for climate" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="cat-pill text-tawny">Style Guide</span>
+            <span class="f-sans text-[.7rem] text-dust font-light">May 18, 2026 <span class="rdot"></span> 7 min</span>
+          </div>
+          <h3 class="f-serif font-semibold text-ink leading-[1.15] mb-3" style="font-size:1.3rem;">Dressing for Lagos Heat: Style That Doesn't Compromise on Elegance</h3>
+          <p class="f-sans text-[.84rem] text-dust leading-[1.9] font-light mb-4">How to look impeccably put-together in a tropical climate without sacrificing comfort or sophistication.</p>
+          <span class="read-more flex items-center gap-2 f-mono text-[.52rem] tracking-[.16em] uppercase text-tawny">
+            <span class="w-5 h-px bg-tawny inline-block"></span>Read More
+          </span>
+        </div>
+
+        <div class="open-article article-card pb-6" data-cat="culture" data-article="africanprint">
+          <div class="card-img mb-5" style="aspect-ratio:16/10;overflow:hidden;">
+            <div class="img-slot w-full h-full" style="background:linear-gradient(145deg,#281808,#401808);">
+              <img src="./images/img_14.jpg" alt="African Print" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="cat-pill text-tawny">Culture</span>
+            <span class="f-sans text-[.7rem] text-dust font-light">Mar 14, 2026 <span class="rdot"></span> 9 min</span>
+          </div>
+          <h3 class="f-serif font-semibold text-ink leading-[1.15] mb-3" style="font-size:1.3rem;">Reclaiming the Narrative: African Print in the Age of Global Fashion</h3>
+          <p class="f-sans text-[.84rem] text-dust leading-[1.9] font-light mb-4">Who owns the story of African textiles — and how contemporary designers are writing it on their own terms.</p>
+          <span class="read-more flex items-center gap-2 f-mono text-[.52rem] tracking-[.16em] uppercase text-tawny">
+            <span class="w-5 h-px bg-tawny inline-block"></span>Read More
+          </span>
+        </div>
+
+      </div>
+
+      <!-- Article 16 — Full width feature -->
+      <div class="open-article article-card block mb-12 reveal" data-cat="interviews" data-article="founder">
+        <div class="grid grid-cols-1 md:grid-cols-[1.1fr_0.9fr] gap-0 group">
+          <div class="card-img overflow-hidden" style="min-height:300px;">
+            <div class="img-slot w-full h-full" style="background:linear-gradient(145deg,#0d0b09,#1a1208);">
+              <img src="./images/img_15.jpg" alt="Founder Story" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div class="bg-cream-2 flex flex-col justify-center px-10 py-12 md:px-12">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="badge border border-tawny text-tawny px-3 py-1.5">Founder's Letter</span>
+              <span class="badge border border-ink/20 text-dust px-3 py-1.5">Interviews</span>
+            </div>
+            <p class="f-mono text-[.5rem] tracking-[.2em] uppercase text-dust mb-4">Jan 15, 2026 <span class="rdot"></span> 12 min read</p>
+            <h3 class="f-serif font-semibold text-ink leading-[1.05] mb-4" style="font-size:clamp(1.5rem,2.8vw,2.2rem);">
+              Why I Started VELOUR: A Letter from Our Founder
+            </h3>
+            <p class="f-sans text-dust font-light leading-[1.95] text-[.86rem] mb-6">
+              Caleb Anyacho shares the story behind the brand — the failure that preceded it, the clarity that followed, and the women it was always meant for.
+            </p>
+            <div class="flex items-center gap-3 read-more" style="opacity:1;transform:none;">
+              <span class="w-8 h-px bg-tawny inline-block transition-all group-hover:w-16"></span>
+              <span class="f-mono text-[.54rem] tracking-[.2em] uppercase text-tawny">Read the Letter</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 17 — Final standalone -->
+      <div class="open-article article-card block mb-8 reveal" data-cat="sustainability" data-article="future">
+        <div class="grid grid-cols-1 md:grid-cols-[0.9fr_1.1fr] gap-0 group">
+          <div class="card-img overflow-hidden" style="min-height:280px;">
+            <div class="img-slot w-full h-full" style="background:linear-gradient(145deg,#0a1a0a,#142814);">
+              <img src="./images/img_16.jpg" alt="Future of Fashion" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div class="bg-ink flex flex-col justify-center px-10 py-12 md:px-12">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="badge bg-tawny text-cream px-3 py-1.5">Essay</span>
+              <span class="badge border border-cream/20 text-cream/50 px-3 py-1.5">Sustainability</span>
+            </div>
+            <p class="f-mono text-[.5rem] tracking-[.2em] uppercase text-cream/25 mb-4">Jun 1, 2026 <span class="rdot"></span> 10 min read</p>
+            <h3 class="f-serif font-semibold text-cream leading-[1.05] mb-4" style="font-size:clamp(1.5rem,2.8vw,2.2rem);">
+              The Future of African Fashion: Sustainable, Sovereign, and Extraordinary
+            </h3>
+            <p class="f-sans text-cream/40 font-light leading-[1.95] text-[.86rem] mb-6">
+              Where is African fashion headed? Our creative team reflects on a continent rewriting the global style conversation — on its own terms, at its own pace.
+            </p>
+            <div class="flex items-center gap-3 read-more" style="opacity:1;transform:none;">
+              <span class="w-8 h-px bg-tawny inline-block transition-all group-hover:w-16"></span>
+              <span class="f-mono text-[.54rem] tracking-[.2em] uppercase text-tawny">Read the Essay</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /articles-grid -->
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar-sticky">
+      <div class="mb-10 reveal">
+        <div class="relative overflow-hidden py-8 px-6" style="background:linear-gradient(135deg,#100b07,#1a100a);">
+          <div class="absolute right-3 bottom-0 issue-num" style="font-size:7rem;color:rgba(184,113,74,.08)">5</div>
+          <p class="f-mono text-[.48rem] tracking-[.28em] uppercase text-tawny mb-2 relative z-10">Current Issue</p>
+          <p class="f-serif font-semibold text-cream leading-tight relative z-10" style="font-size:1.5rem;">Spring<br/>Summer<br/>2026</p>
+          <p class="f-sans text-cream/30 text-[.78rem] font-light mt-3 relative z-10">17 articles · 5 categories<br/>Published April 2026</p>
+        </div>
+      </div>
+
+      <div class="mb-10 reveal reveal-d1">
+        <div class="rule mb-6">
+          <p class="f-mono text-[.5rem] tracking-[.28em] uppercase text-ink flex-shrink-0">Most Read</p>
+          <div class="rule-line"></div>
+        </div>
+        <ol class="space-y-5 list-none">
+          <li>
+            <div class="open-article flex items-start gap-4 group cursor-pointer" data-article="capsule">
+              <span class="f-serif font-bold text-tawny/30 leading-none pt-0.5" style="font-size:2rem;min-width:2rem;">01</span>
+              <div>
+                <p class="f-sans text-[.82rem] font-light text-ink leading-[1.5] mb-1 group-hover:text-tawny transition-colors">How to Build a Capsule Wardrobe That Actually Works</p>
+                <p class="f-mono text-[.44rem] tracking-[.1em] uppercase text-dust">8 min · Style Guide</p>
+              </div>
+            </div>
+          </li>
+          <li style="border-top:1px solid rgba(13,11,9,.07);padding-top:1.2rem">
+            <div class="open-article flex items-start gap-4 group cursor-pointer" data-article="manifesto">
+              <span class="f-serif font-bold text-tawny/30 leading-none pt-0.5" style="font-size:2rem;min-width:2rem;">02</span>
+              <div>
+                <p class="f-sans text-[.82rem] font-light text-ink leading-[1.5] mb-1 group-hover:text-tawny transition-colors">The VELOUR Manifesto: On Dressing With Intention</p>
+                <p class="f-mono text-[.44rem] tracking-[.1em] uppercase text-dust">15 min · Long Read</p>
+              </div>
+            </div>
+          </li>
+          <li style="border-top:1px solid rgba(13,11,9,.07);padding-top:1.2rem">
+            <div class="open-article flex items-start gap-4 group cursor-pointer" data-article="lagos">
+              <span class="f-serif font-bold text-tawny/30 leading-none pt-0.5" style="font-size:2rem;min-width:2rem;">03</span>
+              <div>
+                <p class="f-sans text-[.82rem] font-light text-ink leading-[1.5] mb-1 group-hover:text-tawny transition-colors">Lagos Fashion Week 2026: Designers to Know</p>
+                <p class="f-mono text-[.44rem] tracking-[.1em] uppercase text-dust">10 min · Culture</p>
+              </div>
+            </div>
+          </li>
+          <li style="border-top:1px solid rgba(13,11,9,.07);padding-top:1.2rem">
+            <div class="open-article flex items-start gap-4 group cursor-pointer" data-article="founder">
+              <span class="f-serif font-bold text-tawny/30 leading-none pt-0.5" style="font-size:2rem;min-width:2rem;">04</span>
+              <div>
+                <p class="f-sans text-[.82rem] font-light text-ink leading-[1.5] mb-1 group-hover:text-tawny transition-colors">Why I Started VELOUR: A Letter from Our Founder</p>
+                <p class="f-mono text-[.44rem] tracking-[.1em] uppercase text-dust">12 min · Founder's Letter</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="mb-10 reveal reveal-d2">
+        <div class="rule mb-6">
+          <p class="f-mono text-[.5rem] tracking-[.28em] uppercase text-ink flex-shrink-0">Topics</p>
+          <div class="rule-line"></div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="#" class="f-mono text-[.46rem] tracking-[.14em] uppercase px-3.5 py-2 border border-ink/15 text-dust hover:border-tawny hover:text-tawny transition-colors">Style</a>
+          <a href="#" class="f-mono text-[.46rem] tracking-[.14em] uppercase px-3.5 py-2 border border-ink/15 text-dust hover:border-tawny hover:text-tawny transition-colors">Culture</a>
+          <a href="#" class="f-mono text-[.46rem] tracking-[.14em] uppercase px-3.5 py-2 border border-ink/15 text-dust hover:border-tawny hover:text-tawny transition-colors">Materials</a>
+          <a href="#" class="f-mono text-[.46rem] tracking-[.14em] uppercase px-3.5 py-2 border border-ink/15 text-dust hover:border-tawny hover:text-tawny transition-colors">Lagos</a>
+          <a href="#" class="f-mono text-[.46rem] tracking-[.14em] uppercase px-3.5 py-2 border border-ink/15 text-dust hover:border-tawny hover:text-tawny transition-colors">Paris</a>
+          <a href="#" class="f-mono text-[.46rem] tracking-[.14em] uppercase px-3.5 py-2 border border-ink/15 text-dust hover:border-tawny hover:text-tawny transition-colors">Sustainability</a>
+          <a href="#" class="f-mono text-[.46rem] tracking-[.14em] uppercase px-3.5 py-2 border border-ink/15 text-dust hover:border-tawny hover:text-tawny transition-colors">Interviews</a>
+          <a href="#" class="f-mono text-[.46rem] tracking-[.14em] uppercase px-3.5 py-2 border border-ink/15 text-dust hover:border-tawny hover:text-tawny transition-colors">SS26</a>
+          <a href="#" class="f-mono text-[.46rem] tracking-[.14em] uppercase px-3.5 py-2 border border-ink/15 text-dust hover:border-tawny hover:text-tawny transition-colors">Linen</a>
+          <a href="#" class="f-mono text-[.46rem] tracking-[.14em] uppercase px-3.5 py-2 border border-ink/15 text-dust hover:border-tawny hover:text-tawny transition-colors">Cotton</a>
+        </div>
+      </div>
+
+      <div class="reveal reveal-d3" style="background:rgba(13,11,9,.04);border:1px solid rgba(13,11,9,.08);padding:1.75rem;">
+        <p class="f-mono text-[.48rem] tracking-[.28em] uppercase text-tawny mb-2">Inner Circle</p>
+        <h4 class="f-serif font-semibold text-ink leading-[1.2] mb-3" style="font-size:1.2rem;">First to Read.<br/><em class="font-light italic text-tawny">Always Exclusive.</em></h4>
+        <p class="f-sans text-[.78rem] text-dust font-light leading-[1.85] mb-5">New articles, styling tips, and member-only content. Delivered twice a month.</p>
+        <div class="flex flex-col gap-2">
+          <input type="email" placeholder="your@email.com" class="nl-input w-full border border-ink/14 bg-transparent px-4 py-3 f-sans text-[.85rem] text-ink font-light placeholder:text-ink/25 transition-colors" />
+          <button class="w-full bg-ink text-cream f-mono text-[.52rem] tracking-[.18em] uppercase py-3.5 hover:bg-tawny transition-colors duration-300">Subscribe</button>
+        </div>
+        <p class="f-sans text-[.66rem] text-dust/60 mt-2.5 font-light">No spam. Unsubscribe anytime.</p>
+      </div>
+
+      <div class="mt-8 reveal reveal-d4">
+        <div class="rule mb-5">
+          <p class="f-mono text-[.5rem] tracking-[.28em] uppercase text-ink flex-shrink-0">Shop</p>
+          <div class="rule-line"></div>
+        </div>
+        <a href="collections.html" class="group flex items-center gap-4 mb-4">
+          <div class="img-slot shrink-0" style="width:72px;height:80px;background:linear-gradient(145deg,#e8d5c4,#c9a88a);">
+            <img src="./images/img_3.jpg" alt="Oversized Graphic Tee" class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <p class="f-mono text-[.44rem] tracking-[.12em] uppercase text-tawny mb-1">Streetwear</p>
+            <p class="f-serif font-semibold text-ink text-[.9rem] leading-tight group-hover:text-tawny transition-colors">Oversized Graphic Tee</p>
+            <p class="f-sans text-[.8rem] text-dust mt-1">₦89,000</p>
+          </div>
+        </a>
+        <a href="collections.html" class="group flex items-center gap-4">
+          <div class="img-slot shrink-0" style="width:72px;height:80px;background:linear-gradient(145deg,#ccd4cc,#b4c0b4);">
+            <img src="./images/img_4.jpg" alt="Puffer Bomber Jacket" class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <p class="f-mono text-[.44rem] tracking-[.12em] uppercase text-tawny mb-1">Urban</p>
+            <p class="f-serif font-semibold text-ink text-[.9rem] leading-tight group-hover:text-tawny transition-colors">Puffer Bomber Jacket</p>
+            <p class="f-sans text-[.8rem] text-dust mt-1">₦145,000</p>
+          </div>
+        </a>
+        <a href="collections.html" class="block mt-5 text-center border border-ink/14 f-mono text-[.5rem] tracking-[.18em] uppercase py-3 text-ink/45 hover:border-tawny hover:text-tawny transition-colors">View All Pieces →</a>
+      </div>
+    </aside>
+
+  </div>
+</section>
+
+<!-- Full-width quote -->
+<section class="relative py-28 px-6 md:px-12 text-center overflow-hidden reveal" style="background:linear-gradient(148deg,#100b07 0%,#1e1209 100%);">
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 50% 50%,rgba(184,113,74,.08) 0%,transparent 65%);"></div>
+  <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 f-serif font-bold text-cream/[.018] select-none pointer-events-none" style="font-size:28vw;line-height:1">"</div>
+  <div class="relative z-10 max-w-4xl mx-auto">
+    <p class="f-mono text-[.5rem] tracking-[.34em] uppercase text-tawny/60 mb-8">VELOUR Philosophy</p>
+    <p class="f-serif italic font-light text-cream leading-[1.25] mb-7" style="font-size:clamp(1.7rem,4vw,3.2rem);">
+      "The most radical act in modern life is to slow down, look clearly, and choose only what you truly need. That is what VELOUR is built on."
+    </p>
+    <p class="f-mono text-[.52rem] tracking-[.28em] uppercase text-cream/22">— Caleb Anyacho, Creative Director</p>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<div class="bg-cream-3 py-20 px-6 md:px-12 reveal">
+  <div class="max-w-lg mx-auto text-center">
+    <span class="f-mono text-[.54rem] tracking-[.34em] uppercase text-tawny/75 block mb-4">Inner Circle</span>
+    <h2 class="f-serif font-semibold text-ink mb-4" style="font-size:clamp(1.9rem,4vw,2.8rem)">First Access.<br><em class="text-tawny font-light italic">Always Exclusive.</em></h2>
+    <p class="f-sans text-[.84rem] text-dust font-light mb-9 leading-[1.85]">New articles, styling edits, and member-only content — delivered twice a month to women who dress with intention.</p>
+    <div class="flex">
+      <input type="email" placeholder="your@email.com" class="flex-1 min-w-0 border border-ink/14 bg-cream/60 px-5 py-4 f-sans text-[.9rem] text-ink font-light outline-none focus:border-tawny transition-colors placeholder:text-ink/25" />
+      <button class="shrink-0 bg-ink text-cream f-mono text-[.58rem] tracking-[.18em] uppercase px-6 py-4 hover:bg-tawny transition-colors duration-300">Join</button>
+    </div>
+    <p class="f-sans text-[.68rem] text-dust/60 mt-3 font-light">No spam. Unsubscribe anytime.</p>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-[#080604] text-cream/35 px-6 md:px-12 pt-20 pb-10">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+    <div>
+      <div class="f-mono font-bold text-[1.6rem] tracking-[.28em] text-cream mb-5">VELOUR</div>
+      <p class="f-sans text-[.82rem] leading-[1.95] font-light max-w-[240px] mb-8">For women who dress with intention. Luxury clothing crafted to move with you — from Lagos to the world.</p>
+      <div class="flex gap-2.5">
+        <a href="#" class="w-8 h-8 border border-cream/10 flex items-center justify-center text-cream/25 hover:border-tawny hover:text-tawny transition-colors">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5ZM12 7a5 5 0 1 1 0 10A5 5 0 0 1 12 7Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.25-.75a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Z"/></svg>
+        </a>
+        <a href="#" class="w-8 h-8 border border-cream/10 flex items-center justify-center text-cream/25 hover:border-tawny hover:text-tawny transition-colors">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26L22.5 21.75h-6.75l-5.29-6.93-6.06 6.93H1.09l7.73-8.84L1.5 2.25h6.92l4.78 6.23 5.044-6.23z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <p class="f-mono text-[.56rem] tracking-[.22em] uppercase text-cream mb-6">Journal</p>
+      <ul class="space-y-3 list-none">
+        <li><span class="open-article f-sans text-[.82rem] font-light hover:text-tawny transition-colors cursor-pointer" data-article="capsule">Style Guides</span></li>
+        <li><span class="open-article f-sans text-[.82rem] font-light hover:text-tawny transition-colors cursor-pointer" data-article="lagos">Culture</span></li>
+        <li><span class="open-article f-sans text-[.82rem] font-light hover:text-tawny transition-colors cursor-pointer" data-article="silk">Materials</span></li>
+        <li><span class="open-article f-sans text-[.82rem] font-light hover:text-tawny transition-colors cursor-pointer" data-article="amara">Interviews</span></li>
+        <li><span class="open-article f-sans text-[.82rem] font-light hover:text-tawny transition-colors cursor-pointer" data-article="deadstock">Sustainability</span></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-mono text-[.56rem] tracking-[.22em] uppercase text-cream mb-6">Company</p>
+      <ul class="space-y-3 list-none">
+        <li><a href="index.html" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Home</a></li>
+        <li><a href="collections.html" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Collections</a></li>
+        <li><a href="lookbook.html" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Lookbook</a></li>
+        <li><a href="journal.html" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Journal</a></li>
+        <li><a href="contact.html" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-mono text-[.56rem] tracking-[.22em] uppercase text-cream mb-6">Support</p>
+      <ul class="space-y-3 list-none">
+        <li><a href="#" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Size Guide</a></li>
+        <li><a href="#" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Returns &amp; Exchanges</a></li>
+        <li><a href="#" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Shipping Info</a></li>
+        <li><a href="#" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">FAQ</a></li>
+        <li><a href="contact.html" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto pt-7 border-t border-cream/5 flex flex-wrap items-center justify-between gap-4">
+    <p class="f-mono text-[.52rem] tracking-[.1em] text-cream/16">© 2026 VELOUR. All rights reserved. Made with intention.</p>
+    <div class="flex gap-5">
+      <a href="#" class="f-mono text-[.52rem] tracking-[.08em] text-cream/16 hover:text-tawny transition-colors">Privacy</a>
+      <a href="#" class="f-mono text-[.52rem] tracking-[.08em] text-cream/16 hover:text-tawny transition-colors">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<button id="scroll-top" aria-label="Back to top" class="fixed bottom-7 right-7 z-30 w-10 h-10 bg-tawny text-cream flex items-center justify-center hover:bg-ink transition-colors duration-300">
+  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 19V5m0 0-7 7m7-7 7 7"/></svg>
+</button>
+
+<!-- ══════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════ -->
+<script>
+/* ══════════════════════════════════════════
+   ARTICLE DATA — 17 full articles
+══════════════════════════════════════════ */
+const ARTICLES = {
+
+  capsule: {
+    cat: 'Style Guide', date: 'May 20, 2026', read: '8 min read',
+    title: 'How to Build a Capsule Wardrobe That Actually Works',
+    img: './images/img_72.jpg',
+    body: `
+      <p>There is a particular kind of exhaustion that comes from standing in front of a wardrobe bursting with clothes and feeling, with absolute conviction, that you have nothing to wear. It is not a trivial feeling. It is the feeling of misalignment — between who you are and what you own, between the life you live and the clothes you have accumulated for some imagined version of it.</p>
+      <p>The capsule wardrobe is not a trend. It is not a minimalist aesthetic exercise, nor a brand of self-denial. It is, at its most essential, an act of clarity. It asks you to stop, look honestly at your life, and choose only the pieces that serve it with genuine excellence.</p>
+
+      <h2>What a Capsule Wardrobe Actually Is</h2>
+      <p>The term was first popularised in the 1970s by London boutique owner Susie Faux, who described a collection of a few essential items of clothing that will not go out of fashion. The concept was later amplified by Donna Karan's Seven Easy Pieces — a 1985 collection built around interchangeable core garments designed to take a woman from the boardroom to the evening with minimal effort and maximum elegance.</p>
+      <p>The principle has not changed. A capsule wardrobe is a curated set of versatile pieces — typically between 25 and 50 items, including shoes and outerwear — that work together harmoniously and reflect your real life. The number matters less than the philosophy: every piece must earn its place.</p>
+
+      <blockquote><p>"It is not about owning fewer things. It is about owning the right things. The difference is enormous."</p></blockquote>
+
+      <h2>The 12 Foundation Pieces</h2>
+      <p>Before you think about colour, occasion, or brand, you need to understand the structural logic of a capsule wardrobe. These are the twelve categories that, when filled with a single exceptional piece each, form a complete and functional wardrobe:</p>
+      <ul>
+        <li>A well-cut white or cream blouse in a natural fabric — linen, silk, or organic cotton</li>
+        <li>A pair of perfectly fitted straight-leg trousers in a neutral — black, navy, or camel</li>
+        <li>A blazer that works both in formal and relaxed contexts</li>
+        <li>A midi or maxi dress that transitions from day to evening with only accessories</li>
+        <li>A quality knit or lightweight sweater in a neutral tone</li>
+        <li>A tailored coat or structured jacket for outerwear</li>
+        <li>A second pair of trousers in a contrast neutral — if the first is black, the second in sand or olive</li>
+        <li>A simple but beautifully made T-shirt in white and one in black</li>
+        <li>One pair of dark, well-structured jeans</li>
+        <li>A simple, elegant skirt — midi length, in a fabric that drapes well</li>
+        <li>One statement piece that expresses your personality without requiring everything around it to diminish</li>
+        <li>A versatile, structured bag that holds what you need without looking effortful</li>
+      </ul>
+
+      <h2>Choosing Your Neutral Foundation</h2>
+      <p>Your capsule wardrobe needs a consistent colour language. This does not mean everything must match, but it does mean that everything must belong to the same conversation. Most successful capsule wardrobes are built around three to four neutrals — the colours that form the backbone of every outfit — plus one or two accent tones that appear in one or two pieces.</p>
+      <p>For many women in Lagos, the most natural neutral foundation includes tones that echo the landscape: warm creams, deep terracottas, rich earths, and charcoal. These are colours that respond to natural light, photograph beautifully, and age gracefully in quality fabric. They also have the advantage of working in almost any social context — Lagos professional, Lagos social, international travel — without requiring reassembly.</p>
+      <p>Test your neutrals by asking a simple question: can each piece sit alongside at least four other pieces in my wardrobe and create a complete, wearable look? If the answer is no for more than one pairing, reconsider the piece.</p>
+
+      <h2>The Fabric Question</h2>
+      <p>A capsule wardrobe built on poor fabric is a capsule wardrobe that will fail you. This is not snobbery — it is physics. Cheap synthetic fabrics pill, lose shape, and develop unpleasant odours with wear and washing. They also photograph poorly and telegraph their quality immediately. In a wardrobe built on a foundation of thirty or fewer pieces, each one must be able to withstand repeated wearing, washing, and scrutiny.</p>
+      <p>Natural fibres — linen, cotton, wool, silk — not only wear better over time, they actually improve with age. A good linen blouse becomes softer with every wash. A quality wool blazer, properly maintained, can last decades. These are the pieces that become part of your personal history rather than a liability in your wardrobe.</p>
+
+      <h2>The Occasion Test</h2>
+      <p>For each piece you consider adding to your capsule, run it through the occasion test. Ask: in the average month of my actual life — not the life I imagine or aspire to, but the real one — how many times would I reach for this? If the honest answer is fewer than four times a month, it does not belong in the capsule. It may be a beautiful piece. It may have been expensive. But if it does not serve your real life, it is decorative — and a capsule wardrobe has no room for decoration.</p>
+      <p>This test is uncomfortable for most people, because it requires honesty about who you are rather than who you wish you were. The evening gown bought for a wedding you attended three years ago. The structured blazer purchased for a job interview in a culture that wore jeans. These pieces may stay in your wardrobe as optional additions — a capsule can have satellites — but they should not form the core.</p>
+
+      <h2>Building It Without Starting Over</h2>
+      <p>The most paralyzing misconception about capsule wardrobes is that building one requires discarding everything you own and starting from scratch. It does not. It requires a rigorous audit and a patient, piece-by-piece replacement strategy over six to twelve months.</p>
+      <p>Start by identifying the three to five pieces you reach for constantly — the ones that have become a kind of default. These are your anchors. Build around them. Identify the gaps: what pieces would, if added, make your current anchors even more versatile? Buy those first, choosing for quality over speed. Let the lower-quality pieces phase out naturally as they wear, replacing each one with a better version.</p>
+      <p>Done this way, building a capsule wardrobe is not an event. It is a practice — a gradual refinement of your relationship with what you own and what you allow into your life.</p>
+
+      <blockquote><p>"The capsule wardrobe is not finished. It evolves as you do. The goal is not completion — it is alignment."</p></blockquote>
+
+      <h2>A Final Word on Investment</h2>
+      <p>Quality costs more upfront. This is the reality that most wardrobe advice either ignores or addresses dishonestly. A single well-made linen blouse at ₦45,000 will outlast three ₦12,000 alternatives and cost you less over five years — in money, in time, in decision fatigue, and in the quiet confidence that comes from wearing something that was made with genuine craft. This is the economics of the capsule wardrobe: fewer purchases, better ones, and a wardrobe that compounds its value rather than diminishing it.</p>
+    `
+  },
+
+  silk: {
+    cat: 'Materials', date: 'May 5, 2026', read: '6 min read',
+    title: 'The Truth About Silk: Why We\'ll Never Compromise on Fabric',
+    img: './images/img_1.jpg',
+    body: `
+      <p>Walk into any mid-range clothing store in Lagos — or London, or New York — and you will find garments labelled "silky," "satin-finish," or simply "luxe." What you will almost never find is actual silk. What you will find, overwhelmingly, is polyester: petroleum-derived plastic, woven tightly enough to mimic the sheen of genuine silk, priced at a fraction of the cost, and performing at a fraction of the standard.</p>
+      <p>At VELOUR, we use silk. Not silky. Not silk-blend. Silk. And the reason is not aesthetic snobbery — it is a commitment to the women who wear our clothing, and to the integrity of every piece we make.</p>
+
+      <h2>What Silk Actually Is</h2>
+      <p>Silk is a natural protein fibre produced by the larvae of certain insects, most commonly the mulberry silkworm Bombyx mori. A single cocoon, when carefully unwound, yields between 300 and 900 metres of continuous filament. These filaments are twisted together to create silk thread, which is then woven into fabric. The entire process — from the cultivation of mulberry trees to feed the silkworms, through the careful harvesting of cocoons, to the weaving of finished fabric — is extraordinarily labour-intensive, which explains why genuine silk carries a premium.</p>
+      <p>What that labour produces is a fibre with properties that no synthetic has yet successfully replicated. Silk is naturally temperature-regulating, making it cool in heat and warm in cold. It is hypoallergenic. It is extraordinarily strong for its weight. And it drapes with a fluidity that responds to the human body in a way that polyester simply cannot.</p>
+
+      <h2>The Types We Use</h2>
+      <p>Not all silk is the same. Within the broad category of silk fabric, there are dozens of weave structures and finishes, each with distinct properties and appropriate uses:</p>
+      <ul>
+        <li><strong>Mulberry silk</strong> — the finest grade, produced by silkworms fed exclusively on mulberry leaves. Long, uniform filaments produce a smooth, lustrous fabric with consistent drape. This is what we use for our blouses and slip dresses.</li>
+        <li><strong>Charmeuse</strong> — a lightweight silk with a satin weave on one side and a matte finish on the other. Exceptionally fluid and body-responsive. Used in our evening pieces.</li>
+        <li><strong>Dupioni</strong> — a textured silk with a characteristic slub, created when two silkworms spin their cocoons together. Slightly crisp, with a beautiful irregular texture. Used selectively in structured pieces.</li>
+        <li><strong>Habotai (China silk)</strong> — lightweight and soft, with a slightly more casual drape. Used as lining in our structured outerwear.</li>
+      </ul>
+
+      <h2>The Hand-Feel Test</h2>
+      <p>Before we order any silk fabric, we run what we call the hand-feel test. It sounds rudimentary. It is not. Place a piece of fabric in your palm and close your fingers around it. Genuine mulberry silk will feel cool on initial contact, then warm to your body temperature within seconds. It will have a slight resistance — a substance — without any roughness. When released, it will unfold with minimal creasing.</p>
+      <p>Polyester, even very good polyester, fails this test. It remains cool throughout. It has no substance — just slipperiness. And it creases in a different way: sharply, where silk creases softly.</p>
+      <p>We run this test on every bolt of fabric we source. If it fails, we do not use it. This has, on more than one occasion, meant turning down fabric that photographed beautifully, priced attractively, and would have been virtually indistinguishable in most retail contexts. We turned it down anyway.</p>
+
+      <blockquote><p>"The difference between silk and its imitations is not always visible. But it is always felt — by the wearer, immediately, and by the garment, over time."</p></blockquote>
+
+      <h2>Caring for Silk</h2>
+      <p>Silk requires more care than synthetic alternatives. Cold hand wash or gentle machine wash in a mesh bag, with a mild detergent free of enzymes and optical brighteners. Avoid direct sunlight when drying. Never wring. Iron on a low setting with a pressing cloth, or steam gently. Store folded or hung in a breathable garment bag, away from direct light.</p>
+      <p>This care investment is real. But consider it in context: a well-maintained silk blouse can last fifteen to twenty years, developing a patina and softness that improves with age. Its synthetic alternative begins to degrade within eighteen months. The investment in care returns, compounded, in longevity.</p>
+
+      <h2>On Sustainability and Silk</h2>
+      <p>Silk is not without its environmental considerations. Sericulture — the cultivation of silkworms — requires land, water, and energy. The traditional boiling of cocoons to extract filament is lethal to the silkworms inside. These are real concerns, and we engage with them honestly.</p>
+      <p>Our silk is sourced from certified mills with rigorous water-use standards. We are also in the process of introducing peace silk — also called ahimsa silk — for selected pieces. In peace silk production, the silkworms are allowed to complete their metamorphosis and emerge from the cocoon before the filament is harvested. The resulting silk has a slightly different texture: softer, less uniform, with a natural irregularity that we find more beautiful, not less.</p>
+      <p>The truth about silk is that it is a complex, extraordinary material that rewards the attention you give it. We will never compromise on it, because we believe the women who wear VELOUR deserve the real thing — not a convincing imitation of it.</p>
+    `
+  },
+
+  lagos: {
+    cat: 'Culture', date: 'Apr 18, 2026', read: '10 min read',
+    title: 'Lagos Fashion Week 2026: The Designers You Need to Know',
+    img: './images/img_2.jpg',
+    body: `
+      <p>Lagos Fashion Week, now in its fifteenth year, has completed its transformation from a compelling regional event into a genuinely influential platform on the global fashion calendar. The 2026 edition — held across the newly opened Eko Creative Campus in Victoria Island — was not simply a showcase of beautiful clothing. It was an argument, made through fabric and silhouette, about who gets to define luxury, who gets to claim the future of fashion, and why the answer, increasingly, is Lagos.</p>
+      <p>We sent our creative team to every show, every presentation, and most of the after-parties. Here is what we found.</p>
+
+      <h2>The Defining Theme: Sovereignty</h2>
+      <p>If the 2024 edition was about visibility — Nigerian designers asserting their presence on a global stage — 2026 was about sovereignty. The designers showing this year were not seeking validation from Paris or Milan. They were building their own canon, on their own terms, and inviting the world to come to Lagos to understand it.</p>
+      <p>This showed in the references. Where previous seasons sometimes felt like African interpretations of European silhouettes, 2026 collections were drawing from Yoruba ceremonial dress, Hausa architectural geometry, Igbo textile traditions, and the vivid street vernacular of Balogun Market and Yaba — and weaving these references into garments of startling sophistication.</p>
+
+      <h2>Designers to Watch</h2>
+
+      <h3>Ife Adeyinka — Structure as Poetry</h3>
+      <p>Ife Adeyinka's presentation was the unanimous critical choice of the week. Her collection, titled "What the River Knows," was built around hand-woven adire fabric sourced directly from artisans in Abeokuta, reimagined in architectural silhouettes that balanced rigidity and fluidity with extraordinary precision. Her tailoring — always exceptional — reached a new level: jackets with internal boning structures that moved like a second skin, trousers cut with a geometry that recalled both Bauhaus design and Yoruba masquerade costume.</p>
+      <p>What distinguished Adeyinka was her refusal to explain herself. There were no programme notes contextualising the cultural references, no translator for the non-Nigerian press. The clothes spoke entirely on their own terms, and they were eloquent.</p>
+
+      <h3>Nnamdi Obi — The New Nigerian Suit</h3>
+      <p>Nnamdi Obi has spent three seasons dismantling the Western suit and reconstructing it using Nigerian proportion logic, Nigerian fabric traditions, and Nigerian bodies as the design standard rather than the adaptation target. His 2026 collection was his most confident statement yet: twelve looks, all suits, all extraordinary.</p>
+      <p>The signature piece — a wide-shouldered, high-waisted double-breasted jacket in handwoven aso-oke, paired with tailored wide-leg trousers in a fine merino wool — was simultaneously the most traditional and the most modern thing in the room. The aso-oke's texture, usually reserved for traditional ceremony, landed in a business context with an authority that was almost confrontational.</p>
+
+      <h3>Zara Bello — Intimacy at Scale</h3>
+      <p>Zara Bello's collection was the most personal of the week and, in many ways, the most affecting. Drawing explicitly from her grandmother's wardrobe — a woman who dressed with extraordinary care despite never having attended a single fashion event — Bello created a series of pieces that explored the idea of private elegance: dressing not to be seen, but because the act of dressing well is itself meaningful.</p>
+      <p>Her fabrics were all Nigerian: hand-dyed cotton voile, fine akwete weave, silk organza sourced from a single mill in Anambra. Her palette was her grandmother's: deep indigo, warm terracotta, the specific shade of rust that appears in aged kente. The silhouettes were modern but unhurried — wide, generous, structured at the shoulder but free everywhere else.</p>
+
+      <blockquote><p>"I am not designing for the red carpet. I am designing for Tuesday morning, when you choose what to put on because you believe that matters." — Zara Bello</p></blockquote>
+
+      <h2>The Infrastructure Story</h2>
+      <p>Beyond the runways, Lagos Fashion Week 2026 told an important story about infrastructure. The new Eko Creative Campus — a permanent fashion and creative industry facility funded through a combination of state investment and private sector partnership — represents a fundamental shift in how Nigeria thinks about its creative economy.</p>
+      <p>The facility includes three permanent runway spaces, twelve studio workshops available for rent by emerging designers at subsidised rates, a fabric library housing over four hundred locally sourced Nigerian textiles, and a fashion technology lab offering training in digital pattern-making, 3D garment visualisation, and sustainable production methods.</p>
+      <p>This is not nothing. This is the physical infrastructure of an industry taking itself seriously — building the ecosystem that will allow the next generation of Nigerian designers to develop without having to choose between authenticity and professional resources.</p>
+
+      <h2>What It Means</h2>
+      <p>We have been covering Lagos Fashion Week since its early editions, and the conversation has shifted in a way that is now unmistakable. The question used to be: can Nigerian fashion compete globally? That question has been answered, definitively and repeatedly. The question now is different: on whose terms will global fashion be defined going forward?</p>
+      <p>The designers of Lagos Fashion Week 2026 have given their answer clearly. They are not trying to be Paris. They are building something that Paris will eventually have to reckon with — a fashion tradition rooted in one of the world's largest and most creative cities, drawing on thousands of years of textile heritage, and utterly uninterested in permission.</p>
+    `
+  },
+
+  deadstock: {
+    cat: 'Sustainability', date: 'Apr 2, 2026', read: '7 min read',
+    title: 'Deadstock & Dead Ends: The Fashion Industry\'s Waste Problem (And Our Answer)',
+    img: './images/img_17.jpg',
+    body: `
+      <p>Every year, the global fashion industry produces approximately 92 million tonnes of textile waste. A significant portion of that waste is not the discarded clothing of consumers — it is unsold inventory, surplus fabric, and production offcuts that never made it to a single human body before being incinerated or sent to landfill. The industry creates the waste itself, in the act of overproduction that has defined fast fashion for three decades.</p>
+      <p>At VELOUR, we are a small brand. We will not solve the fashion industry's waste problem. But we have decided, with complete conviction, that we will not contribute to it — and where possible, that we will actively reduce it.</p>
+
+      <h2>What Deadstock Fabric Is</h2>
+      <p>Deadstock fabric is surplus fabric — rolls of material that were produced for a specific collection or client but were not fully used, and which now sit in warehouses, unused and depreciating. It comes from several sources: overruns from large manufacturers who produce more than they need as insurance against production errors; cancelled orders from brands that folded or changed direction; and end-of-roll remnants from fabric mills that represent the final metres of a bolt too short to sell in standard quantities.</p>
+      <p>The quality of deadstock fabric is, paradoxically, often excellent. These are not off-cut scraps or damaged goods — they are frequently the same materials used in high-end production, stored under proper conditions, and available at a significant discount because the original buyer no longer needs them.</p>
+
+      <h2>The VELOUR Deadstock Programme</h2>
+      <p>We source deadstock fabric through three channels. First, we maintain direct relationships with a network of fabric mills and manufacturers in Nigeria, Ghana, and Portugal who notify us of surplus when it becomes available. Second, we work with two specialist deadstock brokers — one in Lagos, one in London — who aggregate surplus from multiple sources and match it with buyers. Third, we purchase end-of-roll quantities directly from the same mills that supply our primary fabrics.</p>
+      <p>Each deadstock piece in our collection is limited by the available quantity of fabric. When it is gone, it is gone. This is not a marketing mechanic — it is simply the reality of working with finite surplus material. It also means that every deadstock piece is, in a genuine sense, limited edition.</p>
+
+      <h2>The Design Challenge</h2>
+      <p>Working with deadstock fabric is genuinely harder than working with fabric sourced to specification. When you commission fabric, you design first and source to match. With deadstock, the process is inverted: you source what is available and design to suit. This requires a different kind of creative discipline — the ability to see, in an unexpected bolt of fabric, the garment it wants to become rather than the garment you had planned to make.</p>
+      <p>Our creative director describes it as "designing in conversation with the material rather than designing at it." Some of our most interesting pieces have emerged from this constraint. A deadstock silk organza in an unusual dusty mauve — not a colour we would have chosen from a swatch catalogue — became the fabric for a bias-cut dress that is now one of our best-loved pieces. The constraint produced the discovery.</p>
+
+      <blockquote><p>"The fashion industry's waste problem is a failure of imagination as much as a failure of ethics. There is nothing inherently wasteful about surplus fabric. There is only the failure to see what it could become."</p></blockquote>
+
+      <h2>The Numbers</h2>
+      <p>In our last production year, approximately 35% of our total fabric consumption was sourced from deadstock. We aim to reach 50% within two years. This is not a target we set because it sounds impressive — it is a target we set because it is the upper boundary of what our current design and sourcing infrastructure can reliably support while maintaining our quality standards.</p>
+      <p>Beyond deadstock, we have eliminated all virgin polyester from our collections. We do not use any petroleum-derived synthetic fibres. Our packaging is 100% recycled and recyclable. We operate on a made-to-order model for bespoke pieces, which eliminates the overproduction that generates surplus in the first place.</p>
+
+      <h2>What We Still Cannot Do</h2>
+      <p>Transparency requires honesty about limitations as well as achievements. We cannot currently trace every fibre in every deadstock bolt to its original source — the supply chain records for surplus fabric are often incomplete. We use air freight for time-sensitive international orders, which has a significant carbon footprint we have not yet been able to eliminate. And our repair and alteration service, while offered, is used by fewer customers than we would like.</p>
+      <p>We are working on each of these issues. But we believe that partial progress, honestly reported, is more valuable to the industry conversation than the performance of perfection that many brands offer in its place.</p>
+    `
+  },
+
+  amara: {
+    cat: 'Interviews', date: 'Mar 22, 2026', read: '9 min read',
+    title: '"I Design for Women Who Know Their Own Power" — Amara Osei in Conversation',
+    img: './images/img_3.jpg',
+    body: `
+      <p>Amara Osei designs clothes the way some people write manifestos: with absolute conviction, no unnecessary words, and a clarity that makes you reconsider your assumptions. Her Lagos-based studio, Osei Atelier, produces two small collections a year — each comprising fewer than twenty pieces — and has a waiting list that extends six months. She has never run a sale, never produced a diffusion line, and shows no signs of wanting to.</p>
+      <p>We met her at her studio in Ikoyi on a Tuesday morning. She was wearing a white linen shirt she told us she has owned for eleven years.</p>
+
+      <p><em>VELOUR: You describe your customer as a woman who knows her own power. What does that mean, practically, in terms of design?</em></p>
+      <p><strong>Amara Osei:</strong> It means I don't design for aspiration. I design for confirmation. The women who come to me are not looking for clothes to make them into something. They already are something. They are looking for clothes that acknowledge that — that are as considered and as present as they are. A garment that is anxious about itself, that tries too hard, that shouts for attention — that is wrong for this woman. She doesn't need the clothes to speak. She needs them to be quiet and excellent.</p>
+
+      <p><em>How do you think about silhouette in relation to the body?</em></p>
+      <p><strong>Amara:</strong> The Nigerian body is extraordinarily diverse, and the Western fashion system was not built for it. This is not a complaint — it is simply a fact that shapes everything I do. The standard sizing and fitting conventions used by most fashion brands are based on European and American body proportions, which are genuinely different from the proportions common in Nigerian women. The waist-to-hip ratio is different. The shoulder-to-bust relationship is different. Even the way the body distributes weight is different.</p>
+      <p>So I design from bodies, not from a standard pattern block. Every new silhouette I develop begins with the bodies of the women in my studio — my team, my clients, women who have agreed to come in and stand in front of me in their underwear while I drape fabric on them directly. It is slower. It produces better results.</p>
+
+      <p><em>Tell us about your relationship with fabric.</em></p>
+      <p><strong>Amara:</strong> Fabric is everything. Silhouette is important. Construction is important. But fabric is where a garment either tells the truth or lies. You can have a beautiful construction in a poor fabric and the garment will still fail — it will age badly, feel wrong, photograph wrong, communicate the wrong thing about itself. The fabric is the character of the piece. I won't compromise on it.</p>
+      <p>I work almost exclusively with Nigerian and West African fabrics — aso-oke, adire, kente, hand-dyed cotton — alongside a small number of European natural fibres for specific applications. I have a relationship with a weaver in Iseyin who produces aso-oke specifically to my colour specifications. We've worked together for four years. The fabrics he makes for me don't exist anywhere else.</p>
+
+      <blockquote><p>"I don't design for aspiration. I design for confirmation. The women who come to me already know who they are. They need clothes that acknowledge that."</p></blockquote>
+
+      <p><em>What does success look like for Osei Atelier in five years?</em></p>
+      <p><strong>Amara:</strong> Exactly what it looks like now, but with more people who understand what we are doing. I don't want to be bigger in the sense of producing more. I want to be better understood. I want the conversation about what serious Nigerian fashion looks like to have moved far enough forward that what we do is legible — not as a novelty, not as a cultural artefact, but as design at the highest level, evaluated on the same terms as anything coming out of Paris or Tokyo.</p>
+      <p>That doesn't require me to make more clothes. It requires the critical context around Nigerian fashion to mature. And I think it is maturing. Lagos Fashion Week 2026 was evidence of that. The conversation in the room was different. The buyers were different. The seriousness was different.</p>
+
+      <p><em>What advice do you have for emerging Nigerian designers?</em></p>
+      <p><strong>Amara:</strong> Learn construction properly. Before you think about branding, before you think about social media, before you think about any of the things the industry tells you are essential — learn how clothes are actually made. Not to a basic competency. To a high standard. A garment is a technical object as much as an aesthetic one, and the gap between a well-constructed and a poorly constructed piece is visible to every person who puts it on, even if they cannot articulate what they are seeing. They feel it.</p>
+      <p>And read. Read fashion history. Read textile history. Read African art history. Read philosophy. The designers who produce original work are not the ones who looked only at other designers — they are the ones who looked at everything else and brought it back to the clothes.</p>
+    `
+  },
+
+  layering: {
+    cat: 'Style Guide', date: 'Mar 10, 2026', read: '7 min read',
+    title: 'The Art of Layering: How to Build Depth Into Every Outfit',
+    img: './images/img_4.jpg',
+    body: `
+      <p>Layering is, above all else, a spatial problem. It is about constructing depth — about creating the impression that you occupy three dimensions more fully than a single garment alone allows. Done well, layering gives an outfit weight and narrative. Done poorly, it produces bulk, confusion, and the sensation that you are wearing more clothes than you need.</p>
+      <p>The principles that separate the two outcomes are learnable. They are not intuitive to everyone, but once understood, they change the way you see and construct every outfit you wear.</p>
+
+      <h2>The Foundation Principle: Weights and Textures</h2>
+      <p>The most fundamental rule of layering is that each layer should be lighter in weight than the one beneath it. This is not an aesthetic preference — it is physics. A heavier outer layer on a lighter inner layer creates a clean visual hierarchy and allows the outer piece to fall correctly. The reverse — a light fabric over a heavier one — creates bunching, shifting, and visual confusion.</p>
+      <p>Texture is the second organising principle. Successful layers play different textures against each other: the smooth against the textured, the matte against the lustrous, the structured against the fluid. A fine knit over a silk blouse. A linen blazer over a cotton T-shirt. A structured coat over a fluid dress. The contrast between surfaces creates visual interest that a single, uninterrupted texture cannot.</p>
+
+      <h2>Building a Three-Layer Outfit</h2>
+      <p>Most successful layered outfits operate on three levels — base, mid, and outer. Each level serves a different function:</p>
+      <ul>
+        <li><strong>Base layer</strong> — the layer in direct contact with your body. This is where fabric quality matters most. A base layer in poor quality fabric will show through, feel uncomfortable, and compromise every layer above it. Choose natural fibres: fine cotton, silk, lightweight linen.</li>
+        <li><strong>Mid layer</strong> — the layer that creates most of the outfit's character. This might be a blouse, a lightweight knit, or a structured shirt. It is the piece most visible at close range, and the one whose fabric and cut will most strongly define the outfit's tone.</li>
+        <li><strong>Outer layer</strong> — the piece that frames the entire outfit. A blazer, an open shirt worn as a jacket, a long cardigan. The outer layer should be structured enough to maintain its shape without being worn closed, since in most layered outfits, the outer layer will be partially open.</li>
+      </ul>
+
+      <h2>Proportions: The Most Important Variable</h2>
+      <p>Proportion is what distinguishes elegant layering from clumsy layering. The general principle is this: when proportions are deliberately contrasted, the eye reads the combination as intentional. When proportions are accidentally similar, the eye reads the combination as confused.</p>
+      <p>A common mistake is layering a mid-length cardigan over a dress of similar length. Both pieces end at roughly the same point, creating a visual horizon line that interrupts rather than enhances the silhouette. The solution is length contrast: a short outer layer over a long mid or base layer, or a long outer layer that clearly extends beyond what's beneath it.</p>
+      <p>Volume contrast operates on the same principle. Fitted over voluminous, or voluminous over fitted — but not two voluminous pieces layered together, which creates shapelessness rather than depth.</p>
+
+      <blockquote><p>"Layering is not about wearing more. It is about wearing thoughtfully — constructing an outfit that has as much depth as the person inside it."</p></blockquote>
+
+      <h2>Colour and Layering</h2>
+      <p>The safest approach to colour in layering is tonal — working within a range of related values of the same hue, or within a narrow neutral palette. Navy blazer, pale blue blouse, cream trousers. Camel coat, rust knit, cream shirt. The different layers are distinguishable because of texture and proportion, but the colour relationship is harmonious.</p>
+      <p>The more adventurous approach — introducing a colour accent at one layer — requires precise editing. The accent colour should appear in only one layer, and that layer should be either the innermost or the outermost, not the mid layer. An inner layer that peeks out at the hem or cuff in a contrasting colour: sophisticated. A mid layer in a contrasting colour surrounded by neutrals above and below: discordant.</p>
+
+      <h2>Layering in the Lagos Climate</h2>
+      <p>Layering in a tropical climate requires a different logic than layering in a temperate one. The layers are thinner, the fabrics lighter, and the purpose is often more aesthetic than thermal. This actually makes technical layering easier in some respects — when you are not fighting cold, you can focus entirely on proportion and texture.</p>
+      <p>The key fabrics for tropical layering are linen, light cotton, silk, and fine bamboo jersey. These can be layered without adding bulk or trapping heat. A sleeveless silk top under a sheer cotton blouse under a linen blazer: three layers, all breathable, all contributing something distinct. In the right proportions, this reads as effortlessly put-together in a way that a single garment, however beautiful, rarely achieves.</p>
+    `
+  },
+
+  colour: {
+    cat: 'Style Guide', date: 'Apr 28, 2026', read: '5 min read',
+    title: 'Colour Theory for the Intentionally Dressed',
+    img: './images/img_5.jpg',
+    body: `
+      <p>Colour is communication. Before you speak, before you move, before the other person in the room has formed a single conscious thought about you, your colours have already delivered a message. Whether that message is one you intended — whether it says what you actually want to say — depends on how deliberately you have thought about your relationship to colour.</p>
+      <p>This is not mysticism. It is perception psychology. The human visual system is extraordinarily sensitive to colour information, and the brain interprets it rapidly, automatically, and with significant emotional and social weight. Understanding how this works, and working with it rather than accidentally against it, is one of the highest-return investments you can make in your presence.</p>
+
+      <h2>Your Personal Colour Architecture</h2>
+      <p>Every person has a "colour architecture" — a set of tones that work in harmony with their specific combination of skin tone, eye colour, and hair colour. This architecture is not about restriction — it is about understanding which colours amplify your natural colouring and which ones fight against it.</p>
+      <p>The simplest test: stand in natural daylight in front of a mirror. Hold different coloured fabrics beneath your chin. Some will make your skin look luminous, your eyes clearer, your features more defined. Others will create shadows, dull your complexion, or make you look tired. The colours in the first group belong to your architecture. The colours in the second group work against it.</p>
+      <p>For most women with warm, dark skin tones — the majority of VELOUR's customers — the most flattering colours are warm, deep, and richly saturated: terracotta, rust, deep camel, warm white rather than bright white, rich emerald, deep burgundy, and warm neutrals in the brown-gold range. Cool colours — icy pastels, blue-toned grey, stark white — often fight against warm skin tones, creating a disconnection rather than harmony.</p>
+
+      <h2>The Three-Colour Rule</h2>
+      <p>Most successful outfits operate with three colours or fewer, with clear dominance established among them. One dominant colour — typically 70% of the total visual weight. One secondary colour — approximately 25%. One accent — approximately 5%.</p>
+      <p>This rule is not rigid, but departing from it requires precision. Four or more colours in roughly equal proportions is nearly always visually chaotic. Four or more colours with clear dominance hierarchy — where one colour clearly leads and the others clearly follow — can work beautifully. The architecture of colour relationships matters more than the number of colours present.</p>
+
+      <h2>Colour and Context</h2>
+      <p>Colour reads differently in different contexts and lighting conditions, and this matters for how you build your wardrobe. A terracotta blouse that looks extraordinary in Lagos afternoon light may read differently under the artificial lighting of an office or a formal dinner. Natural fibres typically handle this transition better than synthetics — the way silk or linen responds to different light sources has a warmth that polyester cannot match.</p>
+
+      <blockquote><p>"You are not choosing a colour. You are choosing a conversation. Choose one you want to have."</p></blockquote>
+    `
+  },
+
+  tailoring: {
+    cat: 'Culture', date: 'Apr 12, 2026', read: '9 min read',
+    title: 'Lagos Tailoring: A Living Tradition',
+    img: './images/img_6.jpg',
+    body: `
+      <p>On a narrow street behind the Balogun Market in Lagos Island, in a workshop no larger than a modest bedroom, Alhaji Musa Salawu has been making clothes for forty-three years. His sewing machine is a 1978 Singer that he has repaired six times and refuses to replace. His iron is a cast iron block heated on a small gas burner — a technology unchanged since the nineteenth century. The suits he makes on these tools are among the finest in West Africa.</p>
+      <p>Salawu is one of perhaps two hundred master tailors still working in this tradition in Lagos — a tradition of bespoke garment-making that developed from the confluence of Yoruba textile culture, Islamic dress traditions, European colonial tailoring, and the extraordinary entrepreneurial energy of Lagos itself. It is a tradition under pressure from fast fashion, changing tastes, and the economics of scale. It is also, we would argue, one of the most important living craft traditions in Africa.</p>
+
+      <h2>The Roots of the Tradition</h2>
+      <p>Yoruba textile culture predates European contact by centuries. The tradition of hand-woven aso-oke fabric — strips of cotton or silk woven on a narrow horizontal loom and sewn together into panels — is at least five hundred years old, and was used for clothing of both everyday and ceremonial significance. Indigo-dyed adire cloth, created through tie-and-dye or wax-resist techniques, was a sophisticated textile art with its own grammar of symbolic meaning.</p>
+      <p>The influence of Islamic dress culture — arriving in southwestern Nigeria via trans-Saharan trade routes — added another layer: the grand boubou, the agbada, the danshiki — loose, flowing garments that allowed air circulation in the tropical climate while allowing for a significant vocabulary of fabric embellishment through embroidery and brocade.</p>
+      <p>European tailoring arrived with colonialism and was absorbed, adapted, and remixed with characteristic Lagos creativity. The bespoke suit tradition took root in Lagos in the late nineteenth and early twentieth centuries, partly because the emerging professional class needed Western-style business clothing and partly because Lagos tailors proved remarkably adept at the construction techniques involved. By the mid-twentieth century, there were tailoring establishments in Lagos capable of producing work comparable to anything in Savile Row.</p>
+
+      <h2>The Craft Today</h2>
+      <p>The contemporary Lagos tailoring tradition operates at several levels. At the highest end — the ateliers where VELOUR sources some of its construction expertise — are master craftspeople like Salawu, who have trained for decades and produce work of extraordinary technical refinement. These tailors typically have a small number of regular clients, charge prices comparable to European bespoke, and have waiting lists that extend months in advance.</p>
+      <p>Below this level is a large and vibrant middle tier: competent tailors who can produce good quality work in specific categories — suits, traditional attire, occasion dresses — at moderate prices. And below that, the mass-market tailoring sector, which provides the rapid, affordable production that makes Lagos one of the most distinctively dressed cities on earth.</p>
+
+      <blockquote><p>"The suit knows the body because the body trained the hands that made it. This is what machines cannot do." — Alhaji Musa Salawu</p></blockquote>
+
+      <h2>What VELOUR Learns from This Tradition</h2>
+      <p>Several of the construction techniques we use at VELOUR are drawn directly from the Lagos tailoring tradition. Our hand-finished seams, the way we manage ease in our trouser patterns, the specific hand-pad-stitching we use on our structured jackets — these are techniques we have learned from Lagos craftspeople, adapted for our own production context.</p>
+      <p>We also source some of our most important construction work from Lagos-based tailors. Pieces that require the kind of hand work that cannot be reliably industrialised — hand-rolled hems on silk, complex hand-stitched embellishment, the final pressing of structured pieces using the traditional iron-on-board technique — are produced in partnership with skilled artisans in the city.</p>
+      <p>This is not a romanticisation of craft for its own sake. It is a recognition that certain quality standards can only be achieved by human hands with decades of accumulated skill. The tradition Salawu represents is not a museum piece. It is a living, technically sophisticated approach to garment construction that produces results that industrial production cannot replicate. Preserving it is both a cultural and a commercial imperative.</p>
+    `
+  },
+
+  cotton: {
+    cat: 'Materials', date: 'Mar 30, 2026', read: '4 min read',
+    title: 'Organic Cotton: Why the Premium Is Worth Paying',
+    img: './images/img_7.jpg',
+    body: `
+      <p>Cotton is the most widely used natural fibre in the world, accounting for approximately 24% of all fabric produced globally. It is also, in its conventional form, one of the most chemically intensive crops on earth, consuming an estimated 16% of all global insecticide sales despite occupying only 2.4% of cultivated land. The environmental case for organic cotton is clear. What is less discussed, and equally important, is the case for the wearer.</p>
+
+      <h2>What Makes Cotton Organic</h2>
+      <p>Certified organic cotton is grown without synthetic pesticides, herbicides, or fertilisers, using methods that maintain soil health and minimise environmental impact. Certification bodies including GOTS (Global Organic Textile Standard) and OCS (Organic Content Standard) provide third-party verification of these claims through the supply chain, from farm to finished fabric.</p>
+      <p>The implications for the fabric itself are significant. Conventional cotton is processed with a range of chemical treatments — optical brighteners, formaldehyde-based wrinkle resistance, chlorine bleach — many of which remain in the finished fabric in trace amounts. Organic certified cotton uses alternative processing methods that minimise residual chemicals, resulting in a fabric that is significantly gentler against skin — particularly relevant for sensitive skin or for garments worn close to the body.</p>
+
+      <h2>The Hand-Feel Difference</h2>
+      <p>Beyond chemistry, there is a tactile difference between organic and conventional cotton that becomes apparent with experience. Organic cotton fibres, grown more slowly under less intensive conditions, tend to be longer and more uniform than conventionally grown cotton. Longer fibres produce smoother, stronger yarn; smoother yarn produces fabric with better drape and a cleaner surface texture.</p>
+      <p>This difference is most apparent in the finest organic cotton grades — the 120-thread-count and above fabrics that we use for our poplin shirts and lightweight trousers. At this quality level, organic cotton has a hand-feel that approaches fine linen in its smoothness and silk in its suppleness. It is, simply, a more pleasant fabric to wear.</p>
+
+      <blockquote><p>"Organic cotton costs more to produce because it requires more care — more labour, more time, more attention. That care lives in the fabric. You can feel it."</p></blockquote>
+
+      <h2>Longevity</h2>
+      <p>Organic cotton, correctly cared for, outlasts its conventional equivalent by a significant margin. The longer fibres are less prone to pilling. The absence of chemical treatments means the fabric maintains its hand-feel through repeated washing rather than gradually hardening. A high-quality organic cotton T-shirt, washed in cool water and air-dried, will still be in excellent condition after five years of regular wear — far longer than the twelve-to-eighteen-month useful life typical of conventionally produced cotton garments.</p>
+      <p>Over time, the premium paid for organic cotton becomes a discount, not a cost. This is the arithmetic of quality: buy better, buy less, keep longer, spend less in total.</p>
+    `
+  },
+
+  manifesto: {
+    cat: 'Culture / Long Read', date: 'Mar 1, 2026', read: '15 min read',
+    title: 'The VELOUR Manifesto: On Dressing With Intention in a World That Moves Too Fast',
+    img: './images/img_18.jpg',
+    body: `
+      <p>We want to begin with an admission: we know that a luxury clothing brand writing a manifesto about slowness and intention is not without irony. We are aware that we exist within the same industry we are critiquing — that we too require your money, your attention, and your wardrobe space. We are not pretending otherwise.</p>
+      <p>What we are saying is that it is possible to do this differently. That it is possible to be a clothing brand that takes seriously both the joy of beautiful clothes and the ethical weight of how they are made and consumed. That the two are not in opposition. And that the women who dress with us deserve a brand that is honest about both.</p>
+
+      <h2>On Speed</h2>
+      <p>The fashion industry's relationship with speed has become pathological. Zara produces approximately fifty-two micro-seasons of new product per year. SHEIN releases between two thousand and ten thousand new styles daily. The logic is seductive: more new things, more often, at lower prices, creating more reasons to buy. The result is a system that produces more clothing every year than the world could possibly wear, much of which is worn fewer than five times before being discarded.</p>
+      <p>This speed does not serve you. It serves the industry's revenue targets. It serves the algorithm that rewards constant novelty. It does not serve your wardrobe, your sense of self, your finances, or the planet. The speed is a mechanism of extraction, not service.</p>
+      <p>Slowness, in this context, is not a nostalgic aesthetic choice. It is a political one. To refuse the speed — to choose to buy less, more carefully, from makers who think about what they are making — is a meaningful act. It will not alone reform the global fashion industry. But it will shape your own relationship with clothing in ways that compound, over time, into something that feels genuinely different from the endless, exhausting churn of trend-following.</p>
+
+      <h2>On Intention</h2>
+      <p>Intention is the word we return to most often at VELOUR, because it is the word that most precisely describes what we are asking of both ourselves and our customers. To dress with intention is not to dress expensively. It is not to dress minimally. It is not to follow any particular aesthetic. It is to dress with awareness — to know why you are choosing what you are choosing, and to choose it because it genuinely serves the life you actually live.</p>
+      <p>The opposite of intention is not carelessness — it is passivity. The passive dresser wears what is available, what is on trend, what was cheaply impulse-purchased at the end of a long day, what fills a gap without filling a need. The intentional dresser asks different questions: Does this serve me? Does this work with what I already own? Will I still want this in three years? Is it made well enough to last? Is it made honestly enough that I am comfortable with its existence?</p>
+      <p>These questions slow you down. They are meant to.</p>
+
+      <blockquote><p>"The passive dresser wears what is available. The intentional dresser wears what is true. The difference is not visible from outside — but it is felt, continuously, by the woman wearing the clothes."</p></blockquote>
+
+      <h2>On the Body</h2>
+      <p>Fashion has a long and dishonest history with the female body — a history of designing primarily for a narrow range of body types and then presenting that narrowness as a universal standard. The result, for most women, has been a relationship with clothing mediated by inadequacy: the constant, low-level awareness that the clothes were not quite made for you, that your body was slightly wrong for what was on offer.</p>
+      <p>This is not neutral. The experience of wearing clothes that do not quite fit — that pull, that gap, that require constant adjustment, that look different on you than they looked on the model — affects how you feel in your body, how you present yourself, and how much energy you spend managing your appearance rather than living your life. It is a tax on women that has been so normalised it is nearly invisible.</p>
+      <p>At VELOUR, we design for the bodies of the women who actually wear our clothes. This means designing for Nigerian body proportions — for the specific distributions of weight and curve that are common in our customer base — rather than adapting patterns built for European averages. It means offering size inclusivity not as a marketing gesture but as a design philosophy: every silhouette developed for every size in our range, not scaled from a single size template.</p>
+      <p>It also means being honest about fit. Clothing should fit your body, not compress it, not conceal it, not require you to alter yourself to accommodate it. Clothes that fit well are clothes you forget you are wearing. They become part of how you move through the world, rather than a constant project of management and adjustment.</p>
+
+      <h2>On Africa</h2>
+      <p>VELOUR is a Lagos brand. This is not incidental to what we are — it is foundational. We design in Lagos, we source in Lagos, we are shaped by the aesthetic intelligence of the city, and we are building a brand that takes Nigerian and African fashion culture seriously as a source of genuine authority rather than a category of exotic addition.</p>
+      <p>There is a long history, in global fashion, of treating African textiles and aesthetics as raw material to be processed through European creative frameworks and returned to market as "inspired by Africa" — as if inspiration were value-neutral, as if the direction of the creative journey did not matter. We think it matters enormously.</p>
+      <p>The aso-oke weaver in Iseyin is not a supplier of raw material. She is an artist with a sophisticated aesthetic practice and centuries of accumulated tradition behind her. When we work with her, we work as collaborators — learning from her, crediting her, paying fairly, and allowing her expertise to shape what we make rather than simply subordinating her skill to our design brief.</p>
+      <p>This is what it means, to us, to be an African luxury brand: not to wear African aesthetics as a costume, but to be genuinely rooted in African creative intelligence and to build from that rootedness outward.</p>
+
+      <h2>On What We Are Building</h2>
+      <p>VELOUR is a small brand. We produce a small number of pieces per year. We have a small team. We are building this slowly, deliberately, with the intention of being here in twenty years making clothes that the women who wear them will still be reaching for in thirty.</p>
+      <p>We are not trying to capture market share. We are trying to build a relationship — with the women who dress with us, with the craftspeople who make our pieces, with the city we come from — that is worth having. That is built on honesty about what we can do and what we cannot, on quality that holds up to time and scrutiny, and on a genuine belief that the act of choosing what to put on your body in the morning matters more than the culture around us wants to admit.</p>
+      <p>That is the VELOUR manifesto. Not a promise of perfection. A commitment to intention.</p>
+    `
+  },
+
+  accessories: {
+    cat: 'Style Guide', date: 'Feb 18, 2026', read: '6 min read',
+    title: 'Five Accessories That Finish Any Look — and None of Them Are Loud',
+    img: './images/img_8.jpg',
+    body: `
+      <p>The quiet power of the right accessory is one of the most underestimated forces in dressing well. The wrong accessory — too large, too bright, too obviously trying — does not add to an outfit. It competes with it. The right one creates a sense of completeness that is difficult to articulate but immediately apparent: the outfit has been considered to its edges.</p>
+      <p>Here are five categories of accessory that, when chosen well, finish any look without competing with it.</p>
+
+      <h2>1. The Leather Belt</h2>
+      <p>A quality leather belt in a warm tan or deep cognac is one of the most versatile accessories you can own. It works across virtually all neutral palettes, provides definition without restriction, and photographs well in every light condition. The key is quality: a belt made from genuine full-grain leather will develop a patina over years of wear that becomes part of its beauty. A thin leather belt in fine leather has none of the visual heaviness that makes wide belts difficult to wear. Width: 2 to 2.5 centimetres is the most versatile. Buckle: simple rectangular or oval hardware in gold or brushed brass.</p>
+
+      <h2>2. The Single Gold Piece</h2>
+      <p>We say single advisedly. The compulsive stacking of jewellery — ring upon ring, bracelet upon bracelet — is a tendency born of insecurity rather than style. One piece of quality gold jewellery makes more impact than five pieces of lesser gold. The specific piece depends on your proportions and face shape: those with strong jaw lines often suit a structured cuff; those with finer features often suit a delicate chain worn close to the neck. What matters is that it is gold — real or gold-vermeil, not gold-plated — and that it has a quiet authority that doesn't require notice.</p>
+
+      <h2>3. The Structured Bag</h2>
+      <p>The bag is the accessory that works hardest in daily life, and the one most affected by quality differentials. A well-structured bag in quality leather — one that holds its shape, whose hardware does not tarnish, whose stitching does not unravel — elevates every outfit it accompanies. The shape that works most broadly: a medium-sized top-handle or shoulder bag with a clean exterior and minimal branding. The colour: camel, tan, deep brown, or black — all in leather with visible grain rather than patent or synthetic finishes.</p>
+
+      <h2>4. The Neutral Scarf</h2>
+      <p>A large, fine-weave scarf in a warm neutral — cream, camel, warm grey — is one of the most underused accessories in most wardrobes. Worn as a loose wrap at the neck, draped over one shoulder, tied loosely at the waist, or folded and tucked into a jacket pocket, it adds a layer of textural interest and visual warmth that is difficult to achieve otherwise. Natural fibres — fine wool, cashmere, silk, or linen depending on season — drape with a fluidity that synthetics cannot match.</p>
+
+      <h2>5. The Considered Shoe</h2>
+      <p>We include shoes as an accessory not because they are incidental but because they are the most architecturally important element of any outfit. The shoe establishes the proportion of the entire look — its height, weight, and structure determine how every other piece reads. Our recommendation for maximum versatility: a flat or low-heeled mule or loafer in leather, in a warm neutral. It works with trousers, midi skirts, dresses, and wide-leg pants. It reads as elegant without any effort. It ages beautifully. And it lets you walk without being an operation.</p>
+
+      <blockquote><p>"The best accessories are the ones you stop noticing. They have done their work when they cease to be visible — when the outfit simply feels complete."</p></blockquote>
+    `
+  },
+
+  paris: {
+    cat: 'Culture', date: 'Feb 5, 2026', read: '8 min read',
+    title: 'Paris Through African Eyes: Notes on Fashion Week from Our Creative Team',
+    img: './images/img_9.jpg',
+    body: `
+      <p>We went to Paris Fashion Week for the first time as a brand this past January — not to show, but to learn. To see. To understand what the world's most influential fashion event looks like from the inside, and to bring back something useful for our work in Lagos. What we found was more complicated, more interesting, and in some ways more confirming of our instincts than we had expected.</p>
+
+      <h2>What Paris Does Well</h2>
+      <p>Paris Fashion Week is, above all else, a demonstration of infrastructure. The seamless coordination of hundreds of shows, presentations, and events across ten days. The institutional memory of houses that have been refining their craft for a century. The concentration of technical expertise — pattern cutters, embroiderers, feather workers, lace makers — that has developed over generations in the specific geography of Paris and its surrounding ateliers.</p>
+      <p>The quality of construction at the couture level is genuinely breathtaking. Seeing a Chanel jacket up close — the hand-padded canvas, the hand-sewn chain weight in the hem, the extraordinary precision of the boucle alignment at every seam — is a humbling experience. This level of construction represents decades of accumulated technique and the work of skilled hands that are genuinely irreplaceable. We left with more respect for the technical tradition of Parisian couture than we arrived with.</p>
+
+      <h2>What Paris Gets Wrong</h2>
+      <p>It is also, at times, extraordinarily narrow. The conversations happening in the major houses — about silhouette, about reference, about what is exciting in fashion — are conversations that have been shaped for decades by a relatively small, relatively homogeneous group of cultural gatekeepers. The result is a tendency to recycle within a closed loop: the same archive references, the same European art history, the same Western cultural touchstones, presented as if they were universal.</p>
+      <p>When African aesthetics appear — and they do, regularly — they tend to appear as texture, as surface, as borrowed visual vocabulary rather than as genuine intellectual engagement with the design philosophies and cultural logics from which they derive. A Maasai beading pattern on a Chanel evening gown. An adinkra symbol printed on a silk scarf. The visual interest is extracted; the context is discarded.</p>
+      <p>Sitting in those shows as a team from Lagos, this is not an abstract observation. It is a direct experience of your culture being used as decoration by people who have not engaged with its meaning.</p>
+
+      <blockquote><p>"Paris taught us what infrastructure looks like. Lagos taught us what it is for. They are not the same lesson, and both are necessary."</p></blockquote>
+
+      <h2>The Conversations That Mattered Most</h2>
+      <p>The most valuable parts of Paris Fashion Week were not the runway shows. They were the side conversations — with buyers from Japan and South Korea who were actively seeking African brands with genuine production capabilities; with journalists who were genuinely curious about what was happening in Lagos; with a Nigerian-British designer based in Paris whose work sits at the most interesting intersection of both traditions; and with a fabric mill representative from Portugal who produces deadstock linen of extraordinary quality and was, it emerged, looking for an African brand partnership.</p>
+      <p>These conversations confirmed something we had suspected: the global fashion industry is more genuinely interested in African fashion right now than it has ever been. Not in the romanticised, exoticised way that has characterised much previous Western interest in African aesthetics — but as a legitimate creative force whose market importance is growing and whose critical standing is rising. The question is whether African brands are ready to meet that interest on their own terms, or whether they will be absorbed into the existing system as suppliers of aesthetic raw material rather than original creative authorities.</p>
+
+      <h2>Coming Home</h2>
+      <p>We flew back to Lagos after ten days in Paris feeling, above all else, confirmed. Confirmed in our belief that what we are building in Lagos is not a provincial imitation of global fashion — it is an original contribution to it. Confirmed that the creative intelligence of the city, the craft traditions of our tailors and weavers, the aesthetic sophistication of our customers, and the specific beauty of Nigerian design culture are not disadvantages to be overcome but genuine assets to be developed.</p>
+      <p>Paris showed us the height of what fashion infrastructure and accumulated tradition can produce. We bring that lesson back to Lagos and ask: what would this look like if built from our own roots, on our own terms? The answer, we believe, will be extraordinary. We are in the early chapters of it.</p>
+    `
+  },
+
+  slowfashion: {
+    cat: 'Sustainability', date: 'May 12, 2026', read: '8 min read',
+    title: 'The Slow Fashion Revolution: Why Buying Less Means Having More',
+    img: './images/img_10.jpg',
+    body: `
+      <p>The phrase "slow fashion" was coined in 2008 by Kate Fletcher, a professor at the London College of Fashion, as a deliberate counterpoint to the fast fashion model that had come to dominate the industry. Where fast fashion is defined by speed, volume, low price, and disposability, slow fashion is defined by its opposites: deliberateness, restraint, quality, and longevity. The revolution it represents is as much philosophical as commercial.</p>
+      <p>To understand why slow fashion is gaining momentum — and why it represents a genuinely better way to relate to clothing — you need to understand what fast fashion actually costs, beyond the price on the tag.</p>
+
+      <h2>The True Cost of Fast Fashion</h2>
+      <p>The fashion industry is responsible for approximately 10% of global carbon emissions — more than aviation and maritime shipping combined. It is the second largest consumer of the world's water supply, using approximately 93 billion cubic metres annually. The equivalent of one garbage truck of textiles is landfilled or burned every second.</p>
+      <p>These are industry-wide numbers, and they obscure an important distinction: a relatively small number of very large companies — primarily in the fast fashion and ultra-fast fashion sectors — are responsible for a disproportionate share of this impact. The fast fashion model is only economically viable because it externalises its true costs onto the environment, onto the communities near its factories, and onto the garment workers — predominantly women in the Global South — who are paid wages insufficient for dignified life in order to produce clothes that will be worn fewer than five times.</p>
+
+      <h2>The Paradox of Fast Fashion</h2>
+      <p>The central paradox of fast fashion is that it produces abundance while creating scarcity. The consumer has more clothes than ever — the average American bought 68 garments in 2023, compared to 12 in 1970 — while simultaneously feeling, more often than not, that they have nothing to wear. The reason is not ingratitude or irrationality. It is that fast fashion garments are specifically designed not to satisfy — not to produce the feeling of having the right thing. They are designed to produce the temporary relief of novelty followed by the renewed hunger for the next new thing.</p>
+      <p>Slow fashion inverts this. A smaller number of genuinely good pieces — chosen carefully, fitting well, made to last — produces a different relationship with your wardrobe. The hunger for newness quiets. The satisfaction of wearing something you genuinely love, day after day, compounds. The wardrobe becomes a source of ease rather than anxiety.</p>
+
+      <blockquote><p>"Buy less. Choose well. Make it last. The most revolutionary act in the fashion industry is consumer patience." — Vivienne Westwood</p></blockquote>
+
+      <h2>What Slow Fashion Requires</h2>
+      <p>Slow fashion requires more from the buyer than fast fashion does. It requires patience — the willingness to wait for the right piece rather than settling for the available one. It requires discernment — the ability to evaluate quality, to distinguish between good construction and poor, between genuine fabric and its imitation. It requires financial re-prioritisation — choosing to spend more on fewer pieces, which often means deferring purchases that would previously have been made impulsively.</p>
+      <p>These requirements are real, and we do not pretend otherwise. Slow fashion is not equally accessible to everyone — the higher per-piece cost is a genuine barrier for many buyers. What we would argue is that within whatever budget a person has, the principle holds: buy the best quality you can afford, buy less of it, and care for it well. The mathematics of quality compound regardless of the price point at which you operate.</p>
+
+      <h2>The Wardrobe as Relationship</h2>
+      <p>Perhaps the most profound shift that slow fashion enables is a change in the nature of your relationship with your clothes. Fast fashion encourages a transactional relationship: clothing is a disposable consumer good, valued for novelty and cheapness, discarded without ceremony when replaced. Slow fashion enables something different: a relationship with specific objects that develops over time, accumulates meaning, and becomes part of your personal history.</p>
+      <p>The linen shirt you have worn every summer for eight years. The blazer that has been to six countries with you. The dress you wore to your sister's wedding and have worn six times since. These are not nostalgic objects — they are living things that have accompanied you through your life and carry that history in their fabric. This is what slow fashion makes possible: a wardrobe that is not a storage facility for clothes, but a collection of companions.</p>
+    `
+  },
+
+  tobi: {
+    cat: 'Interviews', date: 'Apr 30, 2026', read: '11 min read',
+    title: 'Tobi Adeyemi on Craft, Lagos, and Why He Still Sews by Hand',
+    img: './images/img_11.jpg',
+    body: `
+      <p>Tobi Adeyemi's hands tell a story before he says a word. The slight callus at the base of his right index finger from decades of holding a needle. The precise way he handles fabric — not gripping it but cradling it, as if it has preferences. The involuntary assessment he makes of every garment in the room before settling into conversation.</p>
+      <p>Adeyemi trained first under his father, a Lagos Island tailor, then in a small atelier in Paris in his mid-twenties, then — crucially — under a traditional Yoruba aso-oke weaver in Iseyin for three years in his thirties. The combination of European tailoring technique, traditional Yoruba textile practice, and four decades of daily making has produced a craftsman unlike almost anyone else working in Nigeria today.</p>
+      <p>We visited his workshop in Surulere on a Saturday morning, when he was working on a commission — a double-breasted suit in hand-woven aso-oke for a client's anniversary celebration.</p>
+
+      <p><em>VELOUR: You could work more quickly. You choose not to. Why?</em></p>
+      <p><strong>Tobi Adeyemi:</strong> Because the work doesn't survive the speed. I have tried. In my thirties, when I needed more money, I tried to work faster. The suits I made in that period — I still see some of them occasionally, when former clients wear them — they are recognisably mine but they are lesser things. The hand-padded canvas is thinner. The seam allowances are slightly uneven. The pressing is good but not excellent. They will last twenty years. The suits I make at my proper pace will last forty. These are different objects.</p>
+
+      <p><em>Tell us about the aso-oke work. How did you come to take that on?</em></p>
+      <p><strong>Tobi:</strong> It was a crisis, actually. In my early thirties I became convinced that what I was making — good European-style suits, made in Lagos — was a form of cultural displacement. I was making beautiful objects, but they were beautiful in a language that was not mine. Not entirely mine.</p>
+      <p>I went to Iseyin to understand where the fabric came from. I planned to stay three months. I stayed three years. I learned to weave — not to weaving standard, but enough to understand the fabric from the inside. To understand why aso-oke behaves the way it does, why it resists certain cuts and rewards others, what the weave structure means for how it wears and ages. When I came back to Lagos, my tailoring changed completely. I was still making structured garments, but I was making them in collaboration with the fabric rather than imposing structure on it.</p>
+
+      <blockquote><p>"The fabric knows what it wants to become. The tailor's job is to listen carefully enough to hear it."</p></blockquote>
+
+      <p><em>What is the hardest thing to teach a young tailor?</em></p>
+      <p><strong>Tobi:</strong> Patience. Without question. Not patience in the sense of waiting — patience in the sense of staying with the problem. Young tailors want to move to the next step. They want to finish. The discipline of stopping, looking, feeling, understanding what is actually happening in the fabric and in the construction before proceeding — this is the thing that separates a good tailor from a great one, and it is very difficult to teach because the impulse to move forward is very strong.</p>
+      <p>The second hardest thing is the pressing. Most people think pressing is finishing — something you do at the end to make the garment look good. Pressing is construction. In traditional European tailoring, a garment is shaped as much by the iron as by the needle. Every seam, every dart, every curved edge is shaped with steam and a pressing cloth and a wooden block. If you skip this step or rush it, you have a flat garment. The shape lives in the pressing.</p>
+
+      <p><em>What do you want your work to say about Lagos?</em></p>
+      <p><strong>Tobi:</strong> That we have always known how to make beautiful things. That the craft tradition here is not an emerging one — it is an ancient one that has been producing extraordinary work for centuries, largely without the recognition it deserves from the global fashion system. And that the combination of that traditional knowledge with contemporary design thinking produces something that doesn't exist anywhere else. Lagos tailoring is its own thing. It is not Paris adapting to Africa. It is Africa, looking at what Paris learned, taking what is useful, and making something new.</p>
+    `
+  },
+
+  linen: {
+    cat: 'Materials', date: 'Apr 8, 2026', read: '6 min read',
+    title: 'Linen: The Ancient Fabric Reborn for the Modern Wardrobe',
+    img: './images/img_12.jpg',
+    body: `
+      <p>Linen is, by any measure, an extraordinary material. The oldest textile fibre known to exist — preserved samples from a cave in Georgia date to approximately 36,000 years ago — it has been woven into fabric across every major civilisation in human history, from ancient Egypt, where it was considered so precious that it served as currency, to contemporary fashion, where it has emerged as the defining textile of the current moment in style. This is not coincidence or nostalgia. Linen earns its place in the wardrobe on its own merits, and those merits are considerable.</p>
+
+      <h2>What Linen Is</h2>
+      <p>Linen is made from the fibres of the flax plant (Linum usitatissimum). After harvesting, the flax stems are subjected to a process called retting — either water retting, in which the stems are submerged in water for several weeks, or dew retting, in which they are laid on the ground and exposed to morning dew over an extended period. This process breaks down the pectin holding the fibres together, allowing them to be separated. The fibres are then scutched (beaten to remove woody parts), hackled (combed to align the fibres), spun into yarn, and woven into fabric.</p>
+      <p>The entire process is significantly more labour-intensive than cotton production, which partly explains linen's premium price. What that labour produces is a fibre of remarkable properties.</p>
+
+      <h2>Why Linen Works in Lagos</h2>
+      <p>For a tropical climate like Lagos, linen is arguably the ideal fabric for structured clothing. Its thermal properties are uniquely suited to heat: linen is a highly breathable fibre that wicks moisture away from the body and releases it into the air rapidly, producing a cooling effect that no synthetic fibre can replicate. It also becomes more comfortable with wear, softening as it absorbs moisture from the skin and moving more fluidly as it warms.</p>
+      <p>This is the paradox of linen: it looks most beautiful — crisp, structured, architectural — when new and freshly pressed. But it feels most comfortable after several hours of wear, when it has softened and shaped itself slightly to the body. The garment you put on in the morning and the garment you are wearing by noon are subtly different objects, and both are excellent.</p>
+
+      <h2>The Grades of Linen</h2>
+      <p>Not all linen is equal. The quality varies significantly based on the grade of flax used, the retting process employed, and the fineness of the yarn:</p>
+      <ul>
+        <li><strong>Fine linen</strong> — high thread count, smooth surface, often described as feeling like a very lightweight cotton. Used for blouses, lightweight trousers, and garments worn close to the body. Belgian and Irish linens are traditionally the finest.</li>
+        <li><strong>Medium weight linen</strong> — the most versatile grade, with good structure and drape. Suitable for blazers, shirts, and midi dresses. Most of the linen we use at VELOUR falls in this category.</li>
+        <li><strong>Heavy linen</strong> — dense, structured, with a visible texture. Used for outerwear, bags, and structured pieces where weight and body are assets.</li>
+      </ul>
+
+      <blockquote><p>"Linen does not pretend to be fresh after a day of living in it. It shows the hours honestly — and in doing so, it acquires something that no freshly pressed fabric has. It acquires presence."</p></blockquote>
+
+      <h2>Caring for Linen</h2>
+      <p>Linen improves with every wash. This is not marketing language — it is structural reality. The washing process softens the fibres, and linen that has been laundered a dozen times has a hand-feel noticeably more luxurious than new linen. Machine wash in cool water; tumble dry on a low heat or hang to dry; iron while slightly damp for a crisp finish, or allow to air-dry without ironing for a relaxed texture. The creasing that linen develops during wear is not a flaw — it is evidence of life lived in the fabric, and it is part of what makes linen beautiful.</p>
+    `
+  },
+
+  dressing: {
+    cat: 'Style Guide', date: 'May 18, 2026', read: '7 min read',
+    title: 'Dressing for Lagos Heat: Style That Doesn\'t Compromise on Elegance',
+    img: './images/img_13.jpg',
+    body: `
+      <p>Lagos sits at 6 degrees north of the equator. Average temperatures range from 25°C in the "cooler" dry season to 35°C in the hottest months, with humidity that frequently reaches 80% or above. Dressing elegantly in these conditions is a genuine design challenge — one that most fashion media, produced in New York, Paris, and London, has never seriously addressed.</p>
+      <p>We have spent years thinking about this problem from the inside. Here is what we have learned.</p>
+
+      <h2>The Fabric Foundation</h2>
+      <p>In Lagos heat, fabric is everything. The choice between a natural and a synthetic fibre is not aesthetic preference — it is a practical question with a clear answer. Synthetic fibres — polyester, nylon, acrylic — trap heat and moisture against the skin, creating a microclimate of discomfort that worsens through the day. Natural fibres — linen, cotton, silk, bamboo — breathe. They absorb moisture, allow air circulation, and actively contribute to thermal regulation.</p>
+      <p>For structured pieces — blazers, trousers, tailored dresses — fine linen is the gold standard for tropical climate elegance. It maintains structure through heat and humidity, photographs beautifully, and keeps you genuinely cool. For softer pieces — blouses, fluid dresses, skirts — silk charmeuse or fine habotai silk is unsurpassed: weightless, breathable, and with a drape that improves in humid conditions.</p>
+      <p>The one natural fibre to approach carefully in extreme Lagos heat is wool, even lightweight tropical weights. Merino wool is extraordinarily breathable and moisture-wicking, but it requires that you trust a material that your body associates with warmth. Fine merino in very lightweight grades works for some pieces — thin knits, lightweight jersey — but heavy or medium weight wool is genuinely unsuited to peak Lagos temperatures.</p>
+
+      <h2>Silhouette for Heat</h2>
+      <p>Loose and structured is the winning combination. Garments that skim rather than cling allow air circulation between fabric and skin — a crucial cooling mechanism. But loose must not mean shapeless: the most elegant tropical dressing achieves its silhouette through cut and structure rather than fit against the body. A wide-leg trouser in fine linen, beautifully cut, creates a more sophisticated silhouette than tight jeans ever could, with the additional advantage of being significantly more comfortable in heat.</p>
+      <p>Midi and maxi lengths — long skirts, wide-leg trousers, longer dresses — serve multiple functions in the Lagos climate. They provide physical protection from the sun on exposed skin. They create a dramatic, flowing silhouette that reads as clearly intentional rather than default. And in the wide-leg and skirt configurations, they allow maximum air circulation.</p>
+      <p>Necklines deserve particular attention. A high neckline in heat creates discomfort and — in photography, in mirrors, in your own perception — can read as slightly effortful. A V-neckline or a wide crew neck in a fine fabric creates openness and ease. Sleeveless designs in well-structured pieces look deliberate rather than casual.</p>
+
+      <h2>Colour in Tropical Light</h2>
+      <p>Lagos has extraordinary light — a particular quality of equatorial sunlight that makes colours sing in ways that they simply do not in grey northern light. This is an advantage you should exploit consciously. The same rich terracotta that looks warm and elegant in London looks spectacular in Lagos. The same deep emerald that reads as interesting in a grey-lit showroom looks genuinely luminous in tropical daylight.</p>
+      <p>Conversely, pure white — the classic tropical colour — demands quality fabric and perfect fit in Lagos light, because there is nowhere to hide in that much illumination. A beautifully cut white linen dress is extraordinary. An ill-fitting white synthetic dress looks worse in Lagos light than it would anywhere else.</p>
+
+      <blockquote><p>"The Lagos climate does not excuse poor dressing. It demands better dressing — more considered, more natural, more at ease with what it is."</p></blockquote>
+
+      <h2>Practical Strategies</h2>
+      <p>A few practical approaches that work consistently for dressing well in Lagos heat:</p>
+      <ul>
+        <li>Invest in a quality hand fan — the beautifully made Japanese or West African folding fan is both functional and, in the right hands, a genuinely elegant accessory.</li>
+        <li>Change at midday if your schedule allows. Fresh linen or cotton at noon breaks the day's accumulation of heat and restores the crispness of morning.</li>
+        <li>Keep structured pieces — blazers, jackets — for air-conditioned environments and morning or evening hours. In peak afternoon heat, draping a light layer rather than wearing it structured provides form without thermal burden.</li>
+        <li>Shoes that breathe matter as much as clothing that breathes. Open-toe designs, leather soles, and natural material uppers all contribute to overall thermal comfort.</li>
+      </ul>
+    `
+  },
+
+  africanprint: {
+    cat: 'Culture', date: 'Mar 14, 2026', read: '9 min read',
+    title: 'Reclaiming the Narrative: African Print in the Age of Global Fashion',
+    img: './images/img_14.jpg',
+    body: `
+      <p>The fabric most widely known internationally as "African print" — the brightly coloured, geometric-patterned wax-resist cotton sold across West African markets under brand names like Vlisco and GTP — is, in its origins, a Dutch and Indonesian product. The technique of batik wax-resist dyeing was developed in Java; Dutch textile companies industrialised it in the nineteenth century and found their most enthusiastic market in West Africa. The "African print" that the world associates with African identity is, at its industrial origin, a European product designed for African consumption.</p>
+      <p>This is a fact that complicates the narrative of African print in global fashion — but it does not undermine it. Because what West African communities did with these fabrics over 150 years — the ways they were incorporated into ceremony, adapted for local production, layered into new combinations, developed into a sophisticated vocabulary of pattern, colour, and social meaning — constitutes a genuinely African creative tradition, regardless of the material's origins.</p>
+
+      <h2>The Cultural Complexity</h2>
+      <p>The academic term "cultural appropriation" is often applied clumsily — used both to describe genuine exploitation and to police legitimate creative exchange, sometimes in the same breath. In the case of African print in global fashion, the situation is unusually specific and worth examining carefully.</p>
+      <p>When a European or American fashion house takes African print textiles, uses them in a collection without attribution or cultural engagement, and presents the result as its own creative vision — selling it at luxury prices to Western consumers while West African fabric vendors are unable to access those same markets — that is a form of extraction that has legitimate ethical dimensions. The creative and cultural work done by African communities in developing these textiles as meaningful objects is not credited, compensated, or even acknowledged.</p>
+      <p>When African designers use these same fabrics to create contemporary garments that engage with both the traditional meanings and the modern contexts of the prints — that is something entirely different. It is creative inheritance being developed by its inheritors.</p>
+
+      <h2>What Contemporary Designers Are Doing</h2>
+      <p>The most interesting contemporary African designers are not simply using African print fabrics — they are interrogating them, reimagining them, and using them as a medium for saying new things. Lagos-based designer Ibe Nwosu has spent three seasons deconstructing the visual grammar of ankara print — separating the pattern from the colour, the colour from the structure, the structure from the cultural reference — and reassembling the elements in configurations that both acknowledge the tradition and depart from it clearly.</p>
+      <p>Accra-based Afia Bah works differently: she commissions entirely original prints from West African fabric artists, creating patterns that draw from Ghanaian visual culture but have no precedent in existing print traditions. Each collection introduces a new visual vocabulary that is distinctly African without being derivative of any existing textile tradition. The fabrics themselves are works of original art before a single garment is cut.</p>
+
+      <blockquote><p>"We are not using our culture as decoration. We are using it as language — and we are the ones who know what it means."</p></blockquote>
+
+      <h2>The Market Reality</h2>
+      <p>There is a commercial dimension to this conversation that is often absent from cultural discussions. African print fabrics are produced and sold in enormous volume in West African markets — the Balogun Market in Lagos, Makola Market in Accra, Sandaga Market in Dakar are among the most important textile markets in the world. The industry they represent employs millions of people and generates significant economic value.</p>
+      <p>When Western fashion brands use African print aesthetics without sourcing their fabrics from African producers, they are extracting the cultural value while bypassing the economic ecosystem that created it. The ethical and economic case for sourcing from African fabric producers when working with African aesthetic traditions is not merely about cultural sensitivity — it is about economic justice.</p>
+
+      <h2>Where This Goes</h2>
+      <p>The future of African print in global fashion depends, we think, on African designers and producers claiming ownership of the narrative — not by restricting access to African aesthetics (which would be both unenforceable and philosophically confused), but by being the leading authorities on what those aesthetics mean, where they come from, and how they should be engaged with.</p>
+      <p>This requires building the infrastructure of cultural authority: institutions, publications, critical frameworks, and market access that allow African creative voices to be heard on their own terms in the global fashion conversation. Lagos Fashion Week is part of this. VELOUR, in its own small way, is part of this. Every African designer who builds a brand that engages seriously with African textile culture and tells that story clearly and confidently is part of this.</p>
+      <p>The story of African print in global fashion is not over. The most interesting chapters have not yet been written.</p>
+    `
+  },
+
+  founder: {
+    cat: 'Founder\'s Letter', date: 'Jan 15, 2026', read: '12 min read',
+    title: 'Why I Started VELOUR: A Letter from Our Founder',
+    img: './images/img_15.jpg',
+    body: `
+      <p><em>This letter was written by Caleb Anyacho, Creative Director and Founder of VELOUR, in January 2026.</em></p>
+
+      <p>I want to tell you about the failure that made VELOUR possible.</p>
+      <p>In 2019, I launched a fashion brand called Refract. It produced streetwear-influenced pieces — graphic tees, oversized hoodies, bold prints — aimed at young Nigerians who followed global streetwear culture. It was reasonably successful by any objective measure: we were stocked in three Lagos boutiques, had a growing social media following, and I was designing clothes that people were actually buying and wearing.</p>
+      <p>I closed it eighteen months later because I could not continue doing something I did not believe in.</p>
+
+      <h2>The Wrong Question</h2>
+      <p>Refract was built on the wrong question. The question I was asking was: what does the market want? What are young Nigerians buying? What global trends can we adapt for a local context? These are legitimate commercial questions, and they produced commercially legitimate answers. But they are not questions about meaning. They are not questions about what I actually had to offer, or what genuine value I could add to the world.</p>
+      <p>The right question — the one I eventually asked myself in the months after closing Refract — was simpler and harder: what do I actually believe about clothes?</p>
+      <p>The answer surprised me by how clear it was. I believe that clothes matter enormously — not because fashion matters, but because what you put on your body every morning is a decision about how you will move through the world, how you will present yourself, how you will feel about yourself. I believe this is particularly true for women, who navigate social and professional environments where their physical presentation is under constant, relentless evaluation. I believe that women deserve clothing made with the same seriousness and craft that this context demands. And I believe that the Nigerian women I know — intelligent, ambitious, precisely calibrated in how they engage the world — are extraordinarily under-served by the fashion options available to them.</p>
+
+      <h2>What Was Missing</h2>
+      <p>Lagos has extraordinary fashion. The event dressing, the aso-oke ceremony wear, the designer ateliers producing incredible bespoke pieces — the creative culture of this city in relation to clothing is genuinely world-class. What was missing, in my view, was something in a specific gap: clothing for the daily life of a professional Lagos woman that combined genuine quality of material and construction with a design intelligence rooted in Nigerian aesthetics and sensibility.</p>
+      <p>Not the generic global "luxury" aesthetic — the Euro-American visual language that most premium clothing brands use regardless of their origin. Not the occasion wear that Nigerian women dress beautifully for weddings and events. But something for Tuesday. For the morning you have three important meetings and a dinner. For the life you actually live, every day, in a city with its own specific demands and its own specific beauty.</p>
+      <p>Nobody was making this with sufficient seriousness. That was the gap VELOUR was built to fill.</p>
+
+      <blockquote><p>"I am building VELOUR for the woman who dresses carefully not because she needs to impress anyone, but because she believes it matters. She is right. It does."</p></blockquote>
+
+      <h2>The Choices That Defined the Brand</h2>
+      <p>The first significant decision was fabric. Before I had a brand name, before I had a logo, before I had hired anyone, I spent three months visiting fabric suppliers, mills, and makers across Nigeria and beyond. I established two principles that have not changed since: we use only natural fibres, and we will not compromise on quality in order to lower our price point.</p>
+      <p>These principles have costs. They make our production more expensive, our margins tighter, and our price points higher than many competitors. They also mean that every piece we make is something I am genuinely proud of — that when I hold the finished garment, I know it was made with honest material and genuine care. I have not regretted them for a single day.</p>
+      <p>The second significant decision was scale. VELOUR will not try to be large. We produce a small number of pieces each season, with a limited range of styles, at a quality level that requires craft and attention at every stage. This is not a temporary position while we grow — it is a permanent one. A large VELOUR would not be VELOUR. The intimacy, the control over quality, the relationship with the craftspeople who make our pieces — these are only possible at the scale we operate. We have chosen depth over breadth, and we are committed to that choice.</p>
+
+      <h2>Who I Am Building This For</h2>
+      <p>I am building VELOUR for the woman who dresses carefully not because she needs to impress anyone, but because she believes it matters. She is the woman who notices fabric quality, who understands construction, who feels the difference between a garment that was made with care and one that was not. She is the woman who is tired of being offered inferior products in the name of "accessible luxury" by brands that do not actually take her seriously.</p>
+      <p>She is the woman who knows her own power — in Amara Osei's phrase — and dresses in a way that confirms rather than performs it. She is highly accomplished and deeply unconcerned with looking it. She is, in Lagos terms, she is everywhere: in the private offices and the boardrooms and the creative studios and the hospital wards and the law courts and the design agencies. She is building things, leading things, thinking about hard problems. Her clothes should be as serious as she is.</p>
+
+      <h2>A Word on What VELOUR Is Not</h2>
+      <p>VELOUR is not a statement about Nigerian fashion as a movement or a cause. It is not a political project. It is not an attempt to prove anything to anyone outside Lagos. It is a clothing brand, making clothes for women, with as much honesty and craft as we can bring to bear.</p>
+      <p>The fact that it is built in Lagos, drawing on Nigerian textile traditions and creative culture, is not incidental — it is where we are from, and you cannot pretend otherwise if you are being honest. But the ambition is simpler and more specific: make excellent clothes for women who will appreciate them, build the business honestly, and still be here in twenty years making things worth making.</p>
+      <p>That is why I started VELOUR. I hope it is reason enough.</p>
+    `
+  },
+
+  future: {
+    cat: 'Sustainability / Essay', date: 'Jun 1, 2026', read: '10 min read',
+    title: 'The Future of African Fashion: Sustainable, Sovereign, and Extraordinary',
+    img: './images/img_16.jpg',
+    body: `
+      <p>We are living through a moment in fashion history that will be studied for decades. The slow, grinding shift toward a more sustainable, more equitable, more culturally diverse global fashion industry — a shift that has been discussed and deferred and announced-then-abandoned for most of the past twenty years — is now producing visible results. And some of the most significant results are emerging from African fashion, and from Nigeria in particular.</p>
+      <p>This is a story about what is possible when a creative community with deep cultural roots, extraordinary talent, and a clear sense of its own value decides to build on its own terms. It is also a story about sustainability — not merely in the environmental sense, though that is part of it, but in the broader sense: the sustainability of an industry that supports the people who work in it, respects the materials it uses, and creates value that is genuine rather than manufactured.</p>
+
+      <h2>The Structural Shift</h2>
+      <p>Until recently, the global fashion industry's relationship with Africa operated primarily on extractive terms. Raw materials — cotton, leather, precious fibres — were sourced from African producers at low prices and transformed into high-value products in European and American factories. African aesthetic traditions were borrowed, adapted, and sold back to Western consumers as "inspired by Africa." African garment workers provided cheap manufacturing capacity for brands that captured most of the value chain's profit at the design and retail ends.</p>
+      <p>This structure is changing, and it is changing because of the work of African designers, brands, and creative institutions who have spent the past decade building the infrastructure of a genuinely independent African fashion industry. Lagos Fashion Week. The emergence of African-owned luxury brands with genuine international reach. The development of African fashion education institutions. The growing presence of African buyers, journalists, and creative directors in the global fashion conversation.</p>
+      <p>None of this change is complete. The extractive relationships still exist. The structural inequalities of the global fashion system have not been resolved. But the direction of change is unmistakable.</p>
+
+      <h2>Sustainability as African Fashion Principle</h2>
+      <p>There is a strand of African fashion practice — represented by many of the most respected designers in Lagos, Accra, Nairobi, and Cape Town — that embodies sustainable principles not as a response to Western environmental concerns but as a natural expression of indigenous making traditions.</p>
+      <p>The tradition of carefully constructing garments to last for generations. The practice of inheriting and altering clothing rather than discarding it. The use of locally sourced natural fibres that require no industrial processing. The employment of artisanal skill that supports local economies rather than exporting production to distant factories. The making of garments that reflect specific cultural identity and social meaning — that are, in the deepest sense, irreplaceable — rather than disposable consumer goods.</p>
+      <p>These are not concessions to environmental activism. They are simply how quality African fashion has always been made. The sustainability conversation that the global fashion industry is now having urgently and awkwardly has been native to many African making traditions for centuries.</p>
+
+      <blockquote><p>"The future of global fashion is more African. Not because Africa is fashionable — but because African fashion has always understood things about quality, meaning, and craft that the rest of the world is only now learning to value."</p></blockquote>
+
+      <h2>The Next Generation</h2>
+      <p>The designers who will define African fashion over the next two decades are mostly in their late twenties and early thirties now — emerging from Lagos, Accra, Nairobi, Abidjan, Dakar. Many of them were educated in both African and European or American institutions. All of them grew up in the era of global digital communication, which means they have consumed global fashion culture with the same ease as any designer in Paris or New York.</p>
+      <p>What distinguishes them is what they bring back to that consumption from their specific contexts. The designer who grew up watching her mother dress for work in Lagos and understands at a cellular level the specific aesthetic intelligence that this requires. The designer who learned to weave from his grandmother in Kente and carries that knowledge into his construction practice. The designer who spent her childhood in both Lagos and London and has never had to choose between those inheritances, carrying both as creative assets.</p>
+      <p>These designers are not navigating a tension between being African and being global. They are both, simultaneously and without apology. Their work is evidence that these identities are not in opposition — they compound, producing creative resources that neither identity alone would generate.</p>
+
+      <h2>What VELOUR's Role Is</h2>
+      <p>We are a small brand with a limited production capacity and a specific, focused customer. We are not trying to lead an industry or represent a movement. But we do believe that the choices we make — in materials, in craft, in how we engage with the creative traditions of Lagos, in how we tell the story of what we are and why — contribute, however modestly, to the larger project of building an African fashion industry that is genuinely excellent and genuinely sovereign.</p>
+      <p>We source from Nigerian craftspeople because they make the best things. We use natural fibres because they are the best materials for the garments we make and the climate our customers live in. We design for Nigerian bodies because those bodies are the ones we know and the ones we are making clothes for. We tell the story of our materials and our makers because those stories are real and important and deserve to be told.</p>
+      <p>In all of this, we are simply trying to be honest about what we are and where we come from. We believe that honesty, applied consistently in every aspect of the work, is both an ethical position and a creative one — that the most interesting things a brand can say are the true things, and that the most interesting clothes a brand can make are the ones that emerge from a genuine understanding of its own place, its own people, and its own time.</p>
+      <p>The future of African fashion is already being written. It is being written in the workshops of Lagos tailors, in the looms of Kente weavers, in the sketch books of a new generation of designers who know exactly who they are and what they have to say. We are honoured to be one small voice in that conversation.</p>
+    `
+  }
+
+};
+
+/* ══════════════════════════════════════════
+   NEXT ARTICLE NAVIGATION
+══════════════════════════════════════════ */
+const ARTICLE_ORDER = ['capsule','silk','lagos','deadstock','amara','layering','colour','tailoring','cotton','manifesto','accessories','paris','slowfashion','tobi','linen','dressing','africanprint','founder','future'];
+
+function getNextArticle(id) {
+  const idx = ARTICLE_ORDER.indexOf(id);
+  if (idx === -1 || idx === ARTICLE_ORDER.length - 1) return null;
+  const nextId = ARTICLE_ORDER[idx + 1];
+  const a = ARTICLES[nextId];
+  return { id: nextId, title: a.title, cat: a.cat };
+}
+
+/* ══════════════════════════════════════════
+   MODAL OPEN/CLOSE
+══════════════════════════════════════════ */
+function openArticle(id) {
+  const a = ARTICLES[id];
+  if (!a) return;
+
+  const next = getNextArticle(id);
+  const nextBar = next ? `
+    <div class="read-next-bar">
+      <div>
+        <p style="font-family:'Syncopate',sans-serif;font-size:.46rem;letter-spacing:.22em;text-transform:uppercase;color:#8a8078;margin-bottom:4px;">Next Article</p>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:#0d0b09;line-height:1.25;">${next.title}</p>
+      </div>
+      <button onclick="openArticle('${next.id}')" style="flex-shrink:0;font-family:'Syncopate',sans-serif;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;background:#0d0b09;color:#f8f4ee;padding:12px 24px;border:none;cursor:pointer;">
+        Read Next →
+      </button>
+    </div>` : '';
+
+  document.getElementById('modal-content').innerHTML = `
+    <div class="modal-hero-img">
+      <img src="${a.img}" alt="${a.title}" onerror="this.style.display='none'" />
+      <div class="modal-hero-img-overlay"></div>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem;">
+        <span style="font-family:'Syncopate',sans-serif;font-size:.46rem;letter-spacing:.18em;text-transform:uppercase;background:#b8714a;color:#f8f4ee;padding:4px 10px;">${a.cat}</span>
+      </div>
+      <p style="font-family:'Syncopate',sans-serif;font-size:.48rem;letter-spacing:.2em;text-transform:uppercase;color:#8a8078;margin-bottom:1.25rem;">${a.date} &nbsp;·&nbsp; ${a.read}</p>
+      <h1 id="modal-title" style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:600;line-height:1.08;color:#0d0b09;margin-bottom:1.75rem;">${a.title}</h1>
+      <div style="width:48px;height:2px;background:#b8714a;margin-bottom:2.5rem;"></div>
+      <div class="modal-article-body">${a.body}</div>
+    </div>
+    ${nextBar}
+  `;
+
+  const modal = document.getElementById('article-modal');
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('article-modal-panel').scrollTop = 0;
+}
+
+function closeArticle() {
+  document.getElementById('article-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ══════════════════════════════════════════
+   EVENT DELEGATION FOR .open-article
+══════════════════════════════════════════ */
+document.addEventListener('click', function(e) {
+  const trigger = e.target.closest('.open-article');
+  if (trigger) {
+    e.preventDefault();
+    const id = trigger.dataset.article;
+    if (id) openArticle(id);
+  }
+});
+
+/* ══════════════════════════════════════════
+   MODAL CLOSE EVENTS
+══════════════════════════════════════════ */
+document.getElementById('close-modal-btn').addEventListener('click', closeArticle);
+document.getElementById('article-modal-bg').addEventListener('click', closeArticle);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeArticle();
+    closeMob();
+    VelourCart.closeDrawer();
+  }
+});
+
+/* ── Progress bar ── */
+const progressBar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.documentElement.scrollHeight - innerHeight);
+  progressBar.style.transform = `scaleX(${pct})`;
+});
+
+/* ── Scroll reveal ── */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.07 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ── Scroll to top ── */
+const stb = document.getElementById('scroll-top');
+window.addEventListener('scroll', () => stb?.classList.toggle('show', window.scrollY > 500));
+stb?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* ── Category filter ── */
+window.filterArticles = function(btn, cat) {
+  document.querySelectorAll('.cat-tab').forEach(b => { b.classList.remove('active'); b.style.cssText = ''; });
+  btn.classList.add('active');
+  document.querySelectorAll('.open-article[data-cat]').forEach(card => {
+    const match = cat === 'all' || card.dataset.cat === cat;
+    card.closest('[data-cat]') ? '' : '';
+    card.style.display = match ? '' : 'none';
+  });
+};
+
+/* ── Cart engine ── */
+const CART_KEY = 'velour_cart_v1';
+const VelourCart = {
+  getItems() { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; } },
+  saveItems(items) { localStorage.setItem(CART_KEY, JSON.stringify(items)); },
+  count() { return this.getItems().reduce((s, i) => s + i.qty, 0); },
+  total() { return this.getItems().reduce((s, i) => s + i.price * i.qty, 0); },
+  fmt(n) { return '₦' + n.toLocaleString('en-NG'); },
+  refresh() {
+    const items = this.getItems(); const cnt = this.count();
+    const badge = document.getElementById('cart-badge');
+    const dc = document.getElementById('cart-count-drawer');
+    if (badge) { badge.textContent = cnt; badge.classList.toggle('hidden', cnt === 0); }
+    if (dc) dc.textContent = `(${cnt})`;
+    const sub = document.getElementById('cart-subtotal');
+    if (sub) sub.textContent = this.fmt(this.total());
+    const list = document.getElementById('cart-items');
+    const empty = document.getElementById('cart-empty');
+    const footer = document.getElementById('cart-footer');
+    if (!list) return;
+    if (items.length === 0) { list.innerHTML = ''; empty?.classList.remove('hidden'); footer?.classList.add('hidden'); }
+    else {
+      empty?.classList.add('hidden'); footer?.classList.remove('hidden');
+      list.innerHTML = items.map(it => `<div class="cart-item flex gap-4 py-5"><div class="w-16 h-20 shrink-0 overflow-hidden flex items-center justify-center text-dust" style="background:${it.bg||'#e0d6c8'}">${it.img ? `<img src="${it.img}" class="w-full h-full object-cover" alt="${it.name}" />` : ''}</div><div class="flex-1 min-w-0"><p class="f-mono text-[.46rem] tracking-[.14em] uppercase text-tawny mb-0.5">${it.label||''}</p><p class="f-serif font-semibold text-ink text-[.9rem] leading-tight mb-1">${it.name}</p><p class="f-serif font-semibold text-[.88rem]">${this.fmt(it.price)}</p></div></div>`).join('');
+    }
+  },
+  openDrawer() { document.getElementById('cart-drawer')?.classList.add('open'); document.getElementById('cart-overlay')?.classList.add('open'); document.body.style.overflow = 'hidden'; },
+  closeDrawer() { document.getElementById('cart-drawer')?.classList.remove('open'); document.getElementById('cart-overlay')?.classList.remove('open'); if (!document.getElementById('article-modal')?.classList.contains('open')) document.body.style.overflow = ''; }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  VelourCart.refresh();
+  document.getElementById('cart-btn')?.addEventListener('click', () => VelourCart.openDrawer());
+  document.getElementById('close-cart')?.addEventListener('click', () => VelourCart.closeDrawer());
+  document.getElementById('cart-overlay')?.addEventListener('click', () => VelourCart.closeDrawer());
+  document.getElementById('clear-cart')?.addEventListener('click', () => { if (confirm('Clear your bag?')) { localStorage.removeItem(CART_KEY); VelourCart.refresh(); } });
+
+  document.getElementById('search-btn')?.addEventListener('click', () => {
+    const bar = document.getElementById('search-bar');
+    bar?.classList.toggle('open');
+    if (bar?.classList.contains('open')) bar.querySelector('input')?.focus();
+  });
+
+  const mobNav = document.getElementById('mob-nav');
+  const mobOv = document.getElementById('mob-overlay');
+  const ham = document.getElementById('ham-btn');
+  window.openMob = () => { mobNav.classList.add('open'); mobOv.classList.add('open'); document.body.style.overflow = 'hidden'; ham?.setAttribute('aria-expanded','true'); };
+  window.closeMob = () => { mobNav.classList.remove('open'); mobOv.classList.remove('open'); document.body.style.overflow = ''; ham?.setAttribute('aria-expanded','false'); };
+  ham?.addEventListener('click', openMob);
+  document.getElementById('close-mob')?.addEventListener('click', closeMob);
+  mobOv?.addEventListener('click', closeMob);
+
+  const ticker = document.querySelector('.ticker-track');
+  if (ticker) ticker.innerHTML += ticker.innerHTML;
+});
+</script>
+</body>
+</html>

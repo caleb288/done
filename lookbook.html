@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lookbook — SS 2026 · VELOUR</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@200;300;400;500&family=Syncopate:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style type="text/tailwindcss">
+    @theme {
+      --color-ink:      #0d0b09;
+      --color-ink-2:    #1c1814;
+      --color-ink-3:    #2e2820;
+      --color-cream:    #f8f4ee;
+      --color-cream-2:  #ede7dc;
+      --color-cream-3:  #e0d6c8;
+      --color-tawny:    #b8714a;
+      --color-tawny-2:  #cc8a65;
+      --color-dust:     #8a8078;
+      --color-dust-2:   #b0a898;
+      --font-serif:  'Cormorant Garamond', Georgia, serif;
+      --font-sans:   'DM Sans', sans-serif;
+      --font-mono:   'Syncopate', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: var(--font-sans); background: var(--color-ink); color: var(--color-cream); overflow-x: hidden; }
+    .f-serif { font-family: var(--font-serif); }
+    .f-sans  { font-family: var(--font-sans); }
+    .f-mono  { font-family: var(--font-mono); }
+    ::-webkit-scrollbar { width: 2px; }
+    ::-webkit-scrollbar-track { background: var(--color-ink); }
+    ::-webkit-scrollbar-thumb { background: var(--color-tawny); }
+  </style>
+
+  <style>
+    /* ─── Custom cursor ─────────────────────── */
+    *, *::before, *::after { cursor: none !important; }
+    #cursor {
+      position: fixed; top: 0; left: 0; z-index: 9999;
+      pointer-events: none;
+      mix-blend-mode: difference;
+    }
+    #cursor-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #f8f4ee;
+      transform: translate(-50%,-50%);
+      transition: transform .12s ease, width .22s ease, height .22s ease;
+    }
+    #cursor-ring {
+      position: fixed; top: 0; left: 0;
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid rgba(248,244,238,.35);
+      transform: translate(-50%,-50%);
+      pointer-events: none; z-index: 9998;
+      transition: transform .08s linear, width .22s ease, height .22s ease, border-color .22s ease;
+    }
+    body:has(a:hover) #cursor-dot,
+    body:has(button:hover) #cursor-dot { width: 12px; height: 12px; background: #b8714a; }
+    body:has(a:hover) #cursor-ring,
+    body:has(button:hover) #cursor-ring { width: 60px; height: 60px; border-color: rgba(184,113,74,.5); }
+
+    /* ─── Progress bar ───────────────────────── */
+    #progress-bar {
+      position: fixed; top: 0; left: 0; height: 2px;
+      background: linear-gradient(to right, #b8714a, #cc8a65);
+      z-index: 100;
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform .05s linear;
+    }
+
+    /* ─── Nav underline ── (from index.html) ── */
+    .nav-item { position: relative; }
+    .nav-item::after {
+      content: ''; position: absolute;
+      left: 50%; right: 50%; bottom: -3px;
+      height: 1px; background: var(--color-tawny, #b8714a);
+      transition: left .22s, right .22s;
+    }
+    .nav-item:hover::after { left: 0; right: 0; }
+
+    /* ─── Navbar (from index.html) ───────────── */
+    #main-nav {
+      height: 60px;
+    }
+    @media (min-width: 1024px) {
+      #main-nav { height: 68px; }
+    }
+
+    /* Nav logo: always centered on mobile, static on desktop */
+    #nav-logo {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    @media (min-width: 1024px) {
+      #nav-logo {
+        position: static;
+        transform: none;
+      }
+    }
+
+    /* ─── Search bar ──────────────────────────── */
+    #search-bar { max-height: 0; overflow: hidden; transition: max-height .32s ease; }
+    #search-bar.open { max-height: 70px; }
+
+    /* ─── Mobile nav (from index.html) ──────── */
+    #mob-nav {
+      position: fixed;
+      top: 0; left: 0;
+      height: 100%;
+      width: min(290px, 82vw);
+      background: #f8f4ee;
+      z-index: 46;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      box-shadow: 4px 0 32px rgba(0,0,0,.18);
+      transform: translateX(-100%);
+      transition: transform .4s cubic-bezier(.4,0,.2,1);
+      overflow-y: auto;
+    }
+    #mob-nav.open { transform: translateX(0); }
+    #mob-overlay { opacity: 0; pointer-events: none; transition: opacity .28s; }
+    #mob-overlay.open { opacity: 1; pointer-events: all; }
+
+    .mob-nav-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px 20px;
+      border-bottom: 1px solid rgba(13,11,9,.06);
+      flex-shrink: 0;
+    }
+    .mob-nav-body {
+      flex: 1;
+      padding: 8px 0;
+      overflow-y: auto;
+    }
+    .mob-nav-footer {
+      padding: 20px 24px;
+      border-top: 1px solid rgba(13,11,9,.06);
+      flex-shrink: 0;
+    }
+    .mob-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .72rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: rgba(13,11,9,.5);
+      transition: color .2s, background .2s;
+      border-bottom: 1px solid rgba(13,11,9,.05);
+    }
+    .mob-link:hover, .mob-link:active { color: #b8714a; background: rgba(184,113,74,.04); }
+    .mob-link.active { color: #b8714a; }
+    .mob-link-arrow { opacity: .2; font-size: 14px; transition: opacity .2s, transform .2s; }
+    .mob-link:hover .mob-link-arrow { opacity: .7; transform: translateX(3px); }
+
+    /* ─── Cart drawer ─────────────────────────── */
+    #cart-drawer { transform: translateX(100%); transition: transform .42s cubic-bezier(.4,0,.2,1); }
+    #cart-drawer.open { transform: translateX(0); }
+    #cart-overlay { opacity: 0; pointer-events: none; transition: opacity .3s; }
+    #cart-overlay.open { opacity: 1; pointer-events: all; }
+    .cart-item + .cart-item { border-top: 1px solid rgba(248,244,238,.06); }
+
+    /* ─── Hero ───────────────────────────────── */
+    #lb-hero {
+      height: 100svh; min-height: 600px;
+      background: linear-gradient(158deg, #100b07 0%, #1a0e0a 45%, #0e0c0b 100%);
+      display: flex; align-items: flex-end; justify-content: flex-start;
+      position: relative; overflow: hidden;
+    }
+    #lb-hero .hero-img {
+      position: absolute; inset: 0;
+      background: linear-gradient(145deg,#1a0e0a,#2a1410);
+    }
+    #lb-hero .hero-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      opacity: .65;
+      transform: scale(1.06);
+      animation: heroZoom 12s cubic-bezier(.16,1,.3,1) forwards;
+    }
+    @keyframes heroZoom { to { transform: scale(1); } }
+    #lb-hero .hero-vignette {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        linear-gradient(to top, rgba(13,11,9,.95) 0%, transparent 55%),
+        linear-gradient(to right, rgba(13,11,9,.6) 0%, transparent 50%);
+    }
+    .hero-label-enter {
+      opacity: 0; transform: translateY(40px) skewY(1.5deg);
+      animation: labelEnter .9s cubic-bezier(.16,1,.3,1) forwards;
+    }
+    @keyframes labelEnter { to { opacity: 1; transform: none; } }
+
+    /* ─── Grain overlay ──────────────────────── */
+    .grain {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: .035; mix-blend-mode: overlay;
+    }
+
+    /* ─── Chapter divider ────────────────────── */
+    .chapter-divider {
+      display: flex; align-items: center; gap: 24px;
+      padding: 0 3rem;
+    }
+    .chapter-line { flex: 1; height: 1px; background: rgba(248,244,238,.08); }
+
+    /* ─── Image slots ────────────────────────── */
+    .img-slot {
+      background: repeating-linear-gradient(
+        -45deg, rgba(255,255,255,.02) 0, rgba(255,255,255,.02) 1px,
+        transparent 1px, transparent 9px);
+      border: 1px dashed rgba(255,255,255,.08);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .img-slot img { width:100%; height:100%; object-fit:cover; display:block; }
+    .img-slot .slot-label {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; opacity: .3; pointer-events: none;
+    }
+
+    /* ─── Look card ──────────────────────────── */
+    .look-card { position: relative; overflow: hidden; }
+    .look-card .overlay {
+      position: absolute; inset: 0; background: linear-gradient(to top, rgba(13,11,9,.92) 0%, transparent 55%);
+      opacity: 0; transition: opacity .5s ease;
+    }
+    .look-card:hover .overlay { opacity: 1; }
+    .look-card .card-meta {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 2rem;
+      transform: translateY(20px); opacity: 0;
+      transition: transform .45s cubic-bezier(.16,1,.3,1), opacity .45s ease;
+    }
+    .look-card:hover .card-meta { transform: translateY(0); opacity: 1; }
+    .look-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.16,1,.3,1); }
+    .look-card:hover img { transform: scale(1.04); }
+
+    /* ─── Horizontal scroll strip ────────────── */
+    .hscroll-wrap { overflow: hidden; }
+    .hscroll-track {
+      display: flex; gap: 3px;
+      transition: transform .6s cubic-bezier(.16,1,.3,1);
+    }
+    .hscroll-item { flex-shrink: 0; }
+
+    /* ─── Reveal animations ──────────────────── */
+    .rv { opacity: 0; transform: translateY(36px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+    .rv.in { opacity: 1; transform: none; }
+    .rv-d1 { transition-delay: .1s; }
+    .rv-d2 { transition-delay: .2s; }
+    .rv-d3 { transition-delay: .3s; }
+    .rv-d4 { transition-delay: .4s; }
+    .rv-left { opacity: 0; transform: translateX(-40px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+    .rv-left.in { opacity: 1; transform: none; }
+    .rv-scale { opacity: 0; transform: scale(.94); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+    .rv-scale.in { opacity: 1; transform: scale(1); }
+
+    /* ─── Pull-quote ─────────────────────────── */
+    .pull-quote { border-left: 1px solid rgba(184,113,74,.4); }
+
+    /* ─── Ticker ─────────────────────────────── */
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .ticker-track { animation: ticker 36s linear infinite; }
+    .ticker-track-rev { animation: ticker 42s linear infinite reverse; }
+
+    /* ─── Film strip ─────────────────────────── */
+    .film-frame {
+      position: relative;
+      border: 2px solid rgba(255,255,255,.06);
+    }
+    .film-frame::before, .film-frame::after {
+      content: '';
+      position: absolute; top: 0; bottom: 0; width: 18px;
+      background: repeating-linear-gradient(to bottom, transparent 0, transparent 10px, rgba(0,0,0,.7) 10px, rgba(0,0,0,.7) 18px);
+      z-index: 5;
+    }
+    .film-frame::before { left: 0; }
+    .film-frame::after { right: 0; }
+
+    /* ─── Look number ─────────────────────────── */
+    .look-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 7rem; font-weight: 300;
+      color: rgba(184,113,74,.08); line-height: 1;
+      pointer-events: none;
+      position: absolute;
+    }
+
+    /* ─── Page counter ────────────────────────── */
+    .page-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: rgba(248,244,238,.2); transition: background .3s, transform .3s;
+    }
+    .page-dot.active { background: #b8714a; transform: scale(1.4); }
+
+    /* ─── Scroll cue ──────────────────────────── */
+    @keyframes scrollCue { 0%,100%{opacity:.2;transform:translateY(0)} 50%{opacity:.7;transform:translateY(8px)} }
+    .scroll-cue { animation: scrollCue 2.2s ease-in-out infinite; }
+
+    /* ─── Scroll top ──────────────────────────── */
+    #scroll-top { opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .28s, transform .28s; }
+    #scroll-top.show { opacity: 1; pointer-events: all; transform: translateY(0); }
+
+    /* ─── Masonry-ish asymmetric grid ─────────── */
+    .asym-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-rows: auto auto;
+      gap: 3px;
+    }
+    .asym-tall { grid-row: span 2; }
+
+    /* Wishlist toast */
+    #wish-toast {
+      position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(12px);
+      background: #0d0b09; color: #f8f4ee;
+      font-family: 'Syncopate', sans-serif; font-size: .54rem; letter-spacing: .18em; text-transform: uppercase;
+      padding: 12px 24px; z-index: 999;
+      opacity: 0; pointer-events: none;
+      transition: opacity .22s, transform .22s; white-space: nowrap;
+    }
+    #wish-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Topbar phone hide on tiny screens */
+    @media (max-width: 380px) {
+      .topbar-phone { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .chapter-divider { padding: 0 1.2rem; }
+      .asym-grid { grid-template-columns: 1fr; }
+      .asym-tall { grid-row: span 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor"><div id="cursor-dot"></div></div>
+<div id="cursor-ring"></div>
+
+<!-- Progress bar -->
+<div id="progress-bar"></div>
+
+<!-- Wish toast -->
+<div id="wish-toast">♥ Added to Wishlist</div>
+
+<!-- ═══════════════ CART DRAWER ═══════════════ -->
+<div id="cart-overlay" class="fixed inset-0 z-50" style="background:rgba(13,11,9,.55);backdrop-filter:blur(4px)"></div>
+<div id="cart-drawer" class="fixed top-0 right-0 h-full w-[min(420px,95vw)] z-[60] flex flex-col shadow-2xl" style="background:#0d0b09;border-left:1px solid rgba(248,244,238,.07)">
+  <div class="flex items-center justify-between px-7 py-6" style="border-bottom:1px solid rgba(248,244,238,.07)">
+    <div>
+      <p class="f-mono text-[.58rem] tracking-[.22em] uppercase mb-1" style="color:#b8714a">Your Selection</p>
+      <h2 class="f-serif text-2xl font-semibold" style="color:#f8f4ee">Shopping Bag <span id="cart-count-drawer" style="color:#b8714a;font-size:1.2rem">(0)</span></h2>
+    </div>
+    <button id="close-cart" class="w-9 h-9 flex items-center justify-center transition-colors" style="color:rgba(248,244,238,.35)" onmouseover="this.style.color='#b8714a'" onmouseout="this.style.color='rgba(248,244,238,.35)'">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div id="cart-items" class="flex-1 overflow-y-auto px-7 py-4"></div>
+  <div id="cart-empty" class="flex-1 flex flex-col items-center justify-center text-center px-7 py-12">
+    <div class="w-16 h-16 flex items-center justify-center mb-5" style="border:1px solid rgba(248,244,238,.08);color:rgba(248,244,238,.25)">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    </div>
+    <p class="f-serif italic text-xl mb-2" style="color:rgba(248,244,238,.3)">Your bag is empty</p>
+    <p class="f-sans text-sm font-light" style="color:rgba(248,244,238,.2)">Discover pieces made to be worn.</p>
+  </div>
+  <div id="cart-footer" class="hidden px-7 py-6 space-y-4" style="border-top:1px solid rgba(248,244,238,.07)">
+    <div class="flex items-center justify-between">
+      <span class="f-sans text-[.78rem] tracking-wide uppercase font-medium" style="color:rgba(248,244,238,.35)">Subtotal</span>
+      <span id="cart-subtotal" class="f-serif text-2xl font-semibold" style="color:#f8f4ee">₦0</span>
+    </div>
+    <button class="w-full f-mono text-[.6rem] tracking-[.2em] uppercase py-4 transition-colors" style="background:#b8714a;color:#f8f4ee" onmouseover="this.style.background='#cc8a65'" onmouseout="this.style.background='#b8714a'">Proceed to Checkout</button>
+    <button id="clear-cart" class="w-full f-mono text-[.58rem] tracking-[.18em] uppercase py-3 transition-colors" style="border:1px solid rgba(248,244,238,.1);color:rgba(248,244,238,.35)" onmouseover="this.style.borderColor='#b8714a';this.style.color='#b8714a'" onmouseout="this.style.borderColor='rgba(248,244,238,.1)';this.style.color='rgba(248,244,238,.35)'">Clear Bag</button>
+  </div>
+</div>
+
+<!-- ═══════════════ TOPBAR (from index.html) ═══════════════ -->
+<div class="f-mono text-[.55rem] tracking-[.24em] uppercase px-4 md:px-12 py-2.5 flex items-center justify-between relative" style="background:#080604;color:rgba(248,244,238,.4)">
+  <span class="topbar-phone">+234 8100 333 113</span>
+  <div class="hidden md:block absolute left-1/2 -translate-x-1/2 text-[.54rem] tracking-[.12em] px-8 py-1 uppercase" style="background:#b8714a;color:#f8f4ee">
+    Free Returns · SS 2026 Lookbook Now Live
+  </div>
+  <div class="md:hidden flex-1 text-center text-[.5rem] tracking-[.1em]" style="color:#b8714a">
+    Free Returns · SS 2026
+  </div>
+  <div class="flex items-center gap-3 shrink-0">
+    <a href="#" class="transition-colors hover:text-tawny" style="color:rgba(248,244,238,.4)">EN</a>
+    <span style="opacity:.2">|</span>
+    <a href="#" class="transition-colors" style="color:rgba(248,244,238,.4)">₦</a>
+  </div>
+</div>
+
+<!-- ═══════════════ NAVBAR (from index.html, lookbook active) ═══════════════ -->
+<nav id="main-nav" class="sticky top-0 z-40 flex items-center justify-between px-4 md:px-8 lg:px-12 relative" style="background:rgba(248,244,238,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(13,11,9,.06)">
+
+  <!-- LEFT: Hamburger (mobile) | desktop nav links -->
+  <div class="flex items-center w-[80px] lg:w-auto">
+    <button id="ham-btn" class="lg:hidden flex flex-col gap-[5px] p-2 -ml-2 group" aria-label="Open menu" aria-expanded="false">
+      <span class="w-5 h-px transition-colors group-hover:bg-tawny" style="background:#0d0b09"></span>
+      <span class="w-3.5 h-px transition-all group-hover:w-5 group-hover:bg-tawny" style="background:#0d0b09"></span>
+      <span class="w-5 h-px transition-colors group-hover:bg-tawny" style="background:#0d0b09"></span>
+    </button>
+
+    <ul class="hidden lg:flex items-center list-none gap-0 ml-4">
+      <li><a href="index.html"       class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase px-4 py-2 block transition-colors" style="color:rgba(13,11,9,.55)" onmouseover="this.style.color='#0d0b09'" onmouseout="this.style.color='rgba(13,11,9,.55)'">Home</a></li>
+      <li><a href="collections.html" class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase px-4 py-2 block transition-colors" style="color:rgba(13,11,9,.55)" onmouseover="this.style.color='#0d0b09'" onmouseout="this.style.color='rgba(13,11,9,.55)'">Collections</a></li>
+      <li><a href="lookbook.html"    class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase px-4 py-2 block transition-colors" style="color:#b8714a">Lookbook</a></li>
+      <li><a href="journal.html"     class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase px-4 py-2 block transition-colors" style="color:rgba(13,11,9,.55)" onmouseover="this.style.color='#0d0b09'" onmouseout="this.style.color='rgba(13,11,9,.55)'">Journal</a></li>
+      <li><a href="contact.html"     class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase px-4 py-2 block transition-colors" style="color:rgba(13,11,9,.55)" onmouseover="this.style.color='#0d0b09'" onmouseout="this.style.color='rgba(13,11,9,.55)'">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- CENTER: Logo -->
+  <a href="index.html" id="nav-logo" class="f-mono font-bold tracking-[.28em] select-none whitespace-nowrap lg:static lg:translate-x-0" style="font-size:1.4rem;color:#0d0b09">VELOUR</a>
+
+  <!-- RIGHT: Icons -->
+  <div class="flex items-center gap-0 w-[80px] lg:w-auto justify-end">
+    <button id="search-btn" class="w-10 h-10 flex items-center justify-center transition-colors" style="color:rgba(13,11,9,.5)" onmouseover="this.style.color='#b8714a'" onmouseout="this.style.color='rgba(13,11,9,.5)'" aria-label="Search">
+      <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    </button>
+    <button class="hidden sm:flex w-10 h-10 items-center justify-center transition-colors" style="color:rgba(13,11,9,.5)" onmouseover="this.style.color='#b8714a'" onmouseout="this.style.color='rgba(13,11,9,.5)'" aria-label="Wishlist">
+      <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </button>
+    <button id="cart-btn" class="relative w-10 h-10 flex items-center justify-center transition-colors" style="color:rgba(13,11,9,.5)" onmouseover="this.style.color='#b8714a'" onmouseout="this.style.color='rgba(13,11,9,.5)'" aria-label="Shopping bag">
+      <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span id="cart-badge" class="absolute top-1.5 right-1.5 w-3.5 h-3.5 text-[.48rem] font-bold rounded-full flex items-center justify-center hidden" style="background:#b8714a;color:#f8f4ee">0</span>
+    </button>
+    <a href="collections.html" class="hidden lg:block ml-2 f-mono text-[.6rem] tracking-[.18em] uppercase px-6 py-2.5 transition-colors whitespace-nowrap" style="background:#0d0b09;color:#f8f4ee" onmouseover="this.style.background='#b8714a'" onmouseout="this.style.background='#0d0b09'">Shop</a>
+  </div>
+</nav>
+
+<!-- Search bar (from index.html) -->
+<div id="search-bar" style="background:rgba(237,231,220,.97);border-bottom:1px solid rgba(13,11,9,.08);position:sticky;top:60px;left:0;right:0;z-index:45;padding:0 3rem">
+  <div class="py-3.5">
+    <input type="text" placeholder="Search collections, styles…" class="w-full pb-2 f-serif italic text-[1.1rem] outline-none transition-colors" style="background:transparent;border-bottom:1px solid rgba(13,11,9,.12);color:#0d0b09;caret-color:#b8714a" />
+  </div>
+</div>
+
+<!-- ═══════════════ MOB NAV (from index.html) ═══════════════ -->
+<div id="mob-overlay" class="fixed inset-0 z-[45]" style="background:rgba(13,11,9,.55);backdrop-filter:blur(4px)"></div>
+
+<div id="mob-nav" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mob-nav-header">
+    <span class="f-mono font-bold text-[1.2rem] tracking-[.26em]" style="color:#0d0b09">VELOUR</span>
+    <button id="close-mob" class="w-9 h-9 flex items-center justify-center -mr-2 transition-colors" style="color:#8a8078" onmouseover="this.style.color='#b8714a'" onmouseout="this.style.color='#8a8078'" aria-label="Close menu">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <nav class="mob-nav-body">
+    <a href="index.html"       class="mob-link">Home <span class="mob-link-arrow">→</span></a>
+    <a href="collections.html" class="mob-link">Collections <span class="mob-link-arrow">→</span></a>
+    <a href="lookbook.html"    class="mob-link active">Lookbook <span class="mob-link-arrow" style="opacity:.7">→</span></a>
+    <a href="journal.html"     class="mob-link">Journal <span class="mob-link-arrow">→</span></a>
+    <a href="contact.html"     class="mob-link">Contact <span class="mob-link-arrow">→</span></a>
+    <div class="px-6 pt-6 pb-2">
+      <p class="f-mono text-[.5rem] tracking-[.2em] uppercase mb-4" style="color:rgba(13,11,9,.3)">Account</p>
+      <div class="flex items-center gap-4">
+        <button class="flex items-center gap-2 f-sans text-[.78rem] transition-colors" style="color:rgba(13,11,9,.55)" onmouseover="this.style.color='#b8714a'" onmouseout="this.style.color='rgba(13,11,9,.55)'">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          Wishlist
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="mob-nav-footer">
+    <a href="collections.html" class="block text-center f-mono text-[.62rem] tracking-[.2em] uppercase py-4 transition-colors" style="background:#0d0b09;color:#f8f4ee" onmouseover="this.style.background='#b8714a'" onmouseout="this.style.background='#0d0b09'">Shop Now</a>
+    <div class="flex justify-center gap-5 mt-4">
+      <a href="#" class="f-mono text-[.5rem] tracking-[.1em] uppercase transition-colors" style="color:rgba(13,11,9,.3)" onmouseover="this.style.color='#b8714a'" onmouseout="this.style.color='rgba(13,11,9,.3)'">EN</a>
+      <span style="color:rgba(13,11,9,.15);font-size:.75rem">|</span>
+      <a href="#" class="f-mono text-[.5rem] tracking-[.1em] uppercase transition-colors" style="color:rgba(13,11,9,.3)" onmouseover="this.style.color='#b8714a'" onmouseout="this.style.color='rgba(13,11,9,.3)'">NGN ₦</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HERO — CINEMATIC FULL BLEED
+══════════════════════════════════════════ -->
+<section id="lb-hero">
+  <div class="grain"></div>
+  <div class="hero-img">
+    <img src="./images/img_63.jpg" alt="SS 2026 Campaign hero" />
+  </div>
+  <div class="hero-vignette"></div>
+
+  <div class="absolute pointer-events-none" style="width:1px;height:130%;top:-15%;left:60%;transform:rotate(-8deg);background:linear-gradient(to bottom,transparent,rgba(184,113,74,.18),transparent)"></div>
+
+  <div class="absolute top-28 right-8 md:right-14 hidden sm:block" style="border:1px solid rgba(184,113,74,.3);padding:12px 18px;text-align:center">
+    <p class="f-mono text-[.45rem] tracking-[.22em] uppercase" style="color:rgba(184,113,74,.7)">Issue</p>
+    <p class="f-serif font-bold" style="font-size:2.2rem;color:#b8714a;line-height:1">04</p>
+    <p class="f-mono text-[.42rem] tracking-[.18em] uppercase" style="color:rgba(248,244,238,.25)">SS · 2026</p>
+  </div>
+
+  <div class="relative z-10 px-6 md:px-16 pb-20 pt-32 max-w-7xl mx-auto w-full">
+    <p class="f-mono text-[.52rem] tracking-[.42em] uppercase flex items-center gap-3 mb-5 hero-label-enter" style="color:#b8714a;animation-delay:.15s">
+      <span style="width:36px;height:1px;background:#b8714a;display:inline-block"></span>
+      Spring · Summer 2026 · Campaign
+    </p>
+    <h1 class="f-serif font-semibold leading-[.88] mb-6 overflow-hidden" style="font-size:clamp(4.5rem,14vw,12rem)">
+      <span class="block hero-label-enter" style="animation-delay:.3s">DRESSED</span>
+      <span class="block italic font-light hero-label-enter" style="color:#b8714a;animation-delay:.5s">in Light</span>
+    </h1>
+    <p class="f-sans font-light leading-[2] max-w-sm mb-10 hero-label-enter" style="font-size:.9rem;color:rgba(248,244,238,.42);animation-delay:.7s">
+      Shot across Lagos, Paris, and the Côte d'Ivoire coastline — our Spring–Summer 2026 campaign explores tension between structure and freedom.
+    </p>
+    <div class="flex items-center gap-8 hero-label-enter" style="animation-delay:.88s">
+      <a href="#look-01" class="f-mono text-[.6rem] tracking-[.22em] uppercase px-10 py-4 transition-colors" style="background:#b8714a;color:#f8f4ee" onmouseover="this.style.background='#cc8a65'" onmouseout="this.style.background='#b8714a'">View Looks</a>
+      <a href="collections.html" class="flex items-center gap-3 f-mono text-[.58rem] tracking-[.18em] uppercase transition-colors group" style="color:rgba(248,244,238,.35)" onmouseover="this.style.color='#b8714a'" onmouseout="this.style.color='rgba(248,244,238,.35)'">
+        <span style="width:28px;height:1px;background:currentColor;display:inline-block;transition:width .3s"></span>Shop Now
+      </a>
+    </div>
+  </div>
+
+  <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 scroll-cue z-10">
+    <svg class="w-4 h-4" fill="none" stroke="rgba(248,244,238,.3)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 5v14m0 0-7-7m7 7 7-7"/></svg>
+    <span class="f-mono text-[.44rem] tracking-[.3em] uppercase" style="color:rgba(248,244,238,.2)">Scroll</span>
+  </div>
+</section>
+
+<!-- ═══════════════ TICKER 1 ═══════════════ -->
+<div class="overflow-hidden py-3" style="background:rgba(13,11,9,.98);border-top:1px solid rgba(184,113,74,.12);border-bottom:1px solid rgba(184,113,74,.12)">
+  <div class="flex w-max ticker-track">
+    <span class="f-mono text-[.52rem] tracking-[.26em] uppercase px-10 flex items-center gap-3" style="color:rgba(248,244,238,.18)"><span style="color:#b8714a;font-size:.85rem">✦</span>Lagos</span>
+    <span class="f-mono text-[.52rem] tracking-[.26em] uppercase px-10 flex items-center gap-3" style="color:rgba(248,244,238,.18)"><span style="color:#b8714a;font-size:.85rem">✦</span>Paris</span>
+    <span class="f-mono text-[.52rem] tracking-[.26em] uppercase px-10 flex items-center gap-3" style="color:rgba(248,244,238,.18)"><span style="color:#b8714a;font-size:.85rem">✦</span>Côte d'Ivoire</span>
+    <span class="f-mono text-[.52rem] tracking-[.26em] uppercase px-10 flex items-center gap-3" style="color:rgba(248,244,238,.18)"><span style="color:#b8714a;font-size:.85rem">✦</span>SS 2026</span>
+    <span class="f-mono text-[.52rem] tracking-[.26em] uppercase px-10 flex items-center gap-3" style="color:rgba(248,244,238,.18)"><span style="color:#b8714a;font-size:.85rem">✦</span>Dressed in Light</span>
+    <span class="f-mono text-[.52rem] tracking-[.26em] uppercase px-10 flex items-center gap-3" style="color:rgba(248,244,238,.18)"><span style="color:#b8714a;font-size:.85rem">✦</span>Structure & Fluidity</span>
+    <span class="f-mono text-[.52rem] tracking-[.26em] uppercase px-10 flex items-center gap-3" style="color:rgba(248,244,238,.18)"><span style="color:#b8714a;font-size:.85rem">✦</span>Issue 04</span>
+    <span class="f-mono text-[.52rem] tracking-[.26em] uppercase px-10 flex items-center gap-3" style="color:rgba(248,244,238,.18)"><span style="color:#b8714a;font-size:.85rem">✦</span>Lagos</span>
+    <span class="f-mono text-[.52rem] tracking-[.26em] uppercase px-10 flex items-center gap-3" style="color:rgba(248,244,238,.18)"><span style="color:#b8714a;font-size:.85rem">✦</span>Paris</span>
+    <span class="f-mono text-[.52rem] tracking-[.26em] uppercase px-10 flex items-center gap-3" style="color:rgba(248,244,238,.18)"><span style="color:#b8714a;font-size:.85rem">✦</span>Côte d'Ivoire</span>
+    <span class="f-mono text-[.52rem] tracking-[.26em] uppercase px-10 flex items-center gap-3" style="color:rgba(248,244,238,.18)"><span style="color:#b8714a;font-size:.85rem">✦</span>SS 2026</span>
+    <span class="f-mono text-[.52rem] tracking-[.26em] uppercase px-10 flex items-center gap-3" style="color:rgba(248,244,238,.18)"><span style="color:#b8714a;font-size:.85rem">✦</span>Dressed in Light</span>
+    <span class="f-mono text-[.52rem] tracking-[.26em] uppercase px-10 flex items-center gap-3" style="color:rgba(248,244,238,.18)"><span style="color:#b8714a;font-size:.85rem">✦</span>Structure & Fluidity</span>
+    <span class="f-mono text-[.52rem] tracking-[.26em] uppercase px-10 flex items-center gap-3" style="color:rgba(248,244,238,.18)"><span style="color:#b8714a;font-size:.85rem">✦</span>Issue 04</span>
+  </div>
+</div>
+
+<!-- ═══════════════ CHAPTER 01 INTRO ═══════════════ -->
+<section class="py-28 px-6 md:px-16 max-w-7xl mx-auto">
+  <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-16 items-center">
+    <div class="rv">
+      <p class="f-mono text-[.52rem] tracking-[.36em] uppercase mb-6" style="color:#b8714a">Chapter I</p>
+      <h2 class="f-serif font-semibold leading-[.92] mb-7" style="font-size:clamp(3rem,6vw,5rem);color:#f8f4ee">
+        The Body<br>as <em class="font-light" style="color:#b8714a">Architecture</em>
+      </h2>
+      <div class="pull-quote pl-5 mb-8">
+        <p class="f-serif italic font-light leading-[1.9]" style="font-size:1.15rem;color:rgba(248,244,238,.55)">
+          "We don't dress the body. We build around it — layer by deliberate layer — until what you wear becomes an extension of who you are."
+        </p>
+        <p class="f-mono text-[.5rem] tracking-[.22em] uppercase mt-3" style="color:rgba(248,244,238,.25)">— Amara Osei, Creative Director</p>
+      </div>
+      <p class="f-sans font-light leading-[2] mb-10" style="font-size:.88rem;color:rgba(248,244,238,.38)">
+        SS 2026 is a meditation on form. Shot across three continents over six weeks, each look was conceived as a structural proposal — the garment as blueprint, the body as terrain.
+      </p>
+      <div class="flex items-center gap-6">
+        <div>
+          <p class="f-serif font-bold" style="font-size:2.8rem;color:#b8714a;line-height:1">22</p>
+          <p class="f-mono text-[.48rem] tracking-[.16em] uppercase mt-1" style="color:rgba(248,244,238,.2)">Original Looks</p>
+        </div>
+        <div style="width:1px;height:52px;background:rgba(248,244,238,.08)"></div>
+        <div>
+          <p class="f-serif font-bold" style="font-size:2.8rem;color:#b8714a;line-height:1">3</p>
+          <p class="f-mono text-[.48rem] tracking-[.16em] uppercase mt-1" style="color:rgba(248,244,238,.2)">Locations</p>
+        </div>
+        <div style="width:1px;height:52px;background:rgba(248,244,238,.08)"></div>
+        <div>
+          <p class="f-serif font-bold" style="font-size:2.8rem;color:#b8714a;line-height:1">6</p>
+          <p class="f-mono text-[.48rem] tracking-[.16em] uppercase mt-1" style="color:rgba(248,244,238,.2)">Weeks Shot</p>
+        </div>
+      </div>
+    </div>
+    <div class="rv rv-d2 grid grid-cols-2 gap-3">
+      <div class="img-slot" style="aspect-ratio:2/3;grid-row:span 2">
+        <img src="./images/img_67.jpg" alt="Look — Chapter I" class="rounded" />
+        <div class="slot-label"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span class="f-mono text-[.4rem] tracking-[.1em]">Image</span></div>
+      </div>
+      <div class="img-slot" style="aspect-ratio:1/1">
+        <img src="./images/img_15.jpg" alt="Look detail"   class="rounded" />
+        <div class="slot-label"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
+      </div>
+      <div class="img-slot" style="aspect-ratio:1/1">
+        <img src="./images/img_16.jpg" alt="Texture detail"  class="rounded"  />
+        <div class="slot-label"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ LOOK 01 ═══════════════ -->
+<div id="look-01" class="rv-scale" style="margin-bottom:3px">
+  <div class="relative overflow-hidden" style="height:90svh;min-height:560px">
+    <div class="img-slot" style="position:absolute;inset:0">
+      <img src="./images/img_68.jpg" alt="Look 01 — Oversized Graphic Tee" style="width:100%;height:100%;object-fit:cover;transform:scale(1.03);transition:transform 1.4s cubic-bezier(.16,1,.3,1)" id="look01-img"/>
+      <div class="slot-label"><svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span class="f-mono text-[.42rem] tracking-[.1em]">Full bleed look</span></div>
+    </div>
+    <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(13,11,9,.7) 0%,transparent 45%,transparent 65%,rgba(13,11,9,.5) 100%)"></div>
+    <div class="look-num" style="top:1.5rem;right:3rem;font-size:10rem">01</div>
+    <div class="absolute z-10 px-8 md:px-16" style="bottom:3.5rem;max-width:500px">
+      <p class="f-mono text-[.48rem] tracking-[.26em] uppercase mb-3" style="color:#b8714a">Look 01 · Lagos</p>
+      <h3 class="f-serif font-semibold leading-[.92] mb-4" style="font-size:clamp(2rem,5vw,3.5rem);color:#f8f4ee">The Street<br><em class="font-light" style="color:#b8714a">Statement</em></h3>
+      <p class="f-sans font-light leading-[1.9] mb-6 max-w-xs" style="font-size:.84rem;color:rgba(248,244,238,.42)">Oversized silhouettes meet graphic precision. Worn with intention, carried with authority.</p>
+      <div class="flex flex-wrap gap-3">
+        <div class="flex items-center gap-3 px-4 py-3" style="background:rgba(13,11,9,.75);border:1px solid rgba(184,113,74,.3);backdrop-filter:blur(8px)">
+          <span class="f-mono text-[.5rem] tracking-[.14em] uppercase" style="color:rgba(248,244,238,.5)">Oversized Graphic Tee</span>
+          <span class="f-serif font-semibold text-sm" style="color:#b8714a">₦89,000</span>
+          <button class="look-add-cart f-mono text-[.48rem] tracking-[.12em] uppercase px-3 py-1.5 transition-colors" style="background:#b8714a;color:#f8f4ee" data-id="p1" data-name="Oversized Graphic Tee" data-price="89000" data-label="Streetwear" onmouseover="this.style.background='#cc8a65'" onmouseout="this.style.background='#b8714a'">+ Bag</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ASYMMETRIC GRID 01 ═══════════════ -->
+<div class="grid gap-[3px] mb-[3px]" style="grid-template-columns:1.2fr 0.8fr">
+  <div class="rv-scale look-card" style="aspect-ratio:3/4">
+    <div class="img-slot" style="width:100%;height:100%">
+      <img src="./images/img_4.jpg" alt="Look 02 — Puffer Bomber" />
+      <div class="slot-label"><span class="f-mono text-[.4rem]">Look 02</span></div>
+    </div>
+    <div class="overlay"></div>
+    <div class="card-meta">
+      <p class="f-mono text-[.48rem] tracking-[.22em] uppercase mb-1.5" style="color:#b8714a">Look 02 · Paris</p>
+      <h4 class="f-serif font-semibold mb-3" style="font-size:1.4rem;color:#f8f4ee">Puffer Bomber Jacket</h4>
+      <div class="flex items-center justify-between">
+        <span class="f-serif font-semibold" style="font-size:1.05rem;color:#f8f4ee">₦145,000</span>
+        <button class="look-add-cart f-mono text-[.5rem] tracking-[.14em] uppercase px-5 py-2.5 transition-colors" style="background:#b8714a;color:#f8f4ee" data-id="p2" data-name="Puffer Bomber Jacket" data-price="145000" data-label="Urban" onmouseover="this.style.background='#cc8a65'" onmouseout="this.style.background='#b8714a'">Add to Bag</button>
+      </div>
+    </div>
+  </div>
+  <div class="flex flex-col gap-[3px]">
+    <div class="rv-scale rv-d2 look-card flex-1" style="min-height:200px">
+      <div class="img-slot" style="width:100%;height:100%">
+        <img src="./images/img_69.jpg" alt="Look 03 — Cargo Jogger" />
+        <div class="slot-label"><span class="f-mono text-[.4rem]">Look 03</span></div>
+      </div>
+      <div class="overlay"></div>
+      <div class="card-meta">
+        <p class="f-mono text-[.46rem] tracking-[.2em] uppercase mb-1" style="color:#b8714a">Look 03</p>
+        <h4 class="f-serif font-semibold mb-2" style="font-size:1.15rem;color:#f8f4ee">Cargo Jogger Pants</h4>
+        <div class="flex items-center justify-between">
+          <span class="f-serif font-semibold text-sm" style="color:#f8f4ee">₦62,000</span>
+          <button class="look-add-cart f-mono text-[.46rem] tracking-[.12em] uppercase px-4 py-2 transition-colors" style="background:#b8714a;color:#f8f4ee" data-id="p3" data-name="Cargo Jogger Pants" data-price="62000" data-label="Streetwear" onmouseover="this.style.background='#cc8a65'" onmouseout="this.style.background='#b8714a'">+ Bag</button>
+        </div>
+      </div>
+    </div>
+    <div class="rv-scale rv-d3 flex flex-col justify-center px-8 py-10 flex-1" style="background:linear-gradient(145deg,#140f0c,#1c1612);min-height:180px">
+      <p class="f-mono text-[.46rem] tracking-[.28em] uppercase mb-3" style="color:rgba(184,113,74,.6)">On Texture</p>
+      <p class="f-serif italic font-light leading-[1.75]" style="font-size:1.1rem;color:rgba(248,244,238,.5)">"The way fabric falls is the beginning of the story."</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CHAPTER DIVIDER ═══════════════ -->
+<div class="chapter-divider py-16 rv">
+  <div class="chapter-line"></div>
+  <div class="text-center flex-shrink-0">
+    <p class="f-mono text-[.5rem] tracking-[.34em] uppercase" style="color:rgba(184,113,74,.6)">Chapter II</p>
+    <p class="f-serif font-light mt-1" style="font-size:1.6rem;color:rgba(248,244,238,.3)">Somewhere on the Coast</p>
+  </div>
+  <div class="chapter-line"></div>
+</div>
+
+<!-- ═══════════════ LOOK 04 ═══════════════ -->
+<div class="rv-scale" style="margin-bottom:3px">
+  <div class="grid md:grid-cols-2" style="min-height:600px">
+    <div class="look-card" style="min-height:500px">
+      <div class="img-slot" style="width:100%;height:100%;min-height:500px">
+        <img src="./images/img_7.jpg" alt="Look 04 — Washed Denim Hoodie" />
+        <div class="slot-label"><span class="f-mono text-[.4rem]">Look 04</span></div>
+      </div>
+      <div class="overlay"></div>
+      <div class="card-meta">
+        <p class="f-mono text-[.46rem] tracking-[.22em] uppercase mb-1" style="color:#b8714a">Look 04 · Côte d'Ivoire</p>
+        <h4 class="f-serif font-semibold mb-2" style="font-size:1.4rem;color:#f8f4ee">Washed Denim Hoodie</h4>
+        <div class="flex items-center justify-between">
+          <span class="f-serif font-semibold" style="color:#f8f4ee">₦175,000</span>
+          <button class="look-add-cart f-mono text-[.5rem] tracking-[.14em] uppercase px-5 py-2.5" style="background:#b8714a;color:#f8f4ee" data-id="p5" data-name="Washed Denim Hoodie" data-price="175000" data-label="Streetwear" onmouseover="this.style.background='#cc8a65'" onmouseout="this.style.background='#b8714a'">Add to Bag</button>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-col justify-center px-10 py-16 md:px-16" style="background:linear-gradient(145deg,#100d0b,#1a1410)">
+      <p class="f-mono text-[.5rem] tracking-[.34em] uppercase mb-5" style="color:#b8714a">On Location · Côte d'Ivoire</p>
+      <h3 class="f-serif font-semibold leading-[.92] mb-7" style="font-size:clamp(2.2rem,5vw,4rem);color:#f8f4ee">
+        Where the<br>Ocean<br><em class="font-light" style="color:#b8714a">Teaches</em>
+      </h3>
+      <p class="f-sans font-light leading-[2] mb-8 max-w-sm" style="font-size:.88rem;color:rgba(248,244,238,.38)">
+        We chose the coast because water never compromises. It finds its way. Our garments were designed with the same philosophy — persistent, fluid, quietly powerful.
+      </p>
+      <div class="flex gap-6">
+        <div style="border-top:1px solid rgba(184,113,74,.3);padding-top:1.2rem">
+          <p class="f-serif font-bold" style="font-size:2.4rem;color:#b8714a;line-height:1">48h</p>
+          <p class="f-mono text-[.44rem] tracking-[.14em] uppercase mt-1" style="color:rgba(248,244,238,.2)">On Location</p>
+        </div>
+        <div style="border-top:1px solid rgba(184,113,74,.3);padding-top:1.2rem">
+          <p class="f-serif font-bold" style="font-size:2.4rem;color:#b8714a;line-height:1">6</p>
+          <p class="f-mono text-[.44rem] tracking-[.14em] uppercase mt-1" style="color:rgba(248,244,238,.2)">Looks Shot</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ HORIZONTAL FILM STRIP ═══════════════ -->
+<div class="py-24 overflow-hidden rv" style="background:linear-gradient(160deg,#0a0806,#140e0b)">
+  <div class="px-6 md:px-16 mb-8 flex items-center justify-between">
+    <div>
+      <p class="f-mono text-[.5rem] tracking-[.32em] uppercase mb-2" style="color:#b8714a">Stills · SS 2026</p>
+      <h3 class="f-serif font-semibold" style="font-size:clamp(1.8rem,4vw,3rem);color:#f8f4ee">From the <em class="font-light" style="color:#b8714a">Archive</em></h3>
+    </div>
+    <div class="flex gap-3">
+      <button id="strip-prev" class="w-10 h-10 flex items-center justify-center border transition-colors" style="border-color:rgba(248,244,238,.12);color:rgba(248,244,238,.4)" onmouseover="this.style.borderColor='#b8714a';this.style.color='#b8714a'" onmouseout="this.style.borderColor='rgba(248,244,238,.12)';this.style.color='rgba(248,244,238,.4)'">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button id="strip-next" class="w-10 h-10 flex items-center justify-center border transition-colors" style="border-color:rgba(248,244,238,.12);color:rgba(248,244,244,.4)" onmouseover="this.style.borderColor='#b8714a';this.style.color='#b8714a'" onmouseout="this.style.borderColor='rgba(248,244,238,.12)';this.style.color='rgba(248,244,238,.4)'">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="hscroll-wrap px-6 md:px-16">
+    <div id="hscroll-track" class="hscroll-track gap-3">
+      <div class="hscroll-item film-frame" style="width:min(280px,72vw)">
+        <div class="img-slot" style="aspect-ratio:2/3"><img src="./images/img_8.jpg" alt="Still 01" /><div class="slot-label"><span class="f-mono text-[.4rem]">Still 01</span></div></div>
+        <div class="absolute bottom-0 left-0 right-0 p-4 z-10" style="background:linear-gradient(to top,rgba(10,8,6,.9),transparent)"><p class="f-mono text-[.44rem] tracking-[.16em] uppercase" style="color:rgba(248,244,238,.3)">Tech Fleece · Urban</p><p class="f-serif font-semibold text-sm mt-0.5" style="color:#f8f4ee">₦78,000</p></div>
+      </div>
+      <div class="hscroll-item film-frame" style="width:min(280px,72vw)">
+        <div class="img-slot" style="aspect-ratio:2/3"><img src="./images/img_9.jpg" alt="Still 02" /><div class="slot-label"><span class="f-mono text-[.4rem]">Still 02</span></div></div>
+        <div class="absolute bottom-0 left-0 right-0 p-4 z-10" style="background:linear-gradient(to top,rgba(10,8,6,.9),transparent)"><p class="f-mono text-[.44rem] tracking-[.16em] uppercase" style="color:rgba(248,244,238,.3)">Chain Necklace · Accss.</p><p class="f-serif font-semibold text-sm mt-0.5" style="color:#f8f4ee">₦24,500</p></div>
+      </div>
+      <div class="hscroll-item film-frame" style="width:min(280px,72vw)">
+        <div class="img-slot" style="aspect-ratio:2/3"><img src="./images/img_10.jpg" alt="Still 03" /><div class="slot-label"><span class="f-mono text-[.4rem]">Still 03</span></div></div>
+        <div class="absolute bottom-0 left-0 right-0 p-4 z-10" style="background:linear-gradient(to top,rgba(10,8,6,.9),transparent)"><p class="f-mono text-[.44rem] tracking-[.16em] uppercase" style="color:rgba(248,244,238,.3)">Windbreaker · Urban</p><p class="f-serif font-semibold text-sm mt-0.5" style="color:#f8f4ee">₦54,000</p></div>
+      </div>
+      <div class="hscroll-item film-frame" style="width:min(280px,72vw)">
+        <div class="img-slot" style="aspect-ratio:2/3"><img src="./images/img_11.jpg" alt="Still 04" /><div class="slot-label"><span class="f-mono text-[.4rem]">Still 04</span></div></div>
+        <div class="absolute bottom-0 left-0 right-0 p-4 z-10" style="background:linear-gradient(to top,rgba(10,8,6,.9),transparent)"><p class="f-mono text-[.44rem] tracking-[.16em] uppercase" style="color:rgba(248,244,238,.3)">Urban Fit · Lagos</p><p class="f-serif font-semibold text-sm mt-0.5" style="color:#f8f4ee">View Look →</p></div>
+      </div>
+      <div class="hscroll-item film-frame" style="width:min(280px,72vw)">
+        <div class="img-slot" style="aspect-ratio:2/3"><img src="./images/img_12.jpg" alt="Still 05" /><div class="slot-label"><span class="f-mono text-[.4rem]">Still 05</span></div></div>
+        <div class="absolute bottom-0 left-0 right-0 p-4 z-10" style="background:linear-gradient(to top,rgba(10,8,6,.9),transparent)"><p class="f-mono text-[.44rem] tracking-[.16em] uppercase" style="color:rgba(248,244,238,.3)">Tops & Tees</p><p class="f-serif font-semibold text-sm mt-0.5" style="color:#f8f4ee">View Look →</p></div>
+      </div>
+      <div class="hscroll-item film-frame" style="width:min(280px,72vw)">
+        <div class="img-slot" style="aspect-ratio:2/3"><img src="./images/img_13.jpg" alt="Still 06" /><div class="slot-label"><span class="f-mono text-[.4rem]">Still 06</span></div></div>
+        <div class="absolute bottom-0 left-0 right-0 p-4 z-10" style="background:linear-gradient(to top,rgba(10,8,6,.9),transparent)"><p class="f-mono text-[.44rem] tracking-[.16em] uppercase" style="color:rgba(248,244,238,.3)">Accessories</p><p class="f-serif font-semibold text-sm mt-0.5" style="color:#f8f4ee">₦58,000</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="flex justify-center gap-2 mt-8" id="strip-dots">
+    <div class="page-dot active"></div><div class="page-dot"></div><div class="page-dot"></div>
+    <div class="page-dot"></div><div class="page-dot"></div><div class="page-dot"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ CHAPTER DIVIDER II ═══════════════ -->
+<div class="chapter-divider py-16 rv">
+  <div class="chapter-line"></div>
+  <div class="text-center flex-shrink-0">
+    <p class="f-mono text-[.5rem] tracking-[.34em] uppercase" style="color:rgba(184,113,74,.6)">Chapter III</p>
+    <p class="f-serif font-light mt-1" style="font-size:1.6rem;color:rgba(248,244,238,.3)">Paris, Dusk</p>
+  </div>
+  <div class="chapter-line"></div>
+</div>
+
+<!-- ═══════════════ LOOK 05 ═══════════════ -->
+<div class="relative rv-scale" style="margin-bottom:3px">
+  <div class="relative overflow-hidden" style="height:100svh;min-height:600px">
+    <div class="img-slot" style="position:absolute;inset:0">
+      <img src="./images/img_2.jpg" alt="Look 05 — Streetwear" style="width:100%;height:100%;object-fit:cover" />
+      <div class="slot-label"><svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span class="f-mono text-[.42rem] tracking-[.1em]">Full bleed editorial</span></div>
+    </div>
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(13,11,9,.9) 100%),linear-gradient(to left,rgba(13,11,9,.4) 0%,transparent 50%)"></div>
+    <div class="look-num" style="top:2rem;left:3rem;opacity:.06">05</div>
+    <div class="absolute z-10 right-8 md:right-16 top-1/2 -translate-y-1/2 text-right max-w-xs hidden md:block">
+      <p class="f-mono text-[.44rem] tracking-[.28em] uppercase mb-3" style="color:rgba(184,113,74,.5)">Paris · Golden Hour</p>
+      <p class="f-serif italic font-light leading-[1.75]" style="font-size:1.25rem;color:rgba(248,244,238,.45)">"Luxury is not what you wear. It is how deliberately you chose it."</p>
+    </div>
+    <div class="absolute z-10 px-8 md:px-16" style="bottom:3.5rem">
+      <p class="f-mono text-[.48rem] tracking-[.26em] uppercase mb-2" style="color:#b8714a">Look 05 · Paris</p>
+      <h3 class="f-serif font-semibold mb-5" style="font-size:clamp(2rem,5vw,3.5rem);color:#f8f4ee">The <em class="font-light" style="color:#b8714a">Evening Edit</em></h3>
+      <a href="collections.html" class="inline-flex items-center gap-4 f-mono text-[.58rem] tracking-[.2em] uppercase transition-colors" style="color:rgba(248,244,238,.4)" onmouseover="this.style.color='#b8714a'" onmouseout="this.style.color='rgba(248,244,238,.4)'">
+        Shop This Look
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ 3-UP DETAIL GRID ═══════════════ -->
+<div class="grid grid-cols-3 gap-[3px] mb-[3px] rv">
+  <div class="look-card" style="aspect-ratio:3/4">
+    <div class="img-slot" style="width:100%;height:100%"><img src="./images/img_64.jpg" alt="Utility Crossbody Bag" /><div class="slot-label"><span class="f-mono text-[.4rem]">Accessory</span></div></div>
+    <div class="overlay"></div>
+    <div class="card-meta">
+      <p class="f-mono text-[.44rem] tracking-[.18em] uppercase mb-1" style="color:#b8714a">Accessories</p>
+      <h4 class="f-serif font-semibold mb-2" style="font-size:1.05rem;color:#f8f4ee">Utility Crossbody</h4>
+      <button class="look-add-cart f-mono text-[.44rem] tracking-[.12em] uppercase px-4 py-2 transition-colors" style="background:#b8714a;color:#f8f4ee" data-id="p4" data-name="Utility Crossbody Bag" data-price="58000" data-label="Accessories" onmouseover="this.style.background='#cc8a65'" onmouseout="this.style.background='#b8714a'">₦58,000 · Add</button>
+    </div>
+  </div>
+  <div class="look-card" style="aspect-ratio:3/4">
+    <div class="img-slot" style="width:100%;height:100%"><img src="./images/img_65.jpg" alt="Look detail" /><div class="slot-label"><span class="f-mono text-[.4rem]">Detail</span></div></div>
+    <div class="overlay"></div>
+    <div class="card-meta">
+      <p class="f-mono text-[.44rem] tracking-[.18em] uppercase mb-1" style="color:#b8714a">Look Detail</p>
+      <h4 class="f-serif font-semibold" style="font-size:1.05rem;color:#f8f4ee">Tailoring Close-Up</h4>
+    </div>
+  </div>
+  <div class="look-card" style="aspect-ratio:3/4">
+    <div class="img-slot" style="width:100%;height:100%"><img src="./images/img_66.jpg" alt="The collection" /><div class="slot-label"><span class="f-mono text-[.4rem]">Look 07</span></div></div>
+    <div class="overlay"></div>
+    <div class="card-meta">
+      <p class="f-mono text-[.44rem] tracking-[.18em] uppercase mb-1" style="color:#b8714a">Look 07 · Lagos</p>
+      <h4 class="f-serif font-semibold" style="font-size:1.05rem;color:#f8f4ee">Evening Silhouette</h4>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CREATIVE DIRECTOR NOTE ═══════════════ -->
+<section class="py-28 px-6 md:px-16 rv" style="background:linear-gradient(155deg,#0e0c0a,#1a1410)">
+  <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-[auto_1fr] gap-12 md:gap-20 items-start">
+    <div class="md:w-56 shrink-0">
+      <div class="img-slot" style="aspect-ratio:3/4;width:100%">
+        <img src="./images/img_70.jpg" alt="Creative Director" style="filter:grayscale(30%) sepia(20%)" />
+        <div class="slot-label"><span class="f-mono text-[.4rem]">Portrait</span></div>
+      </div>
+      <div class="mt-4">
+        <p class="f-serif font-semibold" style="font-size:1.1rem;color:#f8f4ee">Caleb Anyacho</p>
+        <p class="f-mono text-[.46rem] tracking-[.18em] uppercase mt-1" style="color:rgba(184,113,74,.7)">Creative Director</p>
+      </div>
+    </div>
+    <div>
+      <p class="f-mono text-[.5rem] tracking-[.34em] uppercase mb-6" style="color:#b8714a">A Note from the Director</p>
+      <p class="f-serif italic font-light leading-[1.8] mb-6" style="font-size:clamp(1.3rem,3vw,1.9rem);color:rgba(248,244,238,.75)">
+        "This season I wanted to strip everything back to the essential question: what does a garment do for the person inside it?
+      </p>
+      <p class="f-serif italic font-light leading-[1.8] mb-8" style="font-size:clamp(1.3rem,3vw,1.9rem);color:rgba(248,244,238,.75)">
+        Not what it signals to others — but how it transforms the wearer's relationship with themselves. VELOUR SS 2026 is an answer."
+      </p>
+      <div style="width:48px;height:1px;background:rgba(184,113,74,.4);margin-bottom:1.5rem"></div>
+      <p class="f-sans font-light leading-[1.95]" style="font-size:.88rem;color:rgba(248,244,238,.35)">
+        The collection draws from Yoruba spatial philosophy — the concept of <em style="color:rgba(248,244,238,.55)">Àyà</em>, the chest as seat of inner knowing — and European couture technique. Every piece is cut to hold space, not fill it.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TICKER 2 ═══════════════ -->
+<div class="overflow-hidden py-3" style="background:rgba(13,11,9,.95);border-top:1px solid rgba(184,113,74,.08);border-bottom:1px solid rgba(184,113,74,.08)">
+  <div class="flex w-max ticker-track-rev">
+    <span class="f-mono text-[.5rem] tracking-[.28em] uppercase px-12 flex items-center gap-3" style="color:rgba(248,244,238,.15)"><span style="color:#b8714a">◆</span>Couture Tailoring</span>
+    <span class="f-mono text-[.5rem] tracking-[.28em] uppercase px-12 flex items-center gap-3" style="color:rgba(248,244,238,.15)"><span style="color:#b8714a">◆</span>Deadstock Silk</span>
+    <span class="f-mono text-[.5rem] tracking-[.28em] uppercase px-12 flex items-center gap-3" style="color:rgba(248,244,238,.15)"><span style="color:#b8714a">◆</span>Organic Cotton</span>
+    <span class="f-mono text-[.5rem] tracking-[.28em] uppercase px-12 flex items-center gap-3" style="color:rgba(248,244,238,.15)"><span style="color:#b8714a">◆</span>Made in Lagos</span>
+    <span class="f-mono text-[.5rem] tracking-[.28em] uppercase px-12 flex items-center gap-3" style="color:rgba(248,244,238,.15)"><span style="color:#b8714a">◆</span>Hand-Finished</span>
+    <span class="f-mono text-[.5rem] tracking-[.28em] uppercase px-12 flex items-center gap-3" style="color:rgba(248,244,238,.15)"><span style="color:#b8714a">◆</span>Couture Tailoring</span>
+    <span class="f-mono text-[.5rem] tracking-[.28em] uppercase px-12 flex items-center gap-3" style="color:rgba(248,244,238,.15)"><span style="color:#b8714a">◆</span>Deadstock Silk</span>
+    <span class="f-mono text-[.5rem] tracking-[.28em] uppercase px-12 flex items-center gap-3" style="color:rgba(248,244,238,.15)"><span style="color:#b8714a">◆</span>Organic Cotton</span>
+    <span class="f-mono text-[.5rem] tracking-[.28em] uppercase px-12 flex items-center gap-3" style="color:rgba(248,244,238,.15)"><span style="color:#b8714a">◆</span>Made in Lagos</span>
+    <span class="f-mono text-[.5rem] tracking-[.28em] uppercase px-12 flex items-center gap-3" style="color:rgba(248,244,238,.15)"><span style="color:#b8714a">◆</span>Hand-Finished</span>
+  </div>
+</div>
+
+<!-- ═══════════════ FULL SHOP CTA ═══════════════ -->
+<section class="relative py-36 px-6 md:px-16 text-center overflow-hidden rv" style="background:linear-gradient(148deg,#100b07 0%,#1e1209 100%)">
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 50% 50%,rgba(184,113,74,.1) 0%,transparent 60%)"></div>
+  <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 f-serif font-bold select-none pointer-events-none" style="font-size:35vw;line-height:1;color:rgba(248,244,238,.018)">"</div>
+  <div class="relative z-10">
+    <p class="f-mono text-[.5rem] tracking-[.38em] uppercase mb-5" style="color:rgba(184,113,74,.6)">The Full Collection</p>
+    <h2 class="f-serif font-semibold leading-[.9] mb-8" style="font-size:clamp(3.5rem,10vw,8rem);color:#f8f4ee">
+      Wear the<br><em class="font-light" style="color:#b8714a">Story</em>
+    </h2>
+    <p class="f-sans font-light leading-[2] max-w-md mx-auto mb-12" style="font-size:.9rem;color:rgba(248,244,238,.35)">
+      Every piece from SS 2026 is now available. Limited quantities — each garment made to order in our Lagos atelier.
+    </p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="collections.html" class="f-mono text-[.64rem] tracking-[.24em] uppercase px-14 py-5 transition-all inline-block hover:-translate-y-0.5" style="background:#b8714a;color:#f8f4ee" onmouseover="this.style.background='#cc8a65';this.style.boxShadow='0 16px 40px rgba(184,113,74,.35)'" onmouseout="this.style.background='#b8714a';this.style.boxShadow='none'">Shop the Collection</a>
+      <a href="index.html" class="f-mono text-[.64rem] tracking-[.24em] uppercase px-12 py-5 transition-colors inline-block" style="border:1px solid rgba(248,244,238,.15);color:rgba(248,244,238,.45)" onmouseover="this.style.borderColor='#b8714a';this.style.color='#b8714a'" onmouseout="this.style.borderColor='rgba(248,244,238,.15)';this.style.color='rgba(248,244,238,.45)'">Back to Home</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer style="background:#060504;color:rgba(248,244,238,.28)" class="px-6 md:px-12 pt-16 pb-10">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-14">
+    <div>
+      <div class="f-mono font-bold tracking-[.28em] mb-5" style="font-size:1.5rem;color:#f8f4ee">VELOUR</div>
+      <p class="f-sans font-light leading-[1.9] max-w-[240px] mb-7" style="font-size:.82rem">For women who dress with intention. Crafted in Lagos, worn worldwide.</p>
+      <div class="flex gap-2">
+        <a href="#" class="w-8 h-8 flex items-center justify-center border transition-colors" style="border-color:rgba(248,244,238,.08);color:rgba(248,244,238,.2)" onmouseover="this.style.borderColor='#b8714a';this.style.color='#b8714a'" onmouseout="this.style.borderColor='rgba(248,244,238,.08)';this.style.color='rgba(248,244,238,.2)'"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5ZM12 7a5 5 0 1 1 0 10A5 5 0 0 1 12 7Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.25-.75a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Z"/></svg></a>
+        <a href="#" class="w-8 h-8 flex items-center justify-center border transition-colors" style="border-color:rgba(248,244,238,.08);color:rgba(248,244,238,.2)" onmouseover="this.style.borderColor='#b8714a';this.style.color='#b8714a'" onmouseout="this.style.borderColor='rgba(248,244,238,.08)';this.style.color='rgba(248,244,238,.2)'"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26L22.5 21.75h-6.75l-5.29-6.93-6.06 6.93H1.09l7.73-8.84L1.5 2.25h6.92l4.78 6.23 5.044-6.23z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <p class="f-mono text-[.54rem] tracking-[.22em] uppercase mb-5" style="color:#f8f4ee">Lookbook</p>
+      <ul class="space-y-3 list-none">
+        <li><a href="#look-01" class="f-sans font-light transition-colors" style="font-size:.82rem" onmouseover="this.style.color='#b8714a'" onmouseout="this.style.color=''">Look 01 — Lagos</a></li>
+        <li><a href="#" class="f-sans font-light transition-colors" style="font-size:.82rem" onmouseover="this.style.color='#b8714a'" onmouseout="this.style.color=''">Look 02 — Paris</a></li>
+        <li><a href="#" class="f-sans font-light transition-colors" style="font-size:.82rem" onmouseover="this.style.color='#b8714a'" onmouseout="this.style.color=''">Look 03 — Coastline</a></li>
+        <li><a href="collections.html" class="f-sans font-light transition-colors" style="font-size:.82rem" onmouseover="this.style.color='#b8714a'" onmouseout="this.style.color=''">Shop All Looks</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-mono text-[.54rem] tracking-[.22em] uppercase mb-5" style="color:#f8f4ee">Company</p>
+      <ul class="space-y-3 list-none">
+        <li><a href="index.html" class="f-sans font-light" style="font-size:.82rem" onmouseover="this.style.color='#b8714a'" onmouseout="this.style.color=''">Home</a></li>
+        <li><a href="collections.html" class="f-sans font-light" style="font-size:.82rem" onmouseover="this.style.color='#b8714a'" onmouseout="this.style.color=''">Collections</a></li>
+        <li><a href="journal.html" class="f-sans font-light" style="font-size:.82rem" onmouseover="this.style.color='#b8714a'" onmouseout="this.style.color=''">Journal</a></li>
+        <li><a href="contact.html" class="f-sans font-light" style="font-size:.82rem" onmouseover="this.style.color='#b8714a'" onmouseout="this.style.color=''">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-mono text-[.54rem] tracking-[.22em] uppercase mb-5" style="color:#f8f4ee">Newsletter</p>
+      <p class="f-sans font-light leading-[1.85] mb-5" style="font-size:.82rem">First access to new lookbooks &amp; arrivals.</p>
+      <div class="flex">
+        <input type="email" placeholder="your@email.com" class="flex-1 min-w-0 px-4 py-3 f-sans text-sm outline-none transition-colors" style="background:rgba(248,244,238,.05);border:1px solid rgba(248,244,238,.08);color:#f8f4ee;border-right:none" onfocus="this.style.borderColor='rgba(184,113,74,.4)'" onblur="this.style.borderColor='rgba(248,244,238,.08)'" />
+        <button class="shrink-0 f-mono text-[.52rem] tracking-[.14em] uppercase px-5 transition-colors" style="background:#b8714a;color:#f8f4ee" onmouseover="this.style.background='#cc8a65'" onmouseout="this.style.background='#b8714a'">Join</button>
+      </div>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto pt-7 flex flex-wrap items-center justify-between gap-4" style="border-top:1px solid rgba(248,244,238,.04)">
+    <p class="f-mono text-[.5rem] tracking-[.1em]" style="color:rgba(248,244,238,.14)">© 2026 VELOUR. All rights reserved. Lookbook Issue 04.</p>
+    <div class="flex gap-5">
+      <a href="#" class="f-mono text-[.5rem] tracking-[.08em] transition-colors" style="color:rgba(248,244,238,.14)" onmouseover="this.style.color='#b8714a'" onmouseout="this.style.color='rgba(248,244,238,.14)'">Privacy</a>
+      <a href="#" class="f-mono text-[.5rem] tracking-[.08em] transition-colors" style="color:rgba(248,244,238,.14)" onmouseover="this.style.color='#b8714a'" onmouseout="this.style.color='rgba(248,244,238,.14)'">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to top -->
+<button id="scroll-top" aria-label="Back to top" class="fixed bottom-7 right-7 z-30 w-10 h-10 flex items-center justify-center transition-colors" style="background:#b8714a;color:#f8f4ee" onmouseover="this.style.background='#0d0b09'" onmouseout="this.style.background='#b8714a'">
+  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 19V5m0 0-7 7m7-7 7 7"/></svg>
+</button>
+
+<!-- ═══════════════ SCRIPTS ═══════════════ -->
+<script>
+/* ── Custom cursor ── */
+const cursorDot = document.getElementById('cursor-dot');
+const cursorRing = document.getElementById('cursor-ring');
+let mx = -100, my = -100, rx = -100, ry = -100;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+;(function animCursor() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  cursorDot.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`;
+  cursorRing.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+  requestAnimationFrame(animCursor);
+})();
+
+/* ── Progress bar ── */
+const progressBar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.documentElement.scrollHeight - innerHeight);
+  progressBar.style.transform = `scaleX(${pct})`;
+});
+
+/* ── Scroll reveal ── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } });
+}, { threshold: 0.07 });
+document.querySelectorAll('.rv,.rv-left,.rv-scale').forEach(el => observer.observe(el));
+
+/* ── Scroll to top ── */
+const stb = document.getElementById('scroll-top');
+window.addEventListener('scroll', () => stb.classList.toggle('show', window.scrollY > 500));
+stb.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* ── Hero parallax ── */
+const heroImg = document.getElementById('look01-img');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (heroImg && y < innerHeight) heroImg.style.transform = `scale(1) translateY(${y * 0.18}px)`;
+});
+
+/* ── Film strip carousel ── */
+const track = document.getElementById('hscroll-track');
+const dots = document.querySelectorAll('#strip-dots .page-dot');
+const items = track?.querySelectorAll('.hscroll-item');
+let currentStrip = 0;
+function goStrip(i) {
+  if (!items || !items.length) return;
+  currentStrip = Math.max(0, Math.min(i, items.length - 1));
+  const item = items[currentStrip];
+  const gap = 12;
+  const offset = item.offsetLeft - (track.parentElement.offsetWidth / 2) + (item.offsetWidth / 2);
+  track.style.transform = `translateX(-${Math.max(0, offset)}px)`;
+  dots.forEach((d, idx) => d.classList.toggle('active', idx === currentStrip));
+}
+document.getElementById('strip-prev')?.addEventListener('click', () => goStrip(currentStrip - 1));
+document.getElementById('strip-next')?.addEventListener('click', () => goStrip(currentStrip + 1));
+dots.forEach((d, i) => d.addEventListener('click', () => goStrip(i)));
+
+/* ── Cart engine ── */
+const CART_KEY = 'velour_cart_v1';
+const Cart = {
+  get() { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; } },
+  save(items) { localStorage.setItem(CART_KEY, JSON.stringify(items)); },
+  add(product) {
+    const items = this.get();
+    const ex = items.find(i => i.id === product.id);
+    if (ex) ex.qty += 1; else items.push({ ...product, qty: 1 });
+    this.save(items); this.refresh(); this.flashOpen();
+  },
+  remove(id) { this.save(this.get().filter(i => i.id !== id)); this.refresh(); },
+  updateQty(id, delta) {
+    const items = this.get();
+    const item = items.find(i => i.id === id);
+    if (!item) return;
+    item.qty = Math.max(1, item.qty + delta);
+    this.save(items); this.refresh();
+  },
+  clear() { this.save([]); this.refresh(); },
+  total() { return this.get().reduce((s, i) => s + i.price * i.qty, 0); },
+  count() { return this.get().reduce((s, i) => s + i.qty, 0); },
+  fmt(n) { return '₦' + n.toLocaleString('en-NG'); },
+  refresh() {
+    const items = this.get();
+    const count = this.count();
+    const badge = document.getElementById('cart-badge');
+    const drawerCount = document.getElementById('cart-count-drawer');
+    if (badge) { badge.textContent = count; badge.classList.toggle('hidden', count === 0); }
+    if (drawerCount) drawerCount.textContent = `(${count})`;
+    const sub = document.getElementById('cart-subtotal');
+    if (sub) sub.textContent = this.fmt(this.total());
+    const list = document.getElementById('cart-items');
+    const empty = document.getElementById('cart-empty');
+    const footer = document.getElementById('cart-footer');
+    if (!list) return;
+    if (items.length === 0) {
+      list.innerHTML = '';
+      empty?.classList.remove('hidden');
+      footer?.classList.add('hidden');
+    } else {
+      empty?.classList.add('hidden');
+      footer?.classList.remove('hidden');
+      list.innerHTML = items.map(item => `
+        <div class="cart-item flex gap-4 py-5" data-id="${item.id}">
+          <div class="w-16 h-20 shrink-0 overflow-hidden" style="background:rgba(248,244,238,.06)">
+            ${item.img ? `<img src="${item.img}" class="w-full h-full object-cover" alt="${item.name}" />` : `<div class="w-full h-full flex items-center justify-center" style="color:rgba(248,244,238,.2)"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>`}
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="f-mono text-[.46rem] tracking-[.14em] uppercase mb-0.5" style="color:#b8714a">${item.label}</p>
+            <p class="f-serif font-semibold text-sm leading-tight mb-2" style="color:#f8f4ee">${item.name}</p>
+            <p class="f-serif font-semibold text-sm" style="color:#f8f4ee">${this.fmt(item.price)}</p>
+            <div class="flex items-center gap-3 mt-3">
+              <button onclick="Cart.updateQty('${item.id}',-1)" class="w-6 h-6 flex items-center justify-center text-sm transition-colors" style="border:1px solid rgba(248,244,238,.1);color:rgba(248,244,238,.4)">−</button>
+              <span class="f-mono text-[.7rem] w-4 text-center" style="color:#f8f4ee">${item.qty}</span>
+              <button onclick="Cart.updateQty('${item.id}',1)" class="w-6 h-6 flex items-center justify-center text-sm transition-colors" style="border:1px solid rgba(248,244,238,.1);color:rgba(248,244,238,.4)">+</button>
+              <button onclick="Cart.remove('${item.id}')" class="ml-auto transition-colors" style="color:rgba(248,244,238,.3)">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+  },
+  flashOpen() {
+    const badge = document.getElementById('cart-badge');
+    if (badge) {
+      badge.style.transform = 'scale(1.6)';
+      setTimeout(() => badge.style.transform = 'scale(1)', 220);
+    }
+    this.open();
+  },
+  open() {
+    document.getElementById('cart-drawer')?.classList.add('open');
+    document.getElementById('cart-overlay')?.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  },
+  close() {
+    document.getElementById('cart-drawer')?.classList.remove('open');
+    document.getElementById('cart-overlay')?.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+};
+
+const WISH_KEY = 'velour_wishlist_v1';
+const Wishlist = {
+  get() { try { return JSON.parse(localStorage.getItem(WISH_KEY)) || []; } catch { return []; } },
+  save(w) { localStorage.setItem(WISH_KEY, JSON.stringify(w)); },
+  showToast(msg) {
+    const t = document.getElementById('wish-toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(this._t);
+    this._t = setTimeout(() => t.classList.remove('show'), 2000);
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  Cart.refresh();
+
+  /* Cart buttons */
+  document.getElementById('cart-btn')?.addEventListener('click', () => Cart.open());
+  document.getElementById('close-cart')?.addEventListener('click', () => Cart.close());
+  document.getElementById('cart-overlay')?.addEventListener('click', () => Cart.close());
+  document.getElementById('clear-cart')?.addEventListener('click', () => { if (confirm('Clear your bag?')) Cart.clear(); });
+
+  /* Look add-to-cart */
+  document.querySelectorAll('.look-add-cart').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const product = {
+        id: btn.dataset.id,
+        name: btn.dataset.name,
+        price: parseInt(btn.dataset.price, 10),
+        label: btn.dataset.label || '',
+        img: btn.closest('.look-card, [style]')?.querySelector('img')?.getAttribute('src') || ''
+      };
+      const orig = btn.textContent;
+      btn.textContent = '✓ Added'; btn.disabled = true;
+      setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 1400);
+      Cart.add(product);
+    });
+  });
+
+  /* Search */
+  document.getElementById('search-btn')?.addEventListener('click', () => {
+    const bar = document.getElementById('search-bar');
+    bar.classList.toggle('open');
+    if (bar.classList.contains('open')) bar.querySelector('input')?.focus();
+  });
+
+  /* Mobile nav */
+  const mobNav = document.getElementById('mob-nav');
+  const mobOverlay = document.getElementById('mob-overlay');
+  const hamBtn = document.getElementById('ham-btn');
+
+  const openMob = () => {
+    mobNav.classList.add('open');
+    mobOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    hamBtn?.setAttribute('aria-expanded', 'true');
+    mobNav.querySelector('a')?.focus();
+  };
+  const closeMob = () => {
+    mobNav.classList.remove('open');
+    mobOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+    hamBtn?.setAttribute('aria-expanded', 'false');
+  };
+
+  hamBtn?.addEventListener('click', openMob);
+  document.getElementById('close-mob')?.addEventListener('click', closeMob);
+  mobOverlay?.addEventListener('click', closeMob);
+  mobNav?.querySelectorAll('a').forEach(l => l.addEventListener('click', closeMob));
+
+  /* Escape key */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (mobNav?.classList.contains('open')) closeMob();
+      Cart.close();
+    }
+  });
+});
+</script>
+</body>
+</html>

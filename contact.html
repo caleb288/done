@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — VELOUR</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@200;300;400;500&family=Syncopate:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style type="text/tailwindcss">
+    @theme {
+      --color-ink:      #0d0b09;
+      --color-ink-2:    #1c1814;
+      --color-ink-3:    #2e2820;
+      --color-cream:    #f8f4ee;
+      --color-cream-2:  #ede7dc;
+      --color-cream-3:  #e0d6c8;
+      --color-tawny:    #b8714a;
+      --color-tawny-2:  #cc8a65;
+      --color-dust:     #8a8078;
+      --color-dust-2:   #b0a898;
+      --font-serif:  'Cormorant Garamond', Georgia, serif;
+      --font-sans:   'DM Sans', sans-serif;
+      --font-mono:   'Syncopate', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; }
+    body { font-family: var(--font-sans); background: var(--color-cream); color: var(--color-ink); overflow-x: hidden; }
+    .f-serif { font-family: var(--font-serif); }
+    .f-sans  { font-family: var(--font-sans); }
+    .f-mono  { font-family: var(--font-mono); }
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--color-ink); }
+    ::-webkit-scrollbar-thumb { background: var(--color-tawny); }
+  </style>
+
+  <style>
+    /* ─── Progress bar ───────────────────── */
+    #progress-bar {
+      position: fixed; top: 0; left: 0; height: 2px;
+      background: linear-gradient(to right, #b8714a, #cc8a65);
+      z-index: 200; transform-origin: left; transform: scaleX(0);
+      transition: transform .05s linear;
+    }
+
+    /* ─── Nav underline ──────────────────── */
+    .nav-item { position: relative; }
+    .nav-item::after {
+      content: ''; position: absolute;
+      left: 50%; right: 50%; bottom: -3px;
+      height: 1px; background: #b8714a;
+      transition: left .22s, right .22s;
+    }
+    .nav-item:hover::after { left: 0; right: 0; }
+
+    /* ─── Navbar ─────────────────────────── */
+    #main-nav { height: 60px; }
+    @media (min-width: 1024px) { #main-nav { height: 68px; } }
+    #nav-logo { position: absolute; left: 50%; transform: translateX(-50%); }
+    @media (min-width: 1024px) { #nav-logo { position: static; transform: none; } }
+
+    /* ─── Search bar ─────────────────────── */
+    #search-bar { max-height: 0; overflow: hidden; transition: max-height .32s ease; }
+    #search-bar.open { max-height: 70px; }
+
+    /* ─── Mobile nav ─────────────────────── */
+    #mob-nav {
+      position: fixed; top: 0; left: 0; height: 100%; width: min(290px, 82vw);
+      background: #f8f4ee; z-index: 46; display: flex; flex-direction: column;
+      box-shadow: 4px 0 32px rgba(0,0,0,.18);
+      transform: translateX(-100%); transition: transform .4s cubic-bezier(.4,0,.2,1);
+      overflow-y: auto;
+    }
+    #mob-nav.open { transform: translateX(0); }
+    #mob-overlay { opacity: 0; pointer-events: none; transition: opacity .28s; }
+    #mob-overlay.open { opacity: 1; pointer-events: all; }
+    .mob-nav-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid rgba(13,11,9,.06); flex-shrink: 0; }
+    .mob-nav-body { flex: 1; padding: 8px 0; overflow-y: auto; }
+    .mob-nav-footer { padding: 20px 24px; border-top: 1px solid rgba(13,11,9,.06); flex-shrink: 0; }
+    .mob-link { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; font-family: 'DM Sans', sans-serif; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(13,11,9,.5); transition: color .2s, background .2s; border-bottom: 1px solid rgba(13,11,9,.05); }
+    .mob-link:hover, .mob-link:active { color: #b8714a; background: rgba(184,113,74,.04); }
+    .mob-link.active { color: #b8714a; }
+    .mob-link-arrow { opacity: .2; font-size: 14px; transition: opacity .2s, transform .2s; }
+    .mob-link:hover .mob-link-arrow { opacity: .7; transform: translateX(3px); }
+
+    /* ─── Cart drawer ────────────────────── */
+    #cart-drawer { transform: translateX(100%); transition: transform .42s cubic-bezier(.4,0,.2,1); }
+    #cart-drawer.open { transform: translateX(0); }
+    #cart-overlay { opacity: 0; pointer-events: none; transition: opacity .3s; }
+    #cart-overlay.open { opacity: 1; pointer-events: all; }
+    .cart-item + .cart-item { border-top: 1px solid rgba(0,0,0,.06); }
+
+    /* ─── Topbar phone ───────────────────── */
+    @media (max-width: 380px) { .topbar-phone { display: none; } }
+
+    /* ─── Scroll top ─────────────────────── */
+    #scroll-top { opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .28s, transform .28s; }
+    #scroll-top.show { opacity: 1; pointer-events: all; transform: translateY(0); }
+
+    /* ─── Grain ──────────────────────────── */
+    .grain {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: .04; z-index: 1;
+    }
+
+    /* ─── Reveal ─────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .72s cubic-bezier(.16,1,.3,1), transform .72s cubic-bezier(.16,1,.3,1); }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal-d1 { transition-delay: .08s; }
+    .reveal-d2 { transition-delay: .16s; }
+    .reveal-d3 { transition-delay: .24s; }
+    .reveal-d4 { transition-delay: .32s; }
+    .reveal-d5 { transition-delay: .40s; }
+
+    /* ─── Hero animations ────────────────── */
+    @keyframes slideIn { from { opacity:0; transform:translateY(50px) skewY(1.5deg); } to { opacity:1; transform:none; } }
+    .h1 { animation: slideIn .9s cubic-bezier(.16,1,.3,1) .15s both; }
+    .h2 { animation: slideIn .9s cubic-bezier(.16,1,.3,1) .3s both; }
+    .h3 { animation: slideIn .9s cubic-bezier(.16,1,.3,1) .45s both; }
+    .h4 { animation: slideIn .9s cubic-bezier(.16,1,.3,1) .6s both; }
+
+    /* ─── Ticker ─────────────────────────── */
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .ticker-track { animation: ticker 40s linear infinite; }
+
+    /* ─── Form fields ────────────────────── */
+    .form-field {
+      position: relative;
+      margin-bottom: 0;
+    }
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(13,11,9,.15);
+      padding: 1rem 0 .75rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      font-weight: 300;
+      color: #0d0b09;
+      outline: none;
+      transition: border-color .25s;
+      -webkit-appearance: none;
+      border-radius: 0;
+    }
+    .form-field textarea {
+      resize: none;
+      min-height: 120px;
+      line-height: 1.8;
+    }
+    .form-field select {
+      cursor: pointer;
+    }
+    .form-field label {
+      position: absolute;
+      top: 1rem;
+      left: 0;
+      font-family: 'Syncopate', sans-serif;
+      font-size: .46rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(13,11,9,.35);
+      transition: top .22s cubic-bezier(.16,1,.3,1), font-size .22s, color .22s;
+      pointer-events: none;
+    }
+    .form-field input:focus ~ label,
+    .form-field input:not(:placeholder-shown) ~ label,
+    .form-field textarea:focus ~ label,
+    .form-field textarea:not(:placeholder-shown) ~ label,
+    .form-field select:focus ~ label,
+    .form-field.has-value ~ label,
+    .form-field input:focus + label,
+    .form-field input:not(:placeholder-shown) + label,
+    .form-field textarea:focus + label,
+    .form-field textarea:not(:placeholder-shown) + label,
+    .form-field select.selected + label {
+      top: -.6rem;
+      font-size: .42rem;
+      color: #b8714a;
+    }
+    .form-label-top {
+      display: block;
+      font-family: 'Syncopate', sans-serif;
+      font-size: .46rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(13,11,9,.35);
+      margin-bottom: .6rem;
+      transition: color .22s;
+    }
+    .form-field input:focus,
+    .form-field textarea:focus,
+    .form-field select:focus {
+      border-color: #b8714a;
+    }
+    .form-field .field-line {
+      position: absolute;
+      bottom: 0; left: 0;
+      height: 1px; width: 0;
+      background: #b8714a;
+      transition: width .35s cubic-bezier(.16,1,.3,1);
+    }
+    .form-field input:focus ~ .field-line,
+    .form-field textarea:focus ~ .field-line,
+    .form-field select:focus ~ .field-line {
+      width: 100%;
+    }
+
+    /* ─── Contact card ───────────────────── */
+    .contact-card {
+      border: 1px solid rgba(13,11,9,.08);
+      padding: 2rem 1.75rem;
+      transition: border-color .28s, box-shadow .28s, transform .28s;
+      cursor: default;
+    }
+    .contact-card:hover {
+      border-color: rgba(184,113,74,.4);
+      box-shadow: 0 12px 40px rgba(184,113,74,.08);
+      transform: translateY(-3px);
+    }
+    .contact-card .icon-wrap {
+      width: 48px; height: 48px;
+      border: 1px solid rgba(184,113,74,.3);
+      display: flex; align-items: center; justify-content: center;
+      color: #b8714a;
+      margin-bottom: 1.25rem;
+      transition: background .28s, border-color .28s;
+    }
+    .contact-card:hover .icon-wrap {
+      background: #b8714a;
+      color: #f8f4ee;
+      border-color: #b8714a;
+    }
+
+    /* ─── FAQ accordion ──────────────────── */
+    .faq-item { border-bottom: 1px solid rgba(13,11,9,.08); }
+    .faq-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 0;
+      background: none; border: none; cursor: pointer; text-align: left;
+    }
+    .faq-body {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height .4s cubic-bezier(.16,1,.3,1);
+    }
+    .faq-body.open { max-height: 400px; }
+    .faq-icon { flex-shrink: 0; transition: transform .28s cubic-bezier(.16,1,.3,1); }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    /* ─── Dropdown arrow ─────────────────── */
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: '';
+      position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+      width: 8px; height: 8px;
+      border-right: 1px solid #8a8078;
+      border-bottom: 1px solid #8a8078;
+      transform: translateY(-65%) rotate(45deg);
+      pointer-events: none;
+    }
+
+    /* ─── Submit button states ───────────── */
+    #submit-btn { transition: background .3s, transform .15s, box-shadow .3s; }
+    #submit-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(184,113,74,.3); }
+    #submit-btn:active { transform: translateY(0); }
+    #submit-btn.loading { pointer-events: none; }
+    #submit-btn.success { background: #2a7a4a !important; }
+
+    /* ─── Map placeholder ────────────────── */
+    .map-slot {
+      background: repeating-linear-gradient(-45deg, rgba(0,0,0,.03) 0, rgba(0,0,0,.03) 1px, transparent 1px, transparent 10px);
+      border: 1px solid rgba(13,11,9,.08);
+      position: relative; overflow: hidden;
+    }
+
+    /* ─── Radio choice ───────────────────── */
+    .inquiry-option {
+      display: flex; align-items: center; gap: 10px;
+      padding: .7rem 1.2rem;
+      border: 1px solid rgba(13,11,9,.12);
+      cursor: pointer;
+      transition: all .2s;
+      font-family: 'Syncopate', sans-serif;
+      font-size: .48rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(13,11,9,.45);
+    }
+    .inquiry-option:hover { border-color: #b8714a; color: #b8714a; }
+    .inquiry-option.selected { background: #0d0b09; border-color: #0d0b09; color: #f8f4ee; }
+    .inquiry-option input { display: none; }
+    .inquiry-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: currentColor; flex-shrink: 0;
+      opacity: 0; transition: opacity .2s;
+    }
+    .inquiry-option.selected .inquiry-dot { opacity: 1; }
+
+    /* ─── Availability badge ─────────────── */
+    @keyframes pulse { 0%,100%{opacity:.5;transform:scale(1)} 50%{opacity:1;transform:scale(1.6)} }
+    .pulse-dot { animation: pulse 2.2s ease-in-out infinite; }
+
+    /* ─── Wish toast ─────────────────────── */
+    #wish-toast {
+      position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(12px);
+      background: #0d0b09; color: #f8f4ee;
+      font-family: 'Syncopate', sans-serif; font-size: .54rem; letter-spacing: .18em; text-transform: uppercase;
+      padding: 12px 24px; z-index: 999; opacity: 0; pointer-events: none;
+      transition: opacity .22s, transform .22s; white-space: nowrap;
+    }
+    #wish-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ─── Image slot ─────────────────────── */
+    .img-slot {
+      background: repeating-linear-gradient(-45deg, rgba(0,0,0,.04) 0, rgba(0,0,0,.04) 1px, transparent 1px, transparent 8px);
+      border: 1px dashed rgba(0,0,0,.12);
+      position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .img-slot img { width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* ─── Rule ───────────────────────────── */
+    .rule { display: flex; align-items: center; gap: 1.5rem; }
+    .rule-line { flex: 1; height: 1px; background: rgba(13,11,9,.08); }
+  </style>
+</head>
+
+<body class="bg-cream text-ink">
+
+<!-- Progress bar -->
+<div id="progress-bar"></div>
+
+<!-- Wish toast -->
+<div id="wish-toast">Message Sent ✓</div>
+
+<!-- ═══════════════ CART DRAWER ═══════════════ -->
+<div id="cart-overlay" class="fixed inset-0 bg-ink/50 backdrop-blur-sm z-50"></div>
+<div id="cart-drawer" class="fixed top-0 right-0 h-full w-[min(420px,95vw)] bg-cream z-[60] flex flex-col shadow-2xl">
+  <div class="flex items-center justify-between px-7 py-6 border-b border-ink/8">
+    <div>
+      <p class="f-mono text-[.58rem] tracking-[.22em] uppercase text-tawny mb-1">Your Selection</p>
+      <h2 class="f-serif text-2xl font-semibold text-ink">Shopping Bag <span id="cart-count-drawer" class="text-tawny text-xl">(0)</span></h2>
+    </div>
+    <button id="close-cart" class="w-9 h-9 flex items-center justify-center text-dust hover:text-tawny transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div id="cart-items" class="flex-1 overflow-y-auto px-7 py-4"></div>
+  <div id="cart-empty" class="flex-1 flex flex-col items-center justify-center text-center px-7 py-12">
+    <div class="w-16 h-16 border border-ink/10 flex items-center justify-center text-dust mb-5">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    </div>
+    <p class="f-serif italic text-xl text-ink/40 mb-2">Your bag is empty</p>
+    <p class="f-sans text-sm text-dust font-light">Discover pieces made to be worn.</p>
+  </div>
+  <div id="cart-footer" class="hidden border-t border-ink/8 px-7 py-6 space-y-4">
+    <div class="flex items-center justify-between">
+      <span class="f-sans text-[.78rem] tracking-wide text-dust uppercase font-medium">Subtotal</span>
+      <span id="cart-subtotal" class="f-serif text-2xl font-semibold">₦0</span>
+    </div>
+    <p class="f-sans text-[.72rem] text-dust font-light">Shipping &amp; taxes calculated at checkout.</p>
+    <button class="w-full bg-ink text-cream f-mono text-[.6rem] tracking-[.2em] uppercase py-4 hover:bg-tawny transition-colors duration-300">Proceed to Checkout</button>
+    <button id="clear-cart" class="w-full border border-ink/12 text-dust f-mono text-[.58rem] tracking-[.18em] uppercase py-3 hover:border-tawny hover:text-tawny transition-colors">Clear Bag</button>
+  </div>
+</div>
+
+<!-- ═══════════════ TOPBAR ═══════════════ -->
+<div class="bg-ink text-cream/40 f-mono text-[.55rem] tracking-[.24em] uppercase px-4 md:px-12 py-2.5 flex items-center justify-between relative">
+  <span class="topbar-phone">+234 8100 333 113</span>
+  <div class="hidden md:block absolute left-1/2 -translate-x-1/2 bg-tawny text-cream text-[.54rem] tracking-[.12em] px-8 py-1 uppercase">
+    Free Returns · SS 2026 Collection Now Live
+  </div>
+  <div class="md:hidden flex-1 text-center text-[.5rem] tracking-[.1em] text-tawny">Free Returns · SS 2026</div>
+  <div class="flex items-center gap-3 shrink-0">
+    <a href="#" class="hover:text-tawny-2 transition-colors">EN</a>
+    <span class="opacity-20">|</span>
+    <a href="#" class="hover:text-tawny-2 transition-colors">₦</a>
+  </div>
+</div>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav id="main-nav" class="sticky top-0 z-40 bg-cream/96 backdrop-blur-md border-b border-ink/6 flex items-center justify-between px-4 md:px-8 lg:px-12 relative">
+  <div class="flex items-center w-[80px] lg:w-auto">
+    <button id="ham-btn" class="lg:hidden flex flex-col gap-[5px] p-2 -ml-2 group" aria-label="Open menu" aria-expanded="false">
+      <span class="w-5 h-px bg-ink group-hover:bg-tawny transition-colors duration-200"></span>
+      <span class="w-3.5 h-px bg-ink group-hover:w-5 group-hover:bg-tawny transition-all duration-200"></span>
+      <span class="w-5 h-px bg-ink group-hover:bg-tawny transition-colors duration-200"></span>
+    </button>
+    <ul class="hidden lg:flex items-center list-none gap-0 ml-4">
+      <li><a href="index.html"       class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase text-ink/55 hover:text-ink px-4 py-2 block transition-colors">Home</a></li>
+      <li><a href="collections.html" class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase text-ink/55 hover:text-ink px-4 py-2 block transition-colors">Collections</a></li>
+      <li><a href="lookbook.html"    class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase text-ink/55 hover:text-ink px-4 py-2 block transition-colors">Lookbook</a></li>
+      <li><a href="journal.html"     class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase text-ink/55 hover:text-ink px-4 py-2 block transition-colors">Journal</a></li>
+      <li><a href="contact.html"     class="nav-item f-sans text-[.68rem] tracking-[.14em] uppercase px-4 py-2 block transition-colors" style="color:#b8714a">Contact</a></li>
+    </ul>
+  </div>
+  <a href="index.html" id="nav-logo" class="f-mono font-bold text-[1.25rem] md:text-[1.4rem] lg:text-[1.5rem] tracking-[.28em] text-ink select-none whitespace-nowrap">VELOUR</a>
+  <div class="flex items-center gap-0 w-[80px] lg:w-auto justify-end">
+    <button id="search-btn" class="w-10 h-10 flex items-center justify-center text-ink/50 hover:text-tawny transition-colors" aria-label="Search">
+      <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    </button>
+    <button class="hidden sm:flex w-10 h-10 items-center justify-center text-ink/50 hover:text-tawny transition-colors" aria-label="Wishlist">
+      <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </button>
+    <button id="cart-btn" class="relative w-10 h-10 flex items-center justify-center text-ink/50 hover:text-tawny transition-colors" aria-label="Shopping bag">
+      <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span id="cart-badge" class="absolute top-1.5 right-1.5 w-3.5 h-3.5 bg-tawny text-cream text-[.48rem] font-bold rounded-full flex items-center justify-center hidden">0</span>
+    </button>
+    <a href="collections.html" class="hidden lg:block ml-2 bg-ink text-cream f-mono text-[.6rem] tracking-[.18em] uppercase px-6 py-2.5 hover:bg-tawny transition-colors duration-300 whitespace-nowrap">Shop</a>
+  </div>
+</nav>
+
+<!-- Search bar -->
+<div id="search-bar" class="bg-cream-2 border-b border-ink/8 px-4 md:px-12 overflow-hidden">
+  <div class="py-3.5">
+    <input type="text" placeholder="Search collections, articles…" class="w-full bg-transparent border-b border-ink/18 pb-2 f-serif italic text-[1.1rem] text-ink outline-none placeholder:text-dust focus:border-tawny transition-colors" />
+  </div>
+</div>
+
+<!-- ═══════════════ MOBILE NAV ═══════════════ -->
+<div id="mob-overlay" class="fixed inset-0 bg-ink/55 backdrop-blur-sm z-[45]"></div>
+<div id="mob-nav" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mob-nav-header">
+    <span class="f-mono font-bold text-[1.2rem] tracking-[.26em] text-ink">VELOUR</span>
+    <button id="close-mob" class="w-9 h-9 flex items-center justify-center text-dust hover:text-tawny transition-colors -mr-2" aria-label="Close menu">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <nav class="mob-nav-body">
+    <a href="index.html"       class="mob-link">Home <span class="mob-link-arrow">→</span></a>
+    <a href="collections.html" class="mob-link">Collections <span class="mob-link-arrow">→</span></a>
+    <a href="lookbook.html"    class="mob-link">Lookbook <span class="mob-link-arrow">→</span></a>
+    <a href="journal.html"     class="mob-link">Journal <span class="mob-link-arrow">→</span></a>
+    <a href="contact.html"     class="mob-link active">Contact <span class="mob-link-arrow" style="opacity:.7">→</span></a>
+  </nav>
+  <div class="mob-nav-footer">
+    <a href="collections.html" class="block text-center bg-ink text-cream f-mono text-[.62rem] tracking-[.2em] uppercase py-4 hover:bg-tawny transition-colors">Shop Now</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section class="relative overflow-hidden" style="background:linear-gradient(150deg,#100b07 0%,#1e1109 45%,#130c0a 100%);min-height:72vh;">
+  <div class="grain"></div>
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 60% 55% at 72% 35%,rgba(184,113,74,.13) 0%,transparent 60%),radial-gradient(ellipse 35% 40% at 5% 80%,rgba(184,113,74,.06) 0%,transparent 55%);"></div>
+  <div class="absolute pointer-events-none" style="width:1px;height:180%;top:-40%;left:64%;transform:rotate(-10deg);background:linear-gradient(to bottom,transparent,rgba(184,113,74,.14),transparent);"></div>
+
+  <!-- Big decorative letter -->
+  <div class="absolute right-[-3vw] top-1/2 -translate-y-1/2 f-serif font-bold text-cream/[.025] select-none pointer-events-none hidden lg:block" style="font-size:50vw;line-height:1;">C</div>
+
+  <!-- Right image panel -->
+  <div class="absolute right-0 top-0 h-full w-[42%] hidden lg:block overflow-hidden">
+    <div class="img-slot w-full h-full" style="background:linear-gradient(145deg,#2a1a10,#1a0e08);border:none;">
+      <img src="./images/img_15.jpg" alt="VELOUR atelier" class="w-full h-full object-cover opacity-45" />
+      <div class="absolute inset-0" style="background:linear-gradient(to right,#100b07 0%,transparent 30%,transparent 75%,#130c0a 100%);"></div>
+    </div>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-8 md:px-14 flex flex-col justify-center" style="min-height:72vh;padding-top:5rem;padding-bottom:5rem;">
+    <div class="max-w-[600px]">
+      <p class="h1 f-mono text-[.5rem] tracking-[.3em] uppercase text-cream/25 flex items-center gap-2 mb-10">
+        <a href="index.html" class="hover:text-tawny transition-colors">Home</a>
+        <span class="opacity-30">—</span>
+        <span class="text-tawny">Contact</span>
+      </p>
+      <p class="h2 f-mono text-[.54rem] tracking-[.42em] uppercase text-tawny flex items-center gap-3 mb-6">
+        <span class="w-10 h-px bg-tawny inline-block"></span>Get in Touch
+      </p>
+      <h1 class="h3 f-serif font-semibold text-cream leading-[.88] mb-7" style="font-size:clamp(4rem,10vw,8rem)">
+        LET'S<br/><em class="italic font-light" style="color:#cc8a65">TALK</em>
+      </h1>
+      <p class="h4 f-sans text-cream/40 font-light leading-[2] text-[.9rem] max-w-[420px]">
+        Whether you have a question about a piece, need styling guidance, or want to discuss a collaboration — we read every message personally and reply within 24 hours.
+      </p>
+      <div class="h4 flex flex-wrap items-center gap-3 mt-10">
+        <div class="flex items-center gap-2 px-4 py-2.5" style="border:1px solid rgba(184,113,74,.3);backdrop-filter:blur(4px)">
+          <span class="pulse-dot w-1.5 h-1.5 rounded-full bg-tawny flex-shrink-0"></span>
+          <span class="f-mono text-[.48rem] tracking-[.16em] uppercase text-cream/40">Available · Mon–Sat, 9am–6pm WAT</span>
+        </div>
+        <div class="flex items-center gap-2 px-4 py-2.5" style="border:1px solid rgba(248,244,238,.08)">
+          <span class="f-mono text-[.48rem] tracking-[.16em] uppercase text-cream/25">Avg. Response: &lt; 4 hours</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TICKER ═══════════════ -->
+<div class="bg-ink/95 py-3 overflow-hidden">
+  <div class="flex w-max ticker-track">
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Personal Styling</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Order Enquiries</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Bespoke Commissions</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Press &amp; Media</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Wholesale &amp; Stockists</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Repairs &amp; Alterations</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Personal Styling</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Order Enquiries</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Bespoke Commissions</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Press &amp; Media</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Wholesale &amp; Stockists</span>
+    <span class="f-mono text-[.54rem] tracking-[.24em] uppercase text-cream/25 px-10 flex items-center gap-3"><span class="text-tawny text-xs">✦</span>Repairs &amp; Alterations</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CONTACT CARDS STRIP
+══════════════════════════════════════════ -->
+<section class="py-16 px-6 md:px-12 max-w-7xl mx-auto reveal">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+    <div class="contact-card reveal">
+      <div class="icon-wrap">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6.06 6.06l1.84-1.84a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 14.92z"/></svg>
+      </div>
+      <p class="f-mono text-[.48rem] tracking-[.22em] uppercase text-tawny mb-2">Phone</p>
+      <p class="f-serif font-semibold text-ink leading-tight mb-1" style="font-size:1.05rem;">+234 8100 333 113</p>
+      <p class="f-sans text-[.78rem] text-dust font-light leading-[1.7]">Mon–Sat · 9am – 6pm WAT</p>
+      <a href="tel:+2348100333113" class="inline-flex items-center gap-2 mt-4 f-mono text-[.48rem] tracking-[.14em] uppercase text-tawny hover:text-ink transition-colors">
+        Call Now <span>→</span>
+      </a>
+    </div>
+
+    <div class="contact-card reveal reveal-d1">
+      <div class="icon-wrap">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <p class="f-mono text-[.48rem] tracking-[.22em] uppercase text-tawny mb-2">Email</p>
+      <p class="f-serif font-semibold text-ink leading-tight mb-1" style="font-size:1.05rem;">hello@velour.ng</p>
+      <p class="f-sans text-[.78rem] text-dust font-light leading-[1.7]">We reply within 4 business hours</p>
+      <a href="mailto:hello@velour.ng" class="inline-flex items-center gap-2 mt-4 f-mono text-[.48rem] tracking-[.14em] uppercase text-tawny hover:text-ink transition-colors">
+        Send Email <span>→</span>
+      </a>
+    </div>
+
+    <div class="contact-card reveal reveal-d2">
+      <div class="icon-wrap">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <p class="f-mono text-[.48rem] tracking-[.22em] uppercase text-tawny mb-2">Atelier</p>
+      <p class="f-serif font-semibold text-ink leading-tight mb-1" style="font-size:1.05rem;">12 Adeola Odeku St.</p>
+      <p class="f-sans text-[.78rem] text-dust font-light leading-[1.7]">Victoria Island, Lagos · By appointment</p>
+      <a href="#location" class="inline-flex items-center gap-2 mt-4 f-mono text-[.48rem] tracking-[.14em] uppercase text-tawny hover:text-ink transition-colors">
+        Get Directions <span>→</span>
+      </a>
+    </div>
+
+    <div class="contact-card reveal reveal-d3">
+      <div class="icon-wrap">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <p class="f-mono text-[.48rem] tracking-[.22em] uppercase text-tawny mb-2">WhatsApp</p>
+      <p class="f-serif font-semibold text-ink leading-tight mb-1" style="font-size:1.05rem;">+234 8100 333 113</p>
+      <p class="f-sans text-[.78rem] text-dust font-light leading-[1.7]">Quick replies for styling &amp; order help</p>
+      <a href="https://wa.me/2348100333113" target="_blank" rel="noopener" class="inline-flex items-center gap-2 mt-4 f-mono text-[.48rem] tracking-[.14em] uppercase text-tawny hover:text-ink transition-colors">
+        Open Chat <span>→</span>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     MAIN CONTACT FORM + SIDEBAR
+══════════════════════════════════════════ -->
+<section class="py-4 pb-20 px-6 md:px-12 max-w-7xl mx-auto">
+  <div class="grid grid-cols-1 lg:grid-cols-[1fr_340px] xl:grid-cols-[1fr_380px] gap-14 xl:gap-20">
+
+    <!-- FORM COLUMN -->
+    <div class="reveal">
+      <div class="mb-10">
+        <p class="f-mono text-[.52rem] tracking-[.32em] uppercase text-tawny mb-3">Send a Message</p>
+        <h2 class="f-serif font-semibold text-ink leading-[1.05] mb-4" style="font-size:clamp(2rem,4vw,3rem);">We'd Love to<br/><em class="italic font-light text-tawny">Hear from You</em></h2>
+        <p class="f-sans text-[.86rem] text-dust font-light leading-[2] max-w-lg">Use the form below for any enquiry — from order questions to bespoke commissions. Our team reads every message and responds personally.</p>
+      </div>
+
+      <!-- Inquiry type selector -->
+      <div class="mb-10">
+        <p class="f-mono text-[.48rem] tracking-[.22em] uppercase text-ink/40 mb-4">What can we help you with?</p>
+        <div class="flex flex-wrap gap-2" id="inquiry-options">
+          <label class="inquiry-option selected">
+            <input type="radio" name="inquiry" value="general" checked />
+            <span class="inquiry-dot"></span>
+            General
+          </label>
+          <label class="inquiry-option">
+            <input type="radio" name="inquiry" value="order" />
+            <span class="inquiry-dot"></span>
+            Order Help
+          </label>
+          <label class="inquiry-option">
+            <input type="radio" name="inquiry" value="styling" />
+            <span class="inquiry-dot"></span>
+            Personal Styling
+          </label>
+          <label class="inquiry-option">
+            <input type="radio" name="inquiry" value="bespoke" />
+            <span class="inquiry-dot"></span>
+            Bespoke
+          </label>
+          <label class="inquiry-option">
+            <input type="radio" name="inquiry" value="press" />
+            <span class="inquiry-dot"></span>
+            Press
+          </label>
+          <label class="inquiry-option">
+            <input type="radio" name="inquiry" value="wholesale" />
+            <span class="inquiry-dot"></span>
+            Wholesale
+          </label>
+          <label class="inquiry-option">
+            <input type="radio" name="inquiry" value="careers" />
+            <span class="inquiry-dot"></span>
+            Careers
+          </label>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form id="contact-form" novalidate>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+          <div class="form-field">
+            <input type="text" id="fname" placeholder=" " autocomplete="given-name" />
+            <label for="fname">First Name *</label>
+            <div class="field-line"></div>
+          </div>
+          <div class="form-field">
+            <input type="text" id="lname" placeholder=" " autocomplete="family-name" />
+            <label for="lname">Last Name *</label>
+            <div class="field-line"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+          <div class="form-field">
+            <input type="email" id="email" placeholder=" " autocomplete="email" />
+            <label for="email">Email Address *</label>
+            <div class="field-line"></div>
+          </div>
+          <div class="form-field">
+            <input type="tel" id="phone" placeholder=" " autocomplete="tel" />
+            <label for="phone">Phone (Optional)</label>
+            <div class="field-line"></div>
+          </div>
+        </div>
+
+        <!-- Order number (shown only for order inquiries) -->
+        <div class="form-field mb-8" id="order-field" style="display:none;">
+          <input type="text" id="order-number" placeholder=" " />
+          <label for="order-number">Order Number</label>
+          <div class="field-line"></div>
+        </div>
+
+        <div class="mb-8">
+          <p class="form-label-top">Country / Region *</p>
+          <div class="select-wrap form-field">
+            <select id="country" class="pr-6">
+              <option value="">Select your country</option>
+              <option value="NG" selected>Nigeria</option>
+              <option value="GH">Ghana</option>
+              <option value="KE">Kenya</option>
+              <option value="ZA">South Africa</option>
+              <option value="UK">United Kingdom</option>
+              <option value="US">United States</option>
+              <option value="FR">France</option>
+              <option value="DE">Germany</option>
+              <option value="AE">UAE</option>
+              <option value="CA">Canada</option>
+              <option value="other">Other</option>
+            </select>
+            <div class="field-line"></div>
+          </div>
+        </div>
+
+        <div class="form-field mb-8">
+          <textarea id="message" placeholder=" " rows="5"></textarea>
+          <label for="message">Your Message *</label>
+          <div class="field-line"></div>
+        </div>
+
+        <!-- File attach (for bespoke) -->
+        <div id="attach-field" class="mb-8" style="display:none;">
+          <p class="form-label-top mb-3">Attach Reference Images (Optional)</p>
+          <label for="file-upload" class="flex items-center gap-4 border border-dashed border-ink/15 px-5 py-4 cursor-pointer hover:border-tawny transition-colors group">
+            <div class="w-10 h-10 border border-ink/12 flex items-center justify-center text-dust group-hover:border-tawny group-hover:text-tawny transition-colors flex-shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div>
+              <p class="f-sans text-[.84rem] text-ink/60 font-light" id="file-label">Click to upload · JPG, PNG, PDF up to 10MB</p>
+              <p class="f-mono text-[.44rem] tracking-[.1em] uppercase text-dust mt-1">Mood boards, reference photos, sketches</p>
+            </div>
+            <input type="file" id="file-upload" class="hidden" multiple accept=".jpg,.jpeg,.png,.pdf,.webp" />
+          </label>
+        </div>
+
+        <!-- Newsletter opt-in -->
+        <div class="flex items-start gap-3 mb-10">
+          <button type="button" id="nl-toggle" role="checkbox" aria-checked="false" class="mt-0.5 w-4 h-4 border border-ink/20 flex-shrink-0 flex items-center justify-center transition-all hover:border-tawny">
+            <svg class="w-2.5 h-2.5 text-cream hidden" id="nl-check" fill="currentColor" viewBox="0 0 12 12"><path d="M10 3L5 8.5 2 5.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <label for="nl-toggle" class="f-sans text-[.8rem] text-dust font-light leading-[1.7] cursor-pointer">
+            Subscribe to VELOUR's Inner Circle — new collections, styling notes, and exclusive early access. Unsubscribe anytime.
+          </label>
+        </div>
+
+        <!-- Error message -->
+        <div id="form-error" class="hidden mb-6 px-4 py-3 border border-red-200 bg-red-50">
+          <p class="f-sans text-[.8rem] text-red-600 font-light" id="error-text">Please fill in all required fields.</p>
+        </div>
+
+        <!-- Submit -->
+        <div class="flex flex-wrap items-center gap-6">
+          <button type="submit" id="submit-btn" class="bg-ink text-cream f-mono text-[.62rem] tracking-[.22em] uppercase px-12 py-4 hover:bg-tawny transition-colors duration-300 flex items-center gap-3">
+            <span id="btn-text">Send Message</span>
+            <svg id="btn-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+            <svg id="btn-spinner" class="w-3.5 h-3.5 hidden animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg>
+          </button>
+          <p class="f-mono text-[.46rem] tracking-[.12em] uppercase text-dust flex items-center gap-2">
+            <svg class="w-3 h-3 text-tawny" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Your data is safe with us
+          </p>
+        </div>
+      </form>
+    </div>
+
+    <!-- SIDEBAR COLUMN -->
+    <aside class="space-y-0">
+
+      <!-- Hours & availability -->
+      <div class="reveal reveal-d1 mb-8" style="background:linear-gradient(135deg,#100b07,#1a100a);padding:2rem 1.75rem;position:relative;overflow:hidden;">
+        <div class="grain"></div>
+        <div class="relative z-10">
+          <p class="f-mono text-[.48rem] tracking-[.28em] uppercase text-tawny mb-4">Atelier Hours</p>
+          <div class="space-y-3 mb-5">
+            <div class="flex items-center justify-between">
+              <span class="f-sans text-[.8rem] text-cream/50 font-light">Monday – Friday</span>
+              <span class="f-mono text-[.5rem] tracking-[.1em] text-cream/70">9:00 – 18:00</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="f-sans text-[.8rem] text-cream/50 font-light">Saturday</span>
+              <span class="f-mono text-[.5rem] tracking-[.1em] text-cream/70">10:00 – 16:00</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="f-sans text-[.8rem] text-cream/50 font-light">Sunday</span>
+              <span class="f-mono text-[.5rem] tracking-[.1em] text-cream/40">Closed</span>
+            </div>
+          </div>
+          <div style="height:1px;background:rgba(248,244,238,.08);margin-bottom:1.25rem;"></div>
+          <p class="f-sans text-[.75rem] text-cream/30 font-light leading-[1.8]">Atelier visits are by appointment. Walk-ins welcome during showroom hours on Saturdays.</p>
+          <a href="#contact-form" class="inline-flex items-center gap-2 mt-4 f-mono text-[.48rem] tracking-[.14em] uppercase text-tawny hover:text-tawny-2 transition-colors">
+            Book Appointment <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Social media -->
+      <div class="reveal reveal-d2 mb-8 border border-ink/8 p-7">
+        <p class="f-mono text-[.5rem] tracking-[.28em] uppercase text-ink mb-5">Follow the Journey</p>
+        <div class="space-y-4">
+          <a href="#" class="flex items-center gap-4 group">
+            <div class="w-9 h-9 border border-ink/10 flex items-center justify-center text-dust group-hover:border-tawny group-hover:text-tawny transition-colors">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5ZM12 7a5 5 0 1 1 0 10A5 5 0 0 1 12 7Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.25-.75a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Z"/></svg>
+            </div>
+            <div>
+              <p class="f-serif font-semibold text-ink text-[.88rem] leading-none group-hover:text-tawny transition-colors">@velour.ng</p>
+              <p class="f-mono text-[.44rem] tracking-[.1em] uppercase text-dust mt-0.5">Instagram · 42.6k followers</p>
+            </div>
+          </a>
+          <a href="#" class="flex items-center gap-4 group">
+            <div class="w-9 h-9 border border-ink/10 flex items-center justify-center text-dust group-hover:border-tawny group-hover:text-tawny transition-colors">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26L22.5 21.75h-6.75l-5.29-6.93-6.06 6.93H1.09l7.73-8.84L1.5 2.25h6.92l4.78 6.23 5.044-6.23z"/></svg>
+            </div>
+            <div>
+              <p class="f-serif font-semibold text-ink text-[.88rem] leading-none group-hover:text-tawny transition-colors">@velour_ng</p>
+              <p class="f-mono text-[.44rem] tracking-[.1em] uppercase text-dust mt-0.5">X (Twitter) · 18.3k followers</p>
+            </div>
+          </a>
+          <a href="#" class="flex items-center gap-4 group">
+            <div class="w-9 h-9 border border-ink/10 flex items-center justify-center text-dust group-hover:border-tawny group-hover:text-tawny transition-colors">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V9a8.19 8.19 0 0 0 4.79 1.52V7.07a4.85 4.85 0 0 1-1.02-.38z"/></svg>
+            </div>
+            <div>
+              <p class="f-serif font-semibold text-ink text-[.88rem] leading-none group-hover:text-tawny transition-colors">@velourng</p>
+              <p class="f-mono text-[.44rem] tracking-[.1em] uppercase text-dust mt-0.5">TikTok · 31.8k followers</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Press contact -->
+      <div class="reveal reveal-d3 mb-8" style="background:rgba(13,11,9,.04);border:1px solid rgba(13,11,9,.08);padding:1.75rem;">
+        <p class="f-mono text-[.48rem] tracking-[.28em] uppercase text-tawny mb-3">Press &amp; Partnerships</p>
+        <h4 class="f-serif font-semibold text-ink leading-[1.2] mb-3" style="font-size:1.1rem;">Media Enquiries &amp;<br/><em class="font-light italic text-tawny">Brand Collaborations</em></h4>
+        <p class="f-sans text-[.78rem] text-dust font-light leading-[1.85] mb-4">For editorial features, partnerships, and collaboration proposals, contact our communications team directly.</p>
+        <a href="mailto:press@velour.ng" class="block text-center bg-ink text-cream f-mono text-[.52rem] tracking-[.18em] uppercase py-3.5 hover:bg-tawny transition-colors duration-300">
+          press@velour.ng
+        </a>
+      </div>
+
+      <!-- Response promise -->
+      <div class="reveal reveal-d4 border border-ink/8 p-7">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 border border-tawny/30 flex items-center justify-center text-tawny flex-shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div>
+            <p class="f-mono text-[.48rem] tracking-[.2em] uppercase text-ink mb-2">Our Promise</p>
+            <p class="f-sans text-[.8rem] text-dust font-light leading-[1.85]">Every message is read by a real person on our team — never a bot. We respond to all enquiries within one business day, and to most within four hours.</p>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     LOCATION & MAP
+══════════════════════════════════════════ -->
+<section id="location" class="reveal" style="background:linear-gradient(150deg,#0f0c0a,#1c140e);">
+  <div class="max-w-7xl mx-auto px-6 md:px-12 py-20">
+    <div class="rule mb-12">
+      <div style="flex:1;height:1px;background:rgba(248,244,238,.07)"></div>
+      <p class="f-mono text-[.52rem] tracking-[.32em] uppercase text-cream/25 flex-shrink-0">Find Us</p>
+      <div style="flex:1;height:1px;background:rgba(248,244,238,.07)"></div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-12 items-start">
+      <div>
+        <p class="f-mono text-[.52rem] tracking-[.38em] uppercase text-tawny mb-4">Our Atelier</p>
+        <h2 class="f-serif font-semibold text-cream leading-[.92] mb-8" style="font-size:clamp(2rem,4vw,3.2rem)">Victoria Island,<br/><em class="font-light text-tawny">Lagos</em></h2>
+        <div class="space-y-5 mb-10">
+          <div class="flex gap-4">
+            <div class="w-8 h-8 border border-tawny/25 flex items-center justify-center text-tawny flex-shrink-0 mt-0.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <p class="f-mono text-[.46rem] tracking-[.16em] uppercase text-cream/30 mb-1">Address</p>
+              <p class="f-sans text-[.86rem] text-cream/60 font-light leading-[1.75]">12 Adeola Odeku Street<br/>Victoria Island, Lagos 106104<br/>Nigeria</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="w-8 h-8 border border-tawny/25 flex items-center justify-center text-tawny flex-shrink-0 mt-0.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <p class="f-mono text-[.46rem] tracking-[.16em] uppercase text-cream/30 mb-1">Opening Hours</p>
+              <p class="f-sans text-[.86rem] text-cream/60 font-light leading-[1.75]">Mon – Fri: 9:00am – 6:00pm<br/>Saturday: 10:00am – 4:00pm<br/>Sunday: Closed</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="w-8 h-8 border border-tawny/25 flex items-center justify-center text-tawny flex-shrink-0 mt-0.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div>
+              <p class="f-mono text-[.46rem] tracking-[.16em] uppercase text-cream/30 mb-1">Appointment</p>
+              <p class="f-sans text-[.86rem] text-cream/60 font-light leading-[1.75]">Atelier fittings by appointment.<br/>Same-day bookings available when possible.</p>
+            </div>
+          </div>
+        </div>
+        <a href="https://maps.google.com" target="_blank" rel="noopener" class="inline-flex items-center gap-3 border border-tawny/35 text-tawny f-mono text-[.52rem] tracking-[.18em] uppercase px-6 py-3.5 hover:bg-tawny hover:text-cream transition-colors duration-300">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Open in Google Maps
+        </a>
+      </div>
+
+      <!-- Map visual -->
+      <div class="map-slot" style="aspect-ratio:16/9;min-height:320px;border-color:rgba(248,244,238,.08);">
+        <!-- Stylised map placeholder -->
+        <div class="absolute inset-0 flex items-center justify-center flex-col gap-4">
+          <!-- Map grid lines -->
+          <svg class="absolute inset-0 w-full h-full opacity-10" viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(248,244,238,.4)" stroke-width="0.5"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#grid)" />
+            <!-- Roads -->
+            <line x1="0" y1="170" x2="600" y2="170" stroke="rgba(248,244,238,.25)" stroke-width="6"/>
+            <line x1="300" y1="0" x2="300" y2="340" stroke="rgba(248,244,238,.25)" stroke-width="4"/>
+            <line x1="0" y1="100" x2="600" y2="100" stroke="rgba(248,244,238,.12)" stroke-width="2"/>
+            <line x1="0" y1="240" x2="600" y2="240" stroke="rgba(248,244,238,.12)" stroke-width="2"/>
+            <line x1="150" y1="0" x2="150" y2="340" stroke="rgba(248,244,238,.12)" stroke-width="2"/>
+            <line x1="450" y1="0" x2="450" y2="340" stroke="rgba(248,244,238,.12)" stroke-width="2"/>
+            <!-- Blocks -->
+            <rect x="50" y="120" width="80" height="40" fill="rgba(248,244,238,.04)" rx="2"/>
+            <rect x="160" y="110" width="120" height="50" fill="rgba(248,244,238,.04)" rx="2"/>
+            <rect x="310" y="125" width="110" height="35" fill="rgba(248,244,238,.04)" rx="2"/>
+            <rect x="460" y="115" width="80" height="45" fill="rgba(248,244,238,.04)" rx="2"/>
+            <rect x="60" y="180" width="70" height="45" fill="rgba(248,244,238,.04)" rx="2"/>
+            <rect x="170" y="185" width="100" height="40" fill="rgba(248,244,238,.04)" rx="2"/>
+            <rect x="310" y="180" width="120" height="45" fill="rgba(248,244,238,.04)" rx="2"/>
+            <!-- Pin -->
+            <circle cx="300" cy="170" r="14" fill="#b8714a" opacity="0.9"/>
+            <circle cx="300" cy="170" r="22" fill="rgba(184,113,74,.25)"/>
+            <circle cx="300" cy="170" r="5" fill="#f8f4ee"/>
+          </svg>
+
+          <div class="relative z-10 text-center px-6">
+            <div class="w-12 h-12 mx-auto mb-3 flex items-center justify-center" style="background:#b8714a;">
+              <svg class="w-5 h-5 text-cream" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <p class="f-serif font-semibold text-cream" style="font-size:1.05rem;">VELOUR Atelier</p>
+            <p class="f-mono text-[.46rem] tracking-[.14em] uppercase text-cream/40 mt-1">12 Adeola Odeku · Victoria Island</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FAQ SECTION
+══════════════════════════════════════════ -->
+<section class="py-20 px-6 md:px-12 max-w-7xl mx-auto reveal">
+  <div class="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-14 xl:gap-20">
+    <div>
+      <p class="f-mono text-[.52rem] tracking-[.36em] uppercase text-tawny mb-4">Common Questions</p>
+      <h2 class="f-serif font-semibold text-ink leading-[1.05] mb-5" style="font-size:clamp(1.8rem,3.5vw,2.6rem);">Before You<br/><em class="font-light italic text-tawny">Reach Out</em></h2>
+      <p class="f-sans text-[.84rem] text-dust font-light leading-[2] mb-6">You might find your answer here. If not, we're always just a message away.</p>
+      <a href="#contact-form" class="inline-flex items-center gap-2 f-mono text-[.5rem] tracking-[.16em] uppercase text-tawny hover:text-ink transition-colors border-b border-tawny/30 pb-0.5 hover:border-ink">
+        Still have questions? →
+      </a>
+    </div>
+    <div>
+      <div class="faq-item" id="faq-1">
+        <button class="faq-btn" onclick="toggleFaq('faq-1')">
+          <span class="f-serif font-semibold text-ink text-[1.05rem] leading-tight pr-6">How long does shipping take within Lagos?</span>
+          <span class="faq-icon text-tawny flex-shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </button>
+        <div class="faq-body">
+          <p class="f-sans text-[.84rem] text-dust font-light leading-[2] pb-5">Same-day delivery is available for orders placed before 12pm Monday–Friday, for addresses within Lagos Island, Victoria Island, Lekki, and Ikoyi. Other Lagos areas receive next-day delivery. Express delivery to Abuja and Port Harcourt takes 1–2 business days.</p>
+        </div>
+      </div>
+      <div class="faq-item" id="faq-2">
+        <button class="faq-btn" onclick="toggleFaq('faq-2')">
+          <span class="f-serif font-semibold text-ink text-[1.05rem] leading-tight pr-6">What is your returns and exchanges policy?</span>
+          <span class="faq-icon text-tawny flex-shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </button>
+        <div class="faq-body">
+          <p class="f-sans text-[.84rem] text-dust font-light leading-[2] pb-5">We offer free returns and exchanges within 30 days of purchase, for items in their original unworn condition with all tags attached. Simply contact us with your order number and reason, and we will arrange collection at no cost to you. Bespoke and made-to-order pieces are non-returnable.</p>
+        </div>
+      </div>
+      <div class="faq-item" id="faq-3">
+        <button class="faq-btn" onclick="toggleFaq('faq-3')">
+          <span class="f-serif font-semibold text-ink text-[1.05rem] leading-tight pr-6">Do you offer bespoke or custom commissions?</span>
+          <span class="faq-icon text-tawny flex-shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </button>
+        <div class="faq-body">
+          <p class="f-sans text-[.84rem] text-dust font-light leading-[2] pb-5">Yes. We take a limited number of bespoke commissions each season. These include custom sizing adjustments, fabric selections from our archive, and fully original designs developed in collaboration with our creative team. Lead time is typically 4–8 weeks. Select "Bespoke" in the inquiry type above and include as much detail as you can about what you have in mind.</p>
+        </div>
+      </div>
+      <div class="faq-item" id="faq-4">
+        <button class="faq-btn" onclick="toggleFaq('faq-4')">
+          <span class="f-serif font-semibold text-ink text-[1.05rem] leading-tight pr-6">I'm unsure of my size. Can you help?</span>
+          <span class="faq-icon text-tawny flex-shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </button>
+        <div class="faq-body">
+          <p class="f-sans text-[.84rem] text-dust font-light leading-[2] pb-5">Our size guide is available on each product page and is accompanied by garment measurements in centimetres. If you are between sizes or have specific fit concerns, reach out via WhatsApp or email with your measurements and which piece you're considering — our styling team will advise personally. We can also arrange a virtual fitting call.</p>
+        </div>
+      </div>
+      <div class="faq-item" id="faq-5">
+        <button class="faq-btn" onclick="toggleFaq('faq-5')">
+          <span class="f-serif font-semibold text-ink text-[1.05rem] leading-tight pr-6">Do you ship internationally?</span>
+          <span class="faq-icon text-tawny flex-shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </button>
+        <div class="faq-body">
+          <p class="f-sans text-[.84rem] text-dust font-light leading-[2] pb-5">We ship to over 40 countries worldwide via DHL Express, with delivery in 3–5 business days. Shipping cost and duties vary by destination and are calculated at checkout. Orders to the UK, EU, and US are fully DDP (Delivered Duty Paid) — no surprise customs fees. Contact us if your country is not listed at checkout.</p>
+        </div>
+      </div>
+      <div class="faq-item" id="faq-6">
+        <button class="faq-btn" onclick="toggleFaq('faq-6')">
+          <span class="f-serif font-semibold text-ink text-[1.05rem] leading-tight pr-6">How do I care for my VELOUR pieces?</span>
+          <span class="faq-icon text-tawny flex-shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </button>
+        <div class="faq-body">
+          <p class="f-sans text-[.84rem] text-dust font-light leading-[2] pb-5">Each VELOUR piece comes with a care label and a small printed card with specific care instructions for its fabric composition. As a general principle: cold wash or hand wash all natural fibres, air dry away from direct sunlight, and steam or iron on low heat with a pressing cloth. For silk pieces, dry cleaning is recommended for best results. We also offer a professional care and repair service at our atelier.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FULL-WIDTH CTA QUOTE
+══════════════════════════════════════════ -->
+<section class="relative py-24 px-6 md:px-12 text-center overflow-hidden reveal" style="background:linear-gradient(148deg,#100b07 0%,#1e1209 100%);">
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 50% 50%,rgba(184,113,74,.08) 0%,transparent 65%);"></div>
+  <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 f-serif font-bold text-cream/[.018] select-none pointer-events-none" style="font-size:26vw;line-height:1">"</div>
+  <div class="relative z-10 max-w-3xl mx-auto">
+    <p class="f-mono text-[.5rem] tracking-[.34em] uppercase text-tawny/60 mb-7">We're Here for You</p>
+    <p class="f-serif italic font-light text-cream leading-[1.3] mb-6" style="font-size:clamp(1.5rem,3.5vw,2.6rem);">
+      "Dressing well is a conversation between you and the world. We are here to help you find your words."
+    </p>
+    <p class="f-mono text-[.5rem] tracking-[.26em] uppercase text-cream/22 mb-10">— Caleb Anyacho, Creative Director</p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="collections.html" class="bg-tawny text-cream f-mono text-[.6rem] tracking-[.2em] uppercase px-10 py-4 hover:bg-tawny-2 transition-colors inline-block">Shop the Collection</a>
+      <a href="#contact-form" class="border border-cream/20 text-cream/50 f-mono text-[.6rem] tracking-[.2em] uppercase px-10 py-4 hover:border-tawny hover:text-tawny transition-colors inline-block">Send a Message</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="bg-[#080604] text-cream/35 px-6 md:px-12 pt-20 pb-10">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+    <div>
+      <div class="f-mono font-bold text-[1.6rem] tracking-[.28em] text-cream mb-5">VELOUR</div>
+      <p class="f-sans text-[.82rem] leading-[1.95] font-light max-w-[240px] mb-8">For women who dress with intention. Luxury clothing crafted to move with you — from Lagos to the world.</p>
+      <div class="flex gap-2.5">
+        <a href="#" class="w-8 h-8 border border-cream/10 flex items-center justify-center text-cream/25 hover:border-tawny hover:text-tawny transition-colors">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5ZM12 7a5 5 0 1 1 0 10A5 5 0 0 1 12 7Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.25-.75a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Z"/></svg>
+        </a>
+        <a href="#" class="w-8 h-8 border border-cream/10 flex items-center justify-center text-cream/25 hover:border-tawny hover:text-tawny transition-colors">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26L22.5 21.75h-6.75l-5.29-6.93-6.06 6.93H1.09l7.73-8.84L1.5 2.25h6.92l4.78 6.23 5.044-6.23z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <p class="f-mono text-[.56rem] tracking-[.22em] uppercase text-cream mb-6">Contact</p>
+      <ul class="space-y-3 list-none">
+        <li><a href="tel:+2348100333113" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">+234 8100 333 113</a></li>
+        <li><a href="mailto:hello@velour.ng" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">hello@velour.ng</a></li>
+        <li><a href="mailto:press@velour.ng" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">press@velour.ng</a></li>
+        <li><span class="f-sans text-[.82rem] font-light text-cream/25">12 Adeola Odeku St, VI</span></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-mono text-[.56rem] tracking-[.22em] uppercase text-cream mb-6">Company</p>
+      <ul class="space-y-3 list-none">
+        <li><a href="index.html"       class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Home</a></li>
+        <li><a href="collections.html" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Collections</a></li>
+        <li><a href="lookbook.html"    class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Lookbook</a></li>
+        <li><a href="journal.html"     class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Journal</a></li>
+        <li><a href="contact.html"     class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-mono text-[.56rem] tracking-[.22em] uppercase text-cream mb-6">Support</p>
+      <ul class="space-y-3 list-none">
+        <li><a href="#" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Size Guide</a></li>
+        <li><a href="#" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Returns &amp; Exchanges</a></li>
+        <li><a href="#" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Shipping Info</a></li>
+        <li><a href="#" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">FAQ</a></li>
+        <li><a href="contact.html" class="f-sans text-[.82rem] font-light hover:text-tawny transition-colors">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto pt-7 border-t border-cream/5 flex flex-wrap items-center justify-between gap-4">
+    <p class="f-mono text-[.52rem] tracking-[.1em] text-cream/16">© 2026 VELOUR. All rights reserved. Made with intention.</p>
+    <div class="flex gap-5">
+      <a href="#" class="f-mono text-[.52rem] tracking-[.08em] text-cream/16 hover:text-tawny transition-colors">Privacy</a>
+      <a href="#" class="f-mono text-[.52rem] tracking-[.08em] text-cream/16 hover:text-tawny transition-colors">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<button id="scroll-top" aria-label="Back to top" class="fixed bottom-7 right-7 z-30 w-10 h-10 bg-tawny text-cream flex items-center justify-center hover:bg-ink transition-colors duration-300">
+  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 19V5m0 0-7 7m7-7 7 7"/></svg>
+</button>
+
+<!-- ══════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════ -->
+<script>
+/* ── Progress bar ── */
+const progressBar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.documentElement.scrollHeight - innerHeight);
+  progressBar.style.transform = `scaleX(${pct})`;
+});
+
+/* ── Scroll reveal ── */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.07 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ── Scroll to top ── */
+const stb = document.getElementById('scroll-top');
+window.addEventListener('scroll', () => stb?.classList.toggle('show', window.scrollY > 500));
+stb?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* ── Ticker duplicate ── */
+const ticker = document.querySelector('.ticker-track');
+if (ticker) ticker.innerHTML += ticker.innerHTML;
+
+/* ── Inquiry type selector ── */
+document.querySelectorAll('.inquiry-option').forEach(opt => {
+  opt.addEventListener('click', () => {
+    document.querySelectorAll('.inquiry-option').forEach(o => o.classList.remove('selected'));
+    opt.classList.add('selected');
+    opt.querySelector('input').checked = true;
+    const val = opt.querySelector('input').value;
+    document.getElementById('order-field').style.display = val === 'order' ? '' : 'none';
+    document.getElementById('attach-field').style.display = val === 'bespoke' ? '' : 'none';
+  });
+});
+
+/* ── Newsletter toggle ── */
+const nlToggle = document.getElementById('nl-toggle');
+const nlCheck = document.getElementById('nl-check');
+let nlEnabled = false;
+nlToggle?.addEventListener('click', () => {
+  nlEnabled = !nlEnabled;
+  nlToggle.setAttribute('aria-checked', nlEnabled);
+  nlToggle.style.background = nlEnabled ? '#0d0b09' : '';
+  nlToggle.style.borderColor = nlEnabled ? '#0d0b09' : '';
+  nlCheck.classList.toggle('hidden', !nlEnabled);
+});
+
+/* ── File upload label ── */
+document.getElementById('file-upload')?.addEventListener('change', function () {
+  const label = document.getElementById('file-label');
+  if (this.files.length > 0) {
+    label.textContent = Array.from(this.files).map(f => f.name).join(', ');
+    label.style.color = '#b8714a';
+  } else {
+    label.textContent = 'Click to upload · JPG, PNG, PDF up to 10MB';
+    label.style.color = '';
+  }
+});
+
+/* ── FAQ accordion ── */
+function toggleFaq(id) {
+  const item = document.getElementById(id);
+  const body = item.querySelector('.faq-body');
+  const isOpen = item.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.faq-item').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.faq-body').classList.remove('open');
+  });
+  // Open if was closed
+  if (!isOpen) {
+    item.classList.add('open');
+    body.classList.add('open');
+  }
+}
+
+/* ── Form submission ── */
+document.getElementById('contact-form')?.addEventListener('submit', function (e) {
+  e.preventDefault();
+  const fname = document.getElementById('fname').value.trim();
+  const lname = document.getElementById('lname').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+  const errEl = document.getElementById('form-error');
+  const errText = document.getElementById('error-text');
+
+  // Validate
+  if (!fname || !lname || !email || !message) {
+    errEl.classList.remove('hidden');
+    errText.textContent = 'Please fill in all required fields (First Name, Last Name, Email, Message).';
+    errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRe.test(email)) {
+    errEl.classList.remove('hidden');
+    errText.textContent = 'Please enter a valid email address.';
+    return;
+  }
+  errEl.classList.add('hidden');
+
+  // Loading state
+  const btn = document.getElementById('submit-btn');
+  const btnText = document.getElementById('btn-text');
+  const btnIcon = document.getElementById('btn-icon');
+  const btnSpinner = document.getElementById('btn-spinner');
+  btn.classList.add('loading');
+  btnText.textContent = 'Sending…';
+  btnIcon.classList.add('hidden');
+  btnSpinner.classList.remove('hidden');
+
+  // Simulate send
+  setTimeout(() => {
+    btn.classList.remove('loading');
+    btn.classList.add('success');
+    btnSpinner.classList.add('hidden');
+    btnText.textContent = 'Message Sent ✓';
+    btnIcon.classList.remove('hidden');
+    btnIcon.innerHTML = '<path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2"/>';
+
+    // Toast
+    const toast = document.getElementById('wish-toast');
+    toast.textContent = '✓ Message received — we\'ll be in touch within 4 hours.';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+
+    // Reset after delay
+    setTimeout(() => {
+      document.getElementById('contact-form').reset();
+      btn.classList.remove('success');
+      btnText.textContent = 'Send Message';
+      btnIcon.innerHTML = '<path d="M5 12h14m-7-7 7 7-7 7"/>';
+      // Reset inquiry options
+      document.querySelectorAll('.inquiry-option').forEach((o, i) => {
+        o.classList.toggle('selected', i === 0);
+        o.querySelector('input').checked = i === 0;
+      });
+      document.getElementById('order-field').style.display = 'none';
+      document.getElementById('attach-field').style.display = 'none';
+      document.getElementById('file-label').textContent = 'Click to upload · JPG, PNG, PDF up to 10MB';
+      document.getElementById('file-label').style.color = '';
+    }, 3500);
+  }, 1800);
+});
+
+/* ── Cart engine ── */
+const CART_KEY = 'velour_cart_v1';
+const VelourCart = {
+  getItems() { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; } },
+  count() { return this.getItems().reduce((s, i) => s + i.qty, 0); },
+  total() { return this.getItems().reduce((s, i) => s + i.price * i.qty, 0); },
+  fmt(n) { return '₦' + n.toLocaleString('en-NG'); },
+  refresh() {
+    const items = this.getItems(); const cnt = this.count();
+    const badge = document.getElementById('cart-badge');
+    const dc = document.getElementById('cart-count-drawer');
+    if (badge) { badge.textContent = cnt; badge.classList.toggle('hidden', cnt === 0); }
+    if (dc) dc.textContent = `(${cnt})`;
+    const sub = document.getElementById('cart-subtotal');
+    if (sub) sub.textContent = this.fmt(this.total());
+    const list = document.getElementById('cart-items');
+    const empty = document.getElementById('cart-empty');
+    const footer = document.getElementById('cart-footer');
+    if (!list) return;
+    if (items.length === 0) {
+      list.innerHTML = ''; empty?.classList.remove('hidden'); footer?.classList.add('hidden');
+    } else {
+      empty?.classList.add('hidden'); footer?.classList.remove('hidden');
+      list.innerHTML = items.map(it => `<div class="cart-item flex gap-4 py-5">
+        <div class="w-16 h-20 shrink-0 overflow-hidden flex items-center justify-center text-dust" style="background:${it.bg||'#e0d6c8'}">
+          ${it.img ? `<img src="${it.img}" class="w-full h-full object-cover" alt="${it.name}" />` : ''}
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="f-mono text-[.46rem] tracking-[.14em] uppercase text-tawny mb-0.5">${it.label||''}</p>
+          <p class="f-serif font-semibold text-ink text-[.9rem] leading-tight mb-1">${it.name}</p>
+          <p class="f-serif font-semibold text-[.88rem]">${this.fmt(it.price)}</p>
+        </div>
+      </div>`).join('');
+    }
+  },
+  openDrawer() { document.getElementById('cart-drawer')?.classList.add('open'); document.getElementById('cart-overlay')?.classList.add('open'); document.body.style.overflow = 'hidden'; },
+  closeDrawer() { document.getElementById('cart-drawer')?.classList.remove('open'); document.getElementById('cart-overlay')?.classList.remove('open'); document.body.style.overflow = ''; }
+};
+
+/* ── DOMContentLoaded ── */
+document.addEventListener('DOMContentLoaded', () => {
+  VelourCart.refresh();
+  document.getElementById('cart-btn')?.addEventListener('click', () => VelourCart.openDrawer());
+  document.getElementById('close-cart')?.addEventListener('click', () => VelourCart.closeDrawer());
+  document.getElementById('cart-overlay')?.addEventListener('click', () => VelourCart.closeDrawer());
+  document.getElementById('clear-cart')?.addEventListener('click', () => { if (confirm('Clear your bag?')) { localStorage.removeItem(CART_KEY); VelourCart.refresh(); } });
+
+  document.getElementById('search-btn')?.addEventListener('click', () => {
+    const bar = document.getElementById('search-bar');
+    bar?.classList.toggle('open');
+    if (bar?.classList.contains('open')) bar.querySelector('input')?.focus();
+  });
+
+  const mobNav = document.getElementById('mob-nav');
+  const mobOv = document.getElementById('mob-overlay');
+  const ham = document.getElementById('ham-btn');
+  const openMob = () => { mobNav.classList.add('open'); mobOv.classList.add('open'); document.body.style.overflow = 'hidden'; ham?.setAttribute('aria-expanded','true'); };
+  const closeMob = () => { mobNav.classList.remove('open'); mobOv.classList.remove('open'); document.body.style.overflow = ''; ham?.setAttribute('aria-expanded','false'); };
+  ham?.addEventListener('click', openMob);
+  document.getElementById('close-mob')?.addEventListener('click', closeMob);
+  mobOv?.addEventListener('click', closeMob);
+  mobNav?.querySelectorAll('a').forEach(l => l.addEventListener('click', closeMob));
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeMob(); VelourCart.closeDrawer(); }
+  });
+});
+</script>
+</body>
+</html>
